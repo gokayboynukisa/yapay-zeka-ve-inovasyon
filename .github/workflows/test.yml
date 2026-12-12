@@ -1,0 +1,49 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: api/requirements.txt
+      - run: pip install -r api/requirements.txt
+      - run: python -m pytest -q
+        working-directory: api
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test -- --passWithNoTests
+      - run: npm run build
+
+  # Sunucuda çalışan imajın aynısı: derlenir, anahtarsız başlatılır, sağlık ucu yoklanır.
+  imaj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: shellcheck deploy/yayinla.sh
+      - run: docker compose up -d --build --wait --wait-timeout 120
+      - run: curl -fsS http://127.0.0.1:8000/api/health
+      - if: failure()
+        run: docker compose logs api

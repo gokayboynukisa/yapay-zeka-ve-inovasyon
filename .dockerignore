@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.DS_Store
+.env
+.env.*
+*.log
+data/raw
+docs
+deploy
+api/tests
+*.pem
