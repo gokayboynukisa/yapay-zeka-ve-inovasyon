@@ -1,0 +1,63 @@
+{
+  "surum": "v1",
+  "tarih": "2026-12-12",
+  "not": "Maliyetler ABD 2020 fiyatıdır, TCMB kuruyla TL'ye çevrilir; enflasyon ve Türkiye uyarlaması yapılmadı. Bütün etkiler varsayımdır ve pilotta kalibre edilir.",
+
+  "birim_maliyet": {
+    "toplama_yatirim": {"deger": 32800, "birim": "USD/acre", "kaynak": "EPA LMOP El Kitabı Bölüm 4, s. 4-3 (2020 USD)", "url": "https://www.epa.gov/system/files/documents/2024-01/pdh_full.pdf"},
+    "toplama_isletme": {"deger": 5500, "birim": "USD/acre/yıl", "kaynak": "EPA LMOP El Kitabı Bölüm 4, s. 4-3 (2020 USD)", "url": "https://www.epa.gov/system/files/documents/2024-01/pdh_full.pdf"},
+    "acre_ha": {"deger": 0.404686, "birim": "ha/acre", "kaynak": "tanım"}
+  },
+
+  "toplama_verimi": {
+    "kaynak": "EPA 40 CFR 98 Tablo HH-3 (89 FR 31941)",
+    "url": "https://www.law.cornell.edu/cfr/text/40/appendix-Table_HH-3_to_subpart_HH_of_part_98",
+    "toplama_yok": 0.0,
+    "gunluk_ortu": 0.50,
+    "ara_ortu": 0.65,
+    "nihai_ortu": 0.85
+  },
+
+  "varsayimlar": {
+    "is_paketi_ha": {"deger": 5, "aciklama": "Toplama genişletmesi yaklaşık 5 hektarlık iş paketlerine bölünür."},
+    "alan_payi": {"aciklama": "Üretilen metan alana eşit dağılır. Toplama olan alan %50 sınıfında sayılır; enerjiye dönüşen payı açıklamayan kalan alan toplamasız aktif hücre kabul edilir."}
+  },
+
+  "saha_alani": {
+    "seymen": {"deger": 130, "birim": "ha", "kaynak": "Basın (Balkan Green Energy News): proje planı 130 ha; aktif alan bilinmiyor", "url": "https://balkangreenenergynews.com/istanbul-completes-first-phase-of-worlds-biggest-landfill-gas-power-plant"}
+  },
+
+  "mudahaleler": [
+    {
+      "kod": "M1", "ad": "Dikey kuyu ve toplama hattı genişletme", "durum": "fiyatli",
+      "bolge": "toplama_var", "once": "gunluk_ortu", "sonra": "ara_ortu",
+      "yatirim_carpani": {"deger": 1.0, "alt": 1.0, "ust": 1.0},
+      "fiyat_notu": "EPA LMOP toplama ve yakma sistemi birim maliyeti; ara örtü bedeli dahil değildir.",
+      "etki_notu": "Toplama sınıfı %50'den %65'e çıkar (varsayım)."
+    },
+    {
+      "kod": "M2", "ad": "Aktif hücrede yatay kollektör", "durum": "fiyatli",
+      "bolge": "toplama_yok", "once": "toplama_yok", "sonra": "gunluk_ortu",
+      "yatirim_carpani": {"deger": 0.75, "alt": 0.50, "ust": 1.0},
+      "fiyat_notu": "Varsayım: M1 birim yatırımının %50-100'ü, merkez %75. EPA LMOP Tablo 7-2 yalnızca nitel bilgi verir.",
+      "etki_notu": "Toplama sınıfı %0'dan %50'ye çıkar (varsayım). Aktif hücrede kollektör ömrü kısadır; kazanç yenileme gerektirir."
+    },
+    {"kod": "M3", "ad": "Geçici geomembran örtü", "durum": "fiyat_yok", "fiyat_notu": "Kaynaklı birim fiyat bulunamadı; teklif gerekir."},
+    {"kod": "M4", "ad": "Kuyu susuzlaştırma pompası", "durum": "fiyat_yok", "fiyat_notu": "Kaynaklı birim fiyat bulunamadı; teklif gerekir."},
+    {"kod": "M5", "ad": "Kuyu başı ayar ve izleme turu", "durum": "etki_belirsiz", "fiyat_notu": "Mevcut ekip ve işletme gideri içinde (varsayım). Etkisi 0-5 puan arası bir duyarlılıktır, plana rakam olarak girmez."},
+    {"kod": "M6", "ad": "Yakma bacasından motora yönlendirme", "durum": "fiyat_yok", "fiyat_notu": "Kaynaklı birim fiyat bulunamadı. Metan kazancı yaklaşık sıfırdır; baca da metanı yakar."}
+  ],
+
+  "ysepa_at1": {
+    "arac": "YSEPA 2024 v01, 'Atik' sayfası, AT1 Katı Atık Yönetimi, Kapsam I",
+    "url": "https://iklim.gov.tr/rehberler-ve-kilavuzlar-i-22",
+    "emisyon_faktorleri": {
+      "42": {"sinif": "Düzenli Depolama", "alt_sinif": "Atık", "birim": "ton/ton atık", "ch4": 0.021116922708981044, "ch4_co2e": 0.591273835851468, "veri_kalitesi": "Orta", "kaynak": "Ulusal Envanter 2024"},
+      "43": {"sinif": "Düzenli Depolama", "alt_sinif": "Metan Geri Kazanımı (-)", "birim": "ton/ton CH4", "ch4": -1, "ch4_co2e": -28, "veri_kalitesi": "Orta", "kaynak": "Ulusal Envanter 2024"}
+    },
+    "depolanan_atik": {
+      "seymen": {"yil": 2024, "ton": 3291512, "kaynak": "İBB 2024 İklim Değişikliği İzleme Raporu, Tablo 15 (Avrupa Yakası depolama sahası)", "url": "https://cevre.ibb.istanbul/wp-content/uploads/2026/01/2024-CLIMATE-CHANGE-MONITORING-REPORT-EN.pdf", "uyari": "Tablo 'Avrupa Yakası depolama sahası' toplamını verir; Odayeri'ni de içerebilir."},
+      "karabuk": {"yil": null, "ton": 54000, "kaynak": "Karabük İl Sıfır Atık Yönetim Sistemi Planı, Tablo 2.2 (~4.500 ton/ay × 12)", "url": "https://webdosya.csb.gov.tr/db/karabuk/menu/il_sifir_atik_yonetim_sistemi_plani_20250210093515.pdf", "uyari": "İl atığının tamamının düzenli depolamaya gittiği varsayılır."}
+    }
+  }
+}
