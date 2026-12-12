@@ -1,0 +1,163 @@
+"""Tek bir ajan koşusu: olay günlüğü, araç çıktıları, iş emri ve bellek içi koşu deposu."""
+from __future__ import annotations
+
+import asyncio
+import logging
+import secrets
+import time
+from collections import OrderedDict
+from collections.abc import AsyncIterator
+from datetime import date
+from typing import Any
+
+from pydantic import ValidationError
+
+from ..contracts import AgentEvent, Claim, Num, PlanItem, VerifyResult, WorkOrder
+from .araclar import ARACLAR, AracHatasi, IsEmriGonder, calistir
+from .verifier import TASLAK, verify, yol_coz
+
+log = logging.getLogger(__name__)
+GUVEN_SIRASI = ("dusuk", "orta", "yuksek")
+
+
+class KosuHatasi(Exception):
+    """Koşunun yedek moda geçmesini gerektiren durum. Metni kullanıcıya gösterilir."""
+
+
+class Kosu:
+    def __init__(self, istem: str, saha_id: str, mod: str):
+        self.id = secrets.token_urlsafe(18)
+        self.istem, self.saha_id, self.mod = istem, saha_id, mod
+        self.olaylar: list[AgentEvent] = []
+        self.ciktilar: dict[str, dict] = {}
+        self.is_emri: WorkOrder | None = None
+        self.ret_sayisi = 0
+        self.bitti = False
+        self._cagri = 0
+        self._basla = time.monotonic()
+        self._yeni = asyncio.Event()
+
+    def yay(self, tip: str, **veri: Any) -> None:
+        self.ekle(AgentEvent(id=len(self.olaylar) + 1, type=tip, t=round(time.monotonic() - self._basla, 2), data=veri))
+
+    def ekle(self, olay: AgentEvent) -> None:
+        self.olaylar.append(olay)
+        self.bitti = self.bitti or olay.type == "done"
+        self._yeni.set()
+        self._yeni = asyncio.Event()
+
+    async def akis(self, son_id: int = 0) -> AsyncIterator[AgentEvent]:
+        """son_id'den sonraki olayları verir, koşu bitene kadar yenilerini bekler."""
+        i = max(son_id, 0)
+        while True:
+            bekle = self._yeni
+            while i < len(self.olaylar):
+                yield self.olaylar[i]
+                i += 1
+            if self.bitti:
+                return
+            await bekle.wait()
+
+    async def arac(self, ad: str, ham_girdi: Any) -> tuple[str, dict, bool]:
+        """Aracı çalıştırır. (kaynak_id, çıktı, başarılı mı) döner; hatalar da çıktıdır."""
+        self._cagri += 1
+        kimlik = f"t{self._cagri}"
+        self.yay("tool_call", tool_call_id=kimlik, name=ad, input=ham_girdi)
+        basla = time.monotonic()
+        try:
+            if ad not in ARACLAR:
+                raise AracHatasi(f"Bilinmeyen araç: {ad}")
+            girdi = ARACLAR[ad].model_validate(ham_girdi)
+            if isinstance(girdi, IsEmriGonder):
+                cikti, tamam = self._is_emri_gonder(girdi)
+            else:
+                cikti = await asyncio.to_thread(calistir, ad, girdi, self.saha_id, self.istem)
+                self.ciktilar[kimlik] = cikti
+                tamam = True
+        except ValidationError as e:
+            alanlar = ", ".join(".".join(map(str, h["loc"])) or "girdi" for h in e.errors())
+            cikti, tamam = {"hata": f"Araç girdisi şemaya uymuyor: {alanlar}"}, False
+        except AracHatasi as e:
+            cikti, tamam = {"hata": str(e)}, False
+        except Exception:
+            log.exception("%s aracı çalışmadı", ad)
+            cikti, tamam = {"hata": f"{ad} şu anda çalışmıyor."}, False
+        cikti = {"kaynak_id": kimlik, **cikti}
+        self.yay("tool_result", tool_call_id=kimlik, name=ad, ok=tamam, output=cikti,
+                 ms=round((time.monotonic() - basla) * 1000))
+        return kimlik, cikti, tamam
+
+    def _is_emri_gonder(self, girdi: IsEmriGonder) -> tuple[dict, bool]:
+        is_emri = is_emri_kur(self.saha_id, girdi, self.ciktilar)
+        sonuc = verify(is_emri, self.ciktilar)
+        self.yay("validator", attempt=self.ret_sayisi + 1, **sonuc.model_dump())
+        if not sonuc.ok:
+            self.ret_sayisi += 1
+            return {"hata": "Doğrulayıcı reddetti. Yalnızca sorunlu iddiaları düzeltip yeniden gönder.",
+                    "sorunlar": [s.model_dump() for s in sonuc.issues]}, False
+        self.is_emri = is_emri
+        self.yay("work_order", work_order=is_emri.model_dump())
+        return {"kabul": True, "denetlenen_rakam": sonuc.checked}, True
+
+    def dogrula(self, is_emri: WorkOrder) -> VerifyResult:
+        return verify(is_emri, self.ciktilar)
+
+
+def _son(ciktilar: dict[str, dict], alan: str) -> dict | None:
+    return next((c for c in reversed(ciktilar.values()) if alan in c), None)
+
+
+def _guven(tip: str, ozet: Claim, ciktilar: dict[str, dict]) -> str:
+    """Özetin dayandığı en zayıf rakam kadar güven; ölçüm iş emrinde her zaman düşük."""
+    if tip == "olcum":
+        return "dusuk"
+    guvenler = []
+    for r in ozet.refs:
+        dugum, ust = yol_coz(ciktilar.get(r.tool_call_id, {}), r.json_path)
+        guvenler += [d["confidence"] for d in (dugum, ust) if isinstance(d, dict) and "confidence" in d]
+    return min(guvenler, key=GUVEN_SIRASI.index, default="dusuk")
+
+
+def is_emri_kur(saha_id: str, girdi: IsEmriGonder, ciktilar: dict[str, dict]) -> WorkOrder:
+    """Metin modelden, tablo ve adımlar araç çıktılarından gelir."""
+    kanit, plan, olcum = (_son(ciktilar, a) for a in ("witnesses", "items", "adimlar"))
+    if kanit is None:
+        raise AracHatasi("Önce saha_kaniti çağrılmalı.")
+    uyarilar = ["Uydu değerleri anlık tarama sonucudur; yıllık envanter yerine geçmez."]
+    kalemler, toplamlar, adimlar = [], {}, []
+    if girdi.tip == "yakalama":
+        if plan is None:
+            raise AracHatasi("Yakalama iş emrinden önce mudahale_sec çağrılmalı.")
+        kalemler = [PlanItem(**k) for k in plan["items"]]
+        toplamlar = {k: Num(**n) for k, n in plan["totals"].items()}
+        uyarilar.append("Müdahale maliyetleri ve etkileri varsayımdır; siparişten önce teklif ve pilot ölçüm gerekir.")
+        if plan.get("butce_varsayim"):
+            uyarilar.append("İstemde bütçe yazmıyordu; tutar varsayım olarak seçildi.")
+    else:
+        if olcum is None:
+            raise AracHatasi("Ölçüm iş emrinden önce olcum_planla çağrılmalı.")
+        adimlar = olcum["adimlar"]
+        uyarilar += ["Katalogda tüy görünmemesi sahada kaçak olmadığı anlamına gelmez.",
+                     "Ölçüm tamamlanmadan yakalama açığı ve TL değeri hesaplanmaz."]
+    ozet = Claim.model_validate(girdi.ozet.model_dump())
+    return WorkOrder(
+        tip=girdi.tip, saha_id=saha_id, saha=kanit["saha"], baslik=girdi.baslik, ozet=ozet,
+        gerekce=[Claim.model_validate(g.model_dump()) for g in girdi.gerekce],
+        kalemler=kalemler, toplamlar=toplamlar, olcum_adimlari=adimlar, uyarilar=uyarilar,
+        guven=_guven(girdi.tip, ozet, ciktilar), durum=TASLAK, tarih=date.today().strftime("%d.%m.%Y"))
+
+
+class Depo:
+    """Bellek içi koşu deposu. Sınır dolunca en eski koşu silinir."""
+
+    def __init__(self, sinir: int = 200):
+        self.sinir = sinir
+        self._kosular: OrderedDict[str, Kosu] = OrderedDict()
+
+    def ekle(self, kosu: Kosu) -> None:
+        self._kosular[kosu.id] = kosu
+        while len(self._kosular) > self.sinir:
+            self._kosular.popitem(last=False)
+
+    def getir(self, kosu_id: str) -> Kosu | None:
+        return self._kosular.get(kosu_id)
