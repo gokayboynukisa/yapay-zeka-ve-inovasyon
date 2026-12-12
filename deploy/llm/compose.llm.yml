@@ -1,0 +1,52 @@
+# Yerel dil modeli: llama.cpp sunucusu. Ana dosyayla birlikte, depo kökünden çalıştırılır:
+#   docker compose -f docker-compose.yml -f deploy/llm/compose.llm.yml up -d
+# Dışarıya port açılmaz; modele yalnızca api kapsayıcısı, iç ağdan ulaşır.
+services:
+  llm:
+    image: ${LLM_IMAJ:-ghcr.io/ggml-org/llama.cpp:server}
+    restart: unless-stopped
+    command:
+      - --model
+      - /modeller/${LLM_DOSYA:-SifirKacak-4B-Q4_K_M.gguf}
+      - --alias
+      - ${LLM_MODEL:-SifirKacak-4B}
+      - --host
+      - 0.0.0.0        # kapsayıcının içi; ağ "internal" olduğu için dışarıdan görünmez
+      - --port
+      - "8080"
+      - -t             # üretimde iş parçacığı: 8 vCPU'nun 6'sı, kalanı API ve CP-SAT için
+      - ${LLM_IS_PARCACIGI:-6}
+      - -tb            # istem okurken kısa süreliğine hepsi
+      - "8"
+      - -c             # toplam bağlam; -np 2 ile istek başına 2.048 belirteç (istem en çok ~500 + yanıt en çok 450)
+      - "4096"
+      - -np
+      - "2"
+      - --reasoning    # model düşünme kapalı eğitildi; API isteği de bunu ayrıca söyler
+      - "off"
+      - --no-webui
+    volumes:
+      - type: bind
+        source: ${LLM_MODEL_KLASORU:?.env dosyasına GGUF dosyasının durduğu klasörü yazın}
+        target: /modeller
+        read_only: true
+    networks: [llm]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 5g      # dosya 2,5 GB, 4.096 belirteçlik bağlam yaklaşık 0,6 GB
+    healthcheck:       # model yüklenirken /health 503 döner
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+      start_period: 90s
+
+  # depends_on yok: model açılmazsa da site çalışır, ajan kural planına düşer.
+  api:
+    environment:
+      LLM_URL: http://llm:8080/v1
+      LLM_MODEL: ${LLM_MODEL:-SifirKacak-4B}
+    networks: [default, llm]
+
+networks:
+  llm:
+    internal: true
