@@ -20,6 +20,9 @@ handle @ajan_akisi {
 }
 
 handle {
+	# Yeni yayın hemen görünsün: yalnızca adı içeriğe göre değişen /assets dosyaları tarayıcıda saklanır.
+	@sayfa not path /assets/*
+	header @sayfa ?Cache-Control "no-cache"
 	request_body {
 		max_size 256KB
 	}

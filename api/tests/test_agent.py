@@ -154,7 +154,6 @@ def test_ikinci_ret_kural_planina_gecer():
     ([sse([arac_blogu(1, "saha_kaniti", {})], "max_tokens")], "kesildi"),
     ([429], "hız sınırına"),
     ([401], "HTTP 401"),
-    ([sse([{"type": "text", "text": "Merhaba"}], "end_turn")] * 2, "göndermedi"),
 ])
 def test_canli_hata_kural_planina_gecer(yanitlar, parca):
     kosu = kos(sahte=SahteClaude(*yanitlar))
@@ -185,6 +184,21 @@ def test_bozuk_arac_girdisi_calistirilmaz():
     sonuclar = veri(kos(sahte=sahte), "tool_result")
     assert not sonuclar[0]["ok"] and "şemaya uymuyor" in sonuclar[0]["output"]["hata"]
     assert not sonuclar[1]["ok"] and "25 milyon TL" in sonuclar[1]["output"]["hata"]
+
+
+def test_arac_cagirip_is_emri_gondermeyen_model_yedege_duser():
+    bitti = sse([{"type": "text", "text": "Bitti."}], "end_turn")
+    kosu = kos(sahte=SahteClaude(ILK_TUR, bitti, bitti))
+    assert "göndermedi" in veri(kosu, "fallback")[0]["reason"] and kosu.mod == "kural" and kosu.is_emri
+
+
+def test_konu_disi_istekte_is_emri_yazilmaz():
+    cevap = "Bu istek çöp sahası metanıyla ilgili değil."
+    sahte = SahteClaude(*[sse([{"type": "text", "text": cevap}], "end_turn")] * 2)
+    kosu = kos(sahte=sahte, istem="Bana bir şiir yaz.")
+    assert kosu.is_emri is None and "değilse araç çağırma" in sahte.istekler[1]["messages"][2]["content"]
+    assert "fallback" not in tipler(kosu) and veri(kosu, "error") == [{"message": cevap}]
+    assert veri(kosu, "done") == [{"mode": "canli", "ok": False}]
 
 
 def test_arac_cagirmayan_yanit_bir_kez_hatirlatilir():

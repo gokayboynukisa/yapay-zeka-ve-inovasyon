@@ -24,6 +24,10 @@ class KosuHatasi(Exception):
     """Koşunun yedek moda geçmesini gerektiren durum. Metni kullanıcıya gösterilir."""
 
 
+class KapsamDisi(KosuHatasi):
+    """Dil modeli isteği konu dışı buldu. Yedek moda geçilmez; modelin cevabı kullanıcıya gösterilir."""
+
+
 class Kosu:
     def __init__(self, istem: str, saha_id: str, mod: str):
         self.id = secrets.token_urlsafe(18)

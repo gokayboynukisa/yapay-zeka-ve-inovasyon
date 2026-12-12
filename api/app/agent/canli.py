@@ -9,10 +9,14 @@ import anthropic
 from ..config import AGENT_EFFORT, AGENT_MODEL
 from .araclar import arac_semalari
 from .istem import SISTEM, kullanici_mesaji
-from .kosu import Kosu, KosuHatasi
+from .kosu import KapsamDisi, Kosu, KosuHatasi
 
 EN_COK_TUR = 10
 EN_COK_RET = 2
+GONDER = "İş emri henüz kabul edilmedi. is_emri_gonder aracını çağır."
+# Zorlayıcı bir hatırlatma, konu dışı isteğe de iş emri yazdırıyordu.
+KAPSAM_SORUSU = ("İstek bu sahanın metanıyla ilgiliyse araçlarla sürdür ve is_emri_gonder ile bitir. "
+                 "İlgili değilse araç çağırma, kullanıcıya bunu tek cümleyle söyle.")
 BETALAR = ["server-side-fallback-2026-07-01", "thinking-display-updates-2026-08-18"]
 
 
@@ -81,10 +85,11 @@ async def canli_kosu(kosu: Kosu, istemci: Any) -> None:
 
         cagrilar = [b for b in icerik if b.type == "tool_use"]
         if not cagrilar:
+            cevap = " ".join(b.text.strip() for b in icerik if b.type == "text").strip()
             if hatirlatildi:
-                raise KosuHatasi("Dil modeli iş emrini göndermedi.")
+                raise KapsamDisi(cevap) if cevap and not kosu.ciktilar else KosuHatasi("Dil modeli iş emrini göndermedi.")
             hatirlatildi = True
-            mesajlar.append({"role": "user", "content": "İş emri henüz kabul edilmedi. is_emri_gonder aracını çağır."})
+            mesajlar.append({"role": "user", "content": GONDER if kosu.ciktilar else KAPSAM_SORUSU})
             continue
 
         sonuclar = []

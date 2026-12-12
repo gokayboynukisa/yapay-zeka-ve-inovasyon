@@ -9,7 +9,7 @@ from typing import Any
 from ..config import AGENT_MODEL, AGENT_TIMEOUT_S
 from .canli import canli_kosu, istemci_olustur
 from .kayit import kaydet, kayit_bul, kayittan_oynat
-from .kosu import Kosu, KosuHatasi
+from .kosu import KapsamDisi, Kosu, KosuHatasi
 from .kural import kural_kosusu
 
 log = logging.getLogger(__name__)
@@ -39,6 +39,8 @@ async def yurut(kosu: Kosu, istemci: Any = None) -> None:
         if kosu.mod == "canli":
             try:
                 await _canli(kosu, istemci)
+            except KapsamDisi:
+                raise
             except Exception as e:
                 if not isinstance(e, KosuHatasi):
                     log.exception("Canlı koşu beklenmedik biçimde durdu")
