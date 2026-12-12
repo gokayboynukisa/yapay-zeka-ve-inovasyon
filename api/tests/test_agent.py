@@ -279,6 +279,8 @@ def test_her_butcede_gecerli_is_emri(butce):
     ("60 milyon bütçeyle", 60e6),
     ("Yılda 500 milyon TL kaçan değeri çıkar, bütçe 40 milyon TL", 40e6),
     ("Yılda 500 milyon TL kayıp yaz", None),
+    ("2027 için 100 milyon TL ayırdık. Metan kaybını azaltacak işi yaz", 100e6),
+    ("20 milyon TL'lik kazanç tablosu çıkar", None),
     ("Bütçe 1 milyon dolar", None),
     ("2027 planı", None),
 ])

@@ -110,8 +110,9 @@ def butce_sayisi(istem: str) -> Sayi | None:
                 and not re.match(r"[\w\s]{0,12}?(?:dolar|avro|euro|usd|eur|[$€])", istem[s.konum:], re.IGNORECASE)]
     if yerler := [m.start() for m in re.finditer("bütçe", istem, re.IGNORECASE)]:
         return min(tutarlar, key=lambda s: min(abs(y - s.konum) for y in yerler), default=None)
+    # Yalnız aynı cümleye bakılır: "100 milyon TL ayırdık. Metan kaybını azalt." isteğinde tutar kayıp değil bütçedir.
     return next((s for s in tutarlar if s.boyut == "para"
-                 and not re.search(r"kayıp|kayb|kaça|açık|zarar|gelir|değer", istem[s.konum:s.konum + 30], re.IGNORECASE)), None)
+                 and not re.match(r"[^.?!;\n]{0,25}(?:kayıp|kayb|kaça|açık|zarar|gelir|kazanç|değer)", istem[s.konum:], re.IGNORECASE)), None)
 
 
 def istem_butcesi(istem: str) -> float | None:
