@@ -16,7 +16,7 @@ import httpx
 import pytest
 
 from app.agent import canli, cumle_denetimi, istek, onbellek, yerel, yurut
-from app.agent.kanit_listesi import EN_COK_KANIT, doldur, kanit_listesi, kisa_saha, num_goster
+from app.agent.kanit_listesi import EN_COK_KANIT, Kanit, doldur, kanit_listesi, kisa_saha, num_goster
 from app.agent.kosu import Kosu, KosuHatasi
 from app.agent.kural import kural_kosusu
 
@@ -682,6 +682,13 @@ def test_etiketler_egitim_katalogunda_var():
     kullanilan = {k.etiket for k in [*kanitlar("seymen", "yakalama"), *kanitlar("seymen", "yakalama", fiyat="yekdem"),
                                      *kanitlar("karabuk", "olcum")]}
     assert kullanilan <= etiketler
+
+
+def test_sayac_is_emrinde_bantla_yazilir_model_merkezi_gorur():
+    """Seymen'de sayaç da uydu da 5,1'e yuvarlanır; yan yana yazılınca teyit sanılıyordu."""
+    k = Kanit(1, "motora giren metan", "5,1 t CH₄/saat", "t1", "witnesses[0].value", bant="4,3–6,0 t CH₄/saat")
+    assert k.satir == "K1 | motora giren metan | 5,1 t CH₄/saat"
+    assert doldur("Motora {K1} metan giriyor.", [k])["text"] == "Motora 4,3–6,0 t CH₄/saat metan giriyor."
 
 
 def test_gosterim():

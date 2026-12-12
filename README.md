@@ -20,6 +20,13 @@ Bunlar potansiyeldir; henüz önlenmiş bir salım yoktur.
 
 Carbon Mapper, Climate TRACE ve WasteMAP gibi açık platformlar tüyü ya da yıllık tahmini haritada gösterir. SIFIR KAÇAK onların verisinden sonraki adımı atar:
 
+| Öncül çalışma | Ne yapıyor? |
+|---|---|
+| [WasteMAP](https://wastemap.earth) (RMI, CATF) | Dünyadaki atık sahalarını tarar, ton tahmini verir |
+| [UNEP MARS](https://www.unep.org/en/news-and-stories/press-release/satellite-methane-alerts-expanded-coal-and-waste-sectors-unep) | Uydu uyarısı gönderir; UNEP'in 23.06.2026 açıklamasına göre uyarıların %13'ü yanıt alıyor |
+| [ESA Landfill Methane Monitor](https://business.esa.int/projects/landfill-methane-monitor-lmm) | Avrupa'da izleme pilotu yürütür |
+| GHGSat, Kayrros | Ölçüm ve izleme hizmeti satar |
+
 1. **Uzlaştırır.** Uydu ve modeli, işletmecinin kendi sayacıyla yan yana koyar.
 2. **Bilmediğini söyler.** İkiden az güvenilir tanık varsa para hesabı yapmaz, ölçüm ister. Kural [kodda tek satırdır](api/app/evidence.py), [tablosu](docs/MIMARI.md#tanık-kuralları) açıktır.
 3. **Kaynaksız rakamı reddeder.** Dil modelinin yazdığı her rakam bir araç çıktısına bağlanır.
@@ -91,7 +98,7 @@ Dil modeli kaynaksız bir rakam yazarsa doğrulayıcı iş emrini geri çevirir.
 
 | SifirKacak-4B, 12.12.2026 | Ham Qwen3-4B + yönerge | İnce ayardan sonra |
 |---|---|---|
-| İş emri yazma, bütün ölçütler birden (220 soru) | %41,8 | **%97,3** |
+| İş emri yazma, bütün ölçütler birden (220 soru; ham sonuç: [önce](egitim/dil/sonuclar/sinav_once.json), [sonra](egitim/dil/sonuclar/sinav_sonra.json)) | %41,8 | **%97,3** |
 | İsteğin türünü tek başına bilme (180 soru) | %30,0 | %81,1 |
 
 Yazma barajını (%90) geçti, tür barajını (%95) geçemedi. Bu yüzden iş emrinin türünü model değil, konuşan tanık sayısına bakan kod belirler. Konusu açık isteği kod okur ([`istek.py`](api/app/agent/istek.py)); konusu belirsiz istekte kararı model verir.

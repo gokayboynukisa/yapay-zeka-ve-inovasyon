@@ -4,7 +4,7 @@ Biçim ve kurallar [SOZLESME.md](SOZLESME.md) dosyasındadır. Bu klasör, dil m
 
 | Dosya | İşi |
 |---|---|
-| `kaliplar/` | Elle yazılmış Türkçe kalıplar. `*_egitim.py` ve `*_test.py` ayrıdır. `kanitlar.py`: kanıt etiketleri; ürün de aynı etiketleri kullanır |
+| `kaliplar/` | Türkçe cümle kalıpları. `*_egitim.py` ve `*_test.py` ayrıdır. `kanitlar.py`: kanıt etiketleri; ürün de aynı etiketleri kullanır |
 | `veri_uret.py` | Kalıplardan ve ürünün hesap motorundan JSONL üretir |
 | `degerlendir.py` | Modeli çalıştırır, sözleşmedeki ölçütleri %95 aralıkla raporlar |
 | `basit_taban.py` | Yönlendirmenin dil modelsiz karşılığı (kural + TF-IDF); sonucu `sonuclar/basit_taban.json` |
@@ -17,7 +17,7 @@ Biçim ve kurallar [SOZLESME.md](SOZLESME.md) dosyasındadır. Bu klasör, dil m
 
 ## Veri nereden geliyor?
 
-- **Hiçbir dil modeli çağrılmadı.** Cümleler elle yazılmış kalıplardan, sayılar ürünün kendi kodundan (`app.evidence`, `app.loss`, `app.optimize`) gelir.
+- **Örnekleri bir dil modeli üretmedi.** Cümleler, kodla birlikte (yapay zekâ kodlama asistanı kullanılarak) yazılıp denetlenmiş kalıplardan, sayılar ürünün kendi kodundan (`app.evidence`, `app.loss`, `app.optimize`) gelir.
 - **Sayaç, uydu ve atık girdileri rastgele seçilmiştir.** Gerçek bir tesisin adı geçse bile o satırdaki sayılar tesis hakkında bilgi değildir.
 - **Sahnede gösterilen iki saha, Seymen ve Karabük, eğitimde ve doğrulamada hiç geçmez.** Ürünün bu sahalar için gerçek araçlarla kurduğu istemler `test_urun.jsonl` içindedir (9 istek, 11 iş emri) ve ayrı raporlanır. Karabük isteminde kurula kalan gün her gün değişir; dosya eskidiyse veriyi yeniden üretin.
 - Uydurma saha adları `kaliplar/sahalar.py` içinde ayrı listededir.

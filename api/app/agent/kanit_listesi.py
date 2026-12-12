@@ -29,6 +29,7 @@ class Kanit:
     tool_call_id: str
     json_path: str
     kaynak: str = ""    # belgeden gelen değerde metne eklenen atıf
+    bant: str = ""      # doluysa metne merkez değer yerine bu yazılır
 
     @property
     def satir(self) -> str:
@@ -37,7 +38,8 @@ class Kanit:
     @property
     def yazim(self) -> str:
         """İş emrinde yer tutucunun yerine geçen metin."""
-        return f"{self.deger} ({self.kaynak})" if self.kaynak else self.deger
+        deger = self.bant or self.deger
+        return f"{deger} ({self.kaynak})" if self.kaynak else deger
 
     @property
     def ref(self) -> dict[str, str]:
@@ -75,15 +77,18 @@ class _Liste:
     def __init__(self) -> None:
         self.kanitlar: list[Kanit] = []
 
-    def ekle(self, etiket: str, kimlik: str, yol: str, deger: str, kaynak: str = "") -> None:
-        self.kanitlar.append(Kanit(len(self.kanitlar) + 1, etiket, deger, kimlik, yol, kaynak))
+    def ekle(self, etiket: str, kimlik: str, yol: str, deger: str, kaynak: str = "", bant: str = "") -> None:
+        self.kanitlar.append(Kanit(len(self.kanitlar) + 1, etiket, deger, kimlik, yol, kaynak, bant))
 
-    def num(self, etiket: str, kimlik: str, cikti: dict, yol: str, bant: bool = False) -> bool:
-        """Yoldaki {value, unit} değerini ekler; değer yoksa satır yazılmaz."""
+    def num(self, etiket: str, kimlik: str, cikti: dict, yol: str, bant: bool = False, metinde_bant: bool = False) -> bool:
+        """Yoldaki {value, unit} değerini ekler; değer yoksa satır yazılmaz.
+
+        metinde_bant: model merkez değeri görür, iş emrine bant yazılır.
+        """
         dugum, _ = yol_coz(cikti, yol)
         if not isinstance(dugum, dict) or not isinstance(dugum.get("value"), (int, float)):
             return False
-        self.ekle(etiket, kimlik, yol, num_goster(dugum, bant))
+        self.ekle(etiket, kimlik, yol, num_goster(dugum, bant), bant=num_goster(dugum, True) if metinde_bant else "")
         return True
 
 
@@ -100,7 +105,8 @@ def _olculenler(liste: _Liste, kimlik: str, kanit: dict) -> None:
         liste.num("uydu ölçümlerinin medyanı", kimlik, kanit, "reconciliation.uncaptured_t_h") \
             or liste.num("uydu ölçümlerinin medyanı", kimlik, kanit, f"{yer['uydu']}.value")
     if "sayac" in yer:
-        liste.num("motora giren metan", kimlik, kanit, f"{yer['sayac']}.value")
+        # Sayaçla uydu aynı rakama yuvarlanabiliyor (Seymen: 5,1 ve 5,1). Teyit sanılmasın: sayaç bantla yazılır.
+        liste.num("motora giren metan", kimlik, kanit, f"{yer['sayac']}.value", metinde_bant=True)
 
 
 def _yakalama(liste: _Liste, ciktilar: dict[str, dict], kimlik: str, kanit: dict) -> None:

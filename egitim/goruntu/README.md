@@ -59,6 +59,8 @@ Sonuçlar görülmeden yazıldı. Üçü birden sağlanmazsa eşik yöntemi kal�
 
 ## Sonuçlar
 
+**Güncel sonuç:** yayımlanan, ImageNet ön eğitimli ağ 59 Türk tüyünde ortanca %8,4 sapıyor; eşik yöntemi %6,2. Ayrıntı: [`docs/MODEL_KARTI_TUYOLCER.md`](../../docs/MODEL_KARTI_TUYOLCER.md). Aşağısı ilk denemeye aittir.
+
 **Ağ henüz eşik yöntemini geçmedi; varsayılan eşik yöntemidir.**
 
 Aşağıdaki ağ, ImageNet ağırlığı **olmadan**, 9 dakikada (yaklaşık 950 adım, GPU başka bir eğitimle paylaşılırken) eğitildi. Yayımlanacak model değildir; hattın çalıştığını ve tarifin yönünü gösterir. ImageNet'li 40 dakikalık koşunun sayıları `cikti/degerlendirme.json` dosyasından alınıp buraya yazılmalıdır.
