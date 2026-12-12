@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -277,6 +278,7 @@ def tur_sonu(belirtec) -> str:
 
 
 def transformers_modeli(ad: str, lora: str | None, en_cok: int, dort_bit: bool = False) -> Callable[[list[list[dict]]], list[str]]:
+    os.environ.setdefault("USE_HUB_KERNELS", "NO")  # NVIDIA kartta Hub'dan kod yüklenmesin (egit.py ile aynı)
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 

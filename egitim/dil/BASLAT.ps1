@@ -6,6 +6,7 @@ param([double]$Saat = 3)
 $ErrorActionPreference = "Continue"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $env:PYTHONUTF8 = "1"
+$env:USE_HUB_KERNELS = "NO"
 Set-Location $PSScriptRoot
 
 function Adim($metin) { Write-Host ""; Write-Host "== $metin" -ForegroundColor Cyan }

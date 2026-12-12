@@ -22,6 +22,8 @@ import warnings
 from pathlib import Path
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
+# NVIDIA kartta transformers isteğe bağlı bir hızlandırıcıyı Hub'dan yüklemeye çalışır; çevrimdışı çalıştığımız için kapalı.
+os.environ.setdefault("USE_HUB_KERNELS", "NO")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 warnings.filterwarnings("ignore", category=FutureWarning)
 for akis in (sys.stdout, sys.stderr):
