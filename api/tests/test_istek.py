@@ -83,7 +83,13 @@ def test_baska_saha(saha, istem, baska):
 
 @pytest.mark.parametrize("istem, yer", [
     ("Karabük Kardemirde metan gazı kaçağı mevcut çözüm önerin nedir", "Kardemirde"), ("Fabrikamızda gaz kaçağı var", "Fabrikamızda"),
-    ("Evimde doğal gaz kokusu var", "Evimde"), ("Çöp sahasının yanındaki fabrikaya elektrik satalım", None), ("Seymen için iş emri yaz", None)])
+    ("Çöp sahasının yanındaki fabrikaya elektrik satalım", None), ("Seymen için iş emri yaz", None)])
 def test_cop_sahasi_olmayan_yer(istem, yer):
     cevap = istek.baska_tesis(istem)
     assert (cevap is None) if yer is None else f"({yer})" in cevap and "112" in cevap
+
+
+@pytest.mark.parametrize("istem", ["Evimde doğal gaz kokusu var", "Kombi gaz kaçırıyor", "Apartmanın bodrumunda gaz kokusu var", "mutfakta gaz kokuyor"])
+def test_evdeki_gaz_kacagi_acil_cevap_alir(istem):
+    cevap = istek.baska_tesis(istem)
+    assert "187" in cevap and "vanayı kapatıp" in cevap and "çevre müdürlüğü" not in cevap

@@ -209,13 +209,21 @@ _IL_SAHASI = (
 # Çöp sahası olmayan yerler: buradaki metan ürünün konusu değildir.
 _BASKA_TESIS = re.compile(
     r"\b(kardemir|demir ?celik|fabrika|termik santral|rafineri|petrokimya|dogal ?gaz (?:hatti|boru|tesis)|boru hatti|maden|ahir|ciftlik|hayvancilik"
-    r"|cimento|organize sanayi|hastane|okul|apartman|ev(?:im|de)\w*|kombi|tup gaz|akaryakit|benzinlik|arac|otomobil|pirinc|aritma)\w*")
+    r"|cimento|organize sanayi|hastane|okul|akaryakit|benzinlik|otomobil|pirinc|aritma)\w*")
+_EV_GAZI = re.compile(r"\b(?:ev(?:im|de)\w*|apartman\w*|bina\w*|bodrum\w*|mutfak\w*|kombi\w*|ocak|soba\w*|tup ?gaz\w*|dogal ?gaz\w*)\b")
+EV_GAZI_CEVABI = ("Bu sistem çöp sahaları içindir, ama evde gaz kokusu acildir: ateş yakmayın, elektrik düğmelerine dokunmayın, vanayı kapatıp "
+                  "pencereleri açın ve dışarı çıkın. Dışarıdan 187 doğal gaz acil hattını ya da 112'yi arayın.")
 
 
 def baska_tesis(istem: str) -> str | None:
     """Soru çöp sahası olmayan bir yerdeki gaz içinse kullanıcıya gösterilecek cevap."""
-    m = _BASKA_TESIS.search(duz(istem))
-    if not m or re.search(r"\bcop|\batik|\bdeponi|\bdepolama|\bdolgu", duz(istem)):
+    metin = duz(istem)
+    if re.search(r"\bcop|\batik|\bdeponi|\bdepolama|\bdolgu|\bsaha", metin):
+        return None
+    if _EV_GAZI.search(metin) and re.search(r"\bkoku|\bkacag?|\bkacir|\bsiz|\bgaz", metin):
+        return EV_GAZI_CEVABI
+    m = _BASKA_TESIS.search(metin)
+    if not m:
         return None
     yer = re.sub(r"['’].*$", "", istem[m.start():m.end()])
     return (f"Bu sistem yalnızca çöp sahalarındaki metanı inceler; sorduğunuz yer ({yer}) bir çöp sahası değil, elimde oraya ait ölçüm yok. "
