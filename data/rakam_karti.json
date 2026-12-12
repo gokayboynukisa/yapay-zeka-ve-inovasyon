@@ -1,0 +1,44 @@
+{
+  "surum": "v3",
+  "tarih": "2026-12-12",
+  "sabitler": {
+    "K_LHV_MWH_T":   {"deger": 13.8889, "birim": "MWh/t CH4", "kaynak": "CH4 alt ısıl değeri 50,0 MJ/kg", "guven": "yuksek"},
+    "K_ETA":         {"deger": 0.35, "alt": 0.30, "ust": 0.413, "birim": "oran", "kaynak": "EPA LMOP %30-40; Jenbacher J420 etiketi %41,3; merkez varsayım", "guven": "orta"},
+    "K_GWP100":      {"deger": 28, "birim": "t CO2e/t CH4", "kaynak": "IPCC AR5, Türkiye ulusal bildirimi", "guven": "yuksek"},
+    "K_OX":          {"deger": 0.1, "alt": 0.0, "ust": 0.1, "birim": "oran", "kaynak": "IPCC 2006 C5 Tablo 3.2", "guven": "yuksek"},
+    "K_IMHA":        {"deger": 0.98, "birim": "oran", "kaynak": "Motorda metan imha verimi", "guven": "orta"},
+    "K_NET_BRUT":    {"deger": 0.934, "birim": "oran", "kaynak": "İSTAÇ net / İBB brüt, 2025", "guven": "orta"},
+    "K_OPEX":        {"deger": 1941, "birim": "TL/MWh", "kaynak": "EPA LMOP 300 $/kW/yıl, %90 KF", "guven": "orta"},
+    "K_SEBEKE_EF":   {"deger": 0.427, "birim": "t CO2e/MWh", "kaynak": "ETKB 2024", "guven": "orta"},
+    "K_MESKEN_KWH":  {"deger": 1826, "birim": "kWh/yıl", "kaynak": "EPDK 2025", "guven": "orta"},
+    "K_USDTRY":      {"deger": 51.0188, "birim": "TL/USD", "kaynak": "TCMB 12.12.2026", "guven": "yuksek"},
+    "P01":           {"deger": 3141.76, "birim": "TL/MWh", "kaynak": "EPİAŞ PTF günlük ortalama 12.12.2026 (donmuş)", "guven": "orta"},
+    "P02":           {"deger": 6785.50, "birim": "TL/MWh", "kaynak": "YEKDEM 13,3 ¢/kWh, Seymen 2021-2030 (EPDK nihai YEK listesi)", "guven": "yuksek"}
+  },
+  "seymen": {
+    "S01_isletmedeki_guc_mw": {"deger": 43.834, "kaynak": "EPDK 2026 nihai YEK listesi, 31 ünite", "guven": "yuksek"},
+    "S10_lisans_tavani_mw": {"deger": 51.972, "kaynak": "EPDK YEKDEM'e esas güç", "guven": "yuksek"},
+    "brut_uretim_mwh": {"2021": 207281.71, "2022": 241614.607, "2023": 256939.5, "2024": 238949.004, "2025": 217732.0},
+    "net_uretim_mwh": {"2023": 240471, "2024": 222410, "2025": 203282},
+    "isletmedeki_guc_yillik_mw": {"2023": 36.764, "2024": 42.08, "2025": 43.834},
+    "uydu_kg_saat": [5299, 4024, 11969, 4919, 5451, 4802],
+    "uydu_gozlem_gunu": 8, "uydu_tespit_gunu": 8,
+    "climate_trace_t_yil": 9301,
+    "savunulabilir_kacak_t_saat": {"deger": 5.11, "alt": 4.0, "ust": 6.0}
+  },
+  "karabuk": {
+    "climate_trace_t_yil": 556,
+    "ysepa_at1_t_yil": 1140,
+    "ipcc_tier1_t_yil": {"alt": 2700, "ust": 3380},
+    "uydu_tuy_sayisi": 0, "uydu_goruntuleme": 2,
+    "sayac": null,
+    "kurul_son_tarih": "2026-12-31"
+  },
+  "beklenen": {
+    "M01_yakalanan_t_saat": {"deger": 5.11, "alt": 4.33, "ust": 5.97},
+    "S05_kf_2025": 0.567, "S07_bos_mw": 18.98, "I02_bos_mw_90": 14.59,
+    "V02_gwh_brut_1ts": 42.6, "V03_mtl": 124.9, "V03n_mtl": 47.7, "V04_mtl": 269.8, "V04n_mtl": 192.6,
+    "A01n_mwh": 37189, "A02_mtl": 116.8, "A02n_mtl": 44.7, "A03_brut_mtl": 252.3, "A03_net_mtl": 180.2,
+    "A04_tco2e": {"alt": 199200, "ust": 221300}
+  }
+}
