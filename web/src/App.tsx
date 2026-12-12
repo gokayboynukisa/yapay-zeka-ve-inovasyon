@@ -58,7 +58,7 @@ function SahaSayfasi({ detay, sahalar, api, saglik, onSahaSec }: { detay: SiteDe
     <>
       <div className="ilk-ekran">
         <HaritaAlani sahalar={sahalar} detay={detay} onSahaSec={onSahaSec} />
-        <Taniklar detay={detay} />
+        <Taniklar detay={detay} onAjan={() => document.getElementById("ajan-baslik")?.scrollIntoView({ behavior: "smooth" })} />
       </div>
       <Sonuc detay={detay} api={api} />
       <Ajan saha={detay.summary} api={api} saglik={saglik} />
@@ -78,7 +78,7 @@ function Govde({ api }: { api: Kaynak }) {
     <>
       <header className="ust">
         <p className="marka">
-          <b>SIFIR KAÇAK</b> <span>Üç tanık, tek iş emri</span>
+          <b>SIFIR KAÇAK</b> <span>Çöp sahası metanı için yapay zekâ destekli iş emri asistanı</span>
         </p>
         <nav aria-label="Saha seçimi">
           {GORUNUMLER.map((g) => (

@@ -16,7 +16,7 @@ function MetanDengesi({ r }: { r: Record<string, Num> }) {
     <figure className="denge">
       <figcaption>
         Sahada saatte yaklaşık <b>{duz({ ...toplam, unit: "ton" })}</b> metan oluşuyor
-        {toplam.low != null && toplam.high != null && <span className="soluk"> (bant {yaz(toplam).bant}, hesap)</span>}
+        {toplam.low != null && toplam.high != null && <span className="soluk"> (bant {yaz(toplam).bant}; hesap, uydu medyanı yıl boyunca sürerse: varsayım)</span>}
       </figcaption>
       <div className="denge-serit">
         <div className="denge-motor" style={{ width: pay(motor.value) }}>
@@ -88,7 +88,7 @@ function Acik({ k, taban, onTaban, fiyat }: { k: LossResult; taban: FiyatTabani;
           <dd><Deger n={r.energy_net_mwh} /></dd>
         </div>
         <div>
-          <dt>Önlenen salım</dt>
+          <dt>Önlenebilecek salım (varsayım)</dt>
           <dd><Deger n={r.co2e_t} /></dd>
         </div>
         <div>
@@ -97,10 +97,11 @@ function Acik({ k, taban, onTaban, fiyat }: { k: LossResult; taban: FiyatTabani;
         </div>
       </dl>
       {fiyat && taban === "ptf" && <CanliFiyat f={fiyat} />}
-      {k.notes.length > 0 && (
+      {k.notes[0] && <p className="acik-varsayim"><Metin>{k.notes[0]}</Metin></p>}
+      {k.notes.length > 1 && (
         <details className="notlar">
-          <summary>Varsayımlar ({k.notes.length})</summary>
-          <ul>{k.notes.map((n) => <li key={n}><Metin>{n}</Metin></li>)}</ul>
+          <summary>Diğer varsayımlar ({k.notes.length - 1})</summary>
+          <ul>{k.notes.slice(1).map((n) => <li key={n}><Metin>{n}</Metin></li>)}</ul>
         </details>
       )}
     </div>

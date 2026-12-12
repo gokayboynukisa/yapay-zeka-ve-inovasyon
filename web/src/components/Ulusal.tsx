@@ -9,7 +9,7 @@ export function Ulusal({ sahalar, onSec }: { sahalar: SiteSummary[]; onSec: (id:
   return (
     <section className="taniklar ulusal" aria-labelledby="ulusal-baslik">
       <h2 id="ulusal-baslik">Uydunun tüy gördüğü {tuylu} atık sahası{tuylu < sahalar.length && " ve Karabük"}</h2>
-      <p className="hukum">Carbon Mapper kaynak ortalaması, tespit sıklığıyla ağırlıklı, t/saat. Yıllık envanter değildir.</p>
+      <p className="hukum">Carbon Mapper kaynak ortalaması, tespit sıklığıyla ağırlıklı, t/saat. Yıllık envanter değildir. Seymen sayfasındaki değer ölçümlerin medyanıdır; buradaki ortalama, 25 Kasım 2025'teki yüksek ölçüm yüzünden daha büyüktür.</p>
       {sirali.length === 0 ? (
         <p className="durum-notu">Kaynak listesi: {VERI_YOK}.</p>
       ) : (

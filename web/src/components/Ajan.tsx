@@ -8,7 +8,7 @@ import { Metin } from "./Ortak";
 
 const CUMLELER: Record<string, [string, string]> = {
   seymen: [
-    "Seymen için 25 milyon TL bütçeyle en hızlı geri dönen müdahaleler neler? İş emri taslağı yaz.",
+    "Seymen için 25 milyon TL bütçeyle en çok metanı hangi müdahale yakalar? İş emri taslağı yaz.",
     "Seymen'de kaçan metanın yıllık bedelini çıkar ve 60 milyon TL bütçeyle iş emri taslağı yaz.",
   ],
   karabuk: [
@@ -93,7 +93,7 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
             const isEmri = isEmriCikar(e) ?? k.isEmri;
             const yeniMod = e.data?.mode in MOD ? e.data.mode : k.mod;
             const durum = e.type === "done" ? (isEmri ? "bitti" : "hata") : k.durum;
-            const hata = e.type === "done" && !isEmri ? "Koşu iş emri üretmeden bitti." : k.hata;
+            const hata = e.type === "error" ? String(e.data?.message ?? "") : e.type === "done" && !isEmri ? k.hata || "Koşu iş emri üretmeden bitti." : k.hata;
             return { ...k, isEmri, mod: yeniMod, durum, hata, iz: izeEkle(k.iz, e) };
           });
         },

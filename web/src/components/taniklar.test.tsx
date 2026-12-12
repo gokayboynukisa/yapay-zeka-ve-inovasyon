@@ -36,3 +36,17 @@ it("eksik tanık gizlenmez, boş koltuk olarak çizilir ve sıfır yazılmaz", (
   expect(html).not.toContain("3.040");
   expect(html).toContain("2.700–3.380");
 });
+
+it("sayaç ile uydu aynı rakama yuvarlanıyorsa bunun teyit olmadığı yazılır", () => {
+  const ciz = (uydu: number) =>
+    renderToStaticMarkup(
+      <Taniklar
+        detay={saha([
+          tanik("sayac", { status: "ok", value: { id: "s", value: 5.113, unit: "t CH4/saat", confidence: "orta", source: "" } }),
+          tanik("uydu", { status: "ok", value: { id: "u", value: uydu, unit: "t CH4/saat", confidence: "yuksek", source: "" } }),
+        ])}
+      />,
+    );
+  expect(ciz(5.109)).toContain("Sayaçtaki 5,11 ile aynı çıkması tesadüftür");
+  expect(ciz(4.8)).not.toContain("tesadüftür");
+});

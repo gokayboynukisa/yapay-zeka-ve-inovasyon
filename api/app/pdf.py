@@ -23,7 +23,7 @@ ETIKET = {
     "collection_opex_tl": "Toplama işletme gideri",
     "cash_ptf_tl": "Yıllık nakit (PTF)", "cash_yekdem_tl": "Yıllık nakit (YEKDEM)",
     "payback_ptf_years": "Geri ödeme (PTF)", "payback_yekdem_years": "Geri ödeme (YEKDEM)",
-    "co2e_t": "Önlenen salım", "households": "Mesken karşılığı",
+    "co2e_t": "Önlenebilecek salım (varsayım)", "households": "Mesken karşılığı",
     "used_mw": "Planın doldurduğu güç", "idle_mw": "Boş motor kapasitesi",
 }
 VERI_KAYNAKLARI = {
@@ -39,11 +39,12 @@ def _deger(value: float) -> str:
 
 def _num_text(num: Num) -> str:
     milyon = num.unit.startswith("TL") and "/MWh" not in num.unit and abs(num.value) >= 1e6
+    bin_ton = num.unit.startswith("t CO2e") and abs(num.value) >= 1e4  # varsayımlı rakama sahte kesinlik verilmez
 
     def yaz(value: float) -> str:
-        return tr(value / 1e6, 1) if milyon else _deger(value)
+        return tr(value / 1e6, 1) if milyon else tr(value / 1e3, 0) if bin_ton else _deger(value)
 
-    text = f"{yaz(num.value)} {'milyon ' if milyon else ''}{num.unit}"
+    text = f"{yaz(num.value)} {'milyon ' if milyon else 'bin ' if bin_ton else ''}{num.unit}"
     if num.low is not None and num.high is not None and num.low != num.high:
         text += f" ({yaz(num.low)} – {yaz(num.high)})"
     return text
@@ -88,7 +89,7 @@ class _Belge(FPDF):
         self.cell(0, 5, f"Sayfa {self.page_no()}/{{nb}}", align="R")
 
     def baslik(self, text: str) -> None:
-        if self.will_page_break(22):
+        if self.will_page_break(32):  # başlık, tablosunun ilk satırlarından ayrı düşmesin
             self.add_page()
         self.ln(3)
         self.set_font("Noto", "B", 11)

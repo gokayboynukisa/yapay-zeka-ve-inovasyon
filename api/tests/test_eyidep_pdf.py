@@ -23,6 +23,7 @@ def test_karabuk_gross_matches_number_card_and_recovery_stays_unknown():
     assert geri["Miktar"] is None and geri["Toplam (ton CO2e)"] is None and geri["Notasyon"].startswith("TE")
     assert "ch4_t_yil_alt" not in row["toplam"]
     assert any("Ölçüm gerekli" in u for u in row["uyarilar"])
+    assert row["yil"] is None and row["satirlar"][0]["Veri Kalitesi"] == "D"
 
 
 def test_seymen_total_is_waste_minus_metered_recovery():
@@ -32,7 +33,9 @@ def test_seymen_total_is_waste_minus_metered_recovery():
     assert geri["Toplam (ton CO2e)"] < 0 < atik["Toplam (ton CO2e)"]
     assert toplam["co2e_t_yil"] == pytest.approx(atik["Toplam (ton CO2e)"] + geri["Toplam (ton CO2e)"], rel=0.001)
     assert toplam["ch4_t_yil_alt"] < toplam["ch4_t_yil"] < toplam["ch4_t_yil_ust"]
+    assert toplam["co2e_t_yil_alt"] < toplam["co2e_t_yil"] < toplam["co2e_t_yil_ust"]
     assert "envantere girmez" in row["uydu_tutarlilik"]
+    assert any("saatte yaklaşık 2,3 t metana" in u and "(5,1 t)" in u for u in row["uyarilar"])
 
 
 @pytest.mark.parametrize("site_id", ["seymen", "karabuk"])

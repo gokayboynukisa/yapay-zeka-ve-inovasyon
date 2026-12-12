@@ -10,7 +10,7 @@ const TOPLAM: Record<string, string> = {
   budget_tl: "Bütçe",
   captured_t_h: "Ek yakalanan metan",
   energy_net_mwh: "Net elektrik",
-  co2e_t: "Önlenen salım",
+  co2e_t: "Önlenebilecek salım (varsayım)",
   cash_ptf_tl: "Yıllık nakit, PTF",
   payback_ptf_years: "Geri ödeme, PTF",
   used_mw: "Doldurulan motor gücü",
