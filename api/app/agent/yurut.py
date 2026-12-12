@@ -65,6 +65,8 @@ async def yurut(kosu: Kosu, istemci: Any = None, *, canli_yedek: bool = False) -
                 _yedege_gec(kosu, "kural", "Kayıt okunamadı.")
         if kosu.mod == "kural" and kosu.is_emri is None:
             await kural_kosusu(kosu)
+    except KapsamDisi as e:
+        kosu.yay("error", message=str(e), kapsam_disi=True)  # arıza değil, kullanıcıya cevaptır
     except KosuHatasi as e:
         kosu.yay("error", message=str(e))
     except Exception:

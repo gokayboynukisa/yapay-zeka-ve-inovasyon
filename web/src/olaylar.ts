@@ -135,7 +135,7 @@ export function izeEkle(iz: IzSatiri[], e: AgentEvent): IzSatiri[] {
     case "fallback":
       return [...iz, satir({ tur: "uyari", baslik: "Yedek moda geçildi", ayrinti: metin(d.reason ?? d.message ?? d.neden) })];
     case "error":
-      return [...iz, satir({ tur: "ret", baslik: "Koşu durdu", ayrinti: metin(d.message ?? d.mesaj ?? d.reason) })];
+      return [...iz, satir({ tur: d.kapsam_disi ? "not" : "ret", baslik: d.kapsam_disi ? "Cevap verildi" : "Koşu durdu", ayrinti: metin(d.message ?? d.mesaj ?? d.reason) })];
     default:
       return iz;
   }

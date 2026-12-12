@@ -300,7 +300,7 @@ async def yerel_kosu(kosu: Kosu, istemci: httpx.AsyncClient | None = None) -> No
         async with istemci_olustur() as yeni:
             return await yerel_kosu(kosu, yeni)
 
-    if aciklama := istek.baska_saha(kosu.istem, kosu.saha_id):
+    if aciklama := istek.baska_tesis(kosu.istem) or istek.baska_saha(kosu.istem, kosu.saha_id):
         raise KapsamDisi(aciklama)
     kanit = await _arac(kosu, "saha_kaniti")
     # Model tek başına karar vermez: ilgili isteği geri çevirebiliyor, kısa ve ilgisiz soruyu da kaçırabiliyor.

@@ -357,7 +357,7 @@ def test_kapsam_disi_istek_kibarca_geri_cevrilir(istem, sorulan):
     llama = SahteLlama(karar("kapsam_disi", None))
     kosu = kos(llama, istem=istem)
     assert kosu.is_emri is None and araclar(kosu) == ["saha_kaniti"] and len(llama.istekler) == sorulan
-    assert veri(kosu, "error") == [{"message": yerel.KAPSAM_DISI}] and not veri(kosu, "fallback")
+    assert veri(kosu, "error") == [{"message": yerel.KAPSAM_DISI, "kapsam_disi": True}] and not veri(kosu, "fallback")
     assert veri(kosu, "done") == [{"mode": "yerel", "ok": False}]
 
 
@@ -471,7 +471,7 @@ def test_yerel_model_kapaliyken_konu_disi_istegi_claude_geri_cevirir(monkeypatch
     claude = SahteClaude(*[sse([{"type": "text", "text": "Bu istek konu dışı."}], "end_turn")] * 2)
     monkeypatch.setattr(yurut, "istemci_olustur", lambda: claude.istemci)
     kosu = kos(SahteLlama(500), istem="İklim krizi kaç yılında başladı?", canli_yedek=True)
-    assert kosu.is_emri is None and veri(kosu, "error") == [{"message": "Bu istek konu dışı."}]
+    assert kosu.is_emri is None and veri(kosu, "error") == [{"message": "Bu istek konu dışı.", "kapsam_disi": True}]
     assert claude.istekler[1]["messages"][-1]["content"] == canli.KAPSAM_SORUSU and [g["to"] for g in veri(kosu, "fallback")] == ["canli"]
 
 

@@ -197,17 +197,29 @@ _KONUYA_YAKIN = re.compile(
 _BASKA_KONU = re.compile(
     r"\bsiir|\bhikaye|\bmasal|\bfikra|\bsarki|\bfilm|\bdizi\b|\btarif(?:i|ini)?\b(?! uzerinden| et)|\byemek(?! art)|\bcorba|\bmidem|\bkarnim|\bfutbol|\bbasketbol|\bmac[i]?\b|\bderbi|\bsigara|\bcop adam"
     r"|\btatil|\btelefon|\bbilgisayar|\byazilim|\bisletim sis|\bodev|\bsinav|\bsevgil|\bburc|\bdugun|\boyun|\bkelime|\bkoken|\banlami\b|\bhava (?:nasil|durum)|\bgezi|\bgezil"
-    r"|\bnufus|\bplaka|\bmail\b|\btercume|\bceviri|\btelaffuz|\bdoviz|\bdolar kur|\baltin (?:fiyat|yuksel)|\bfatura|\bpirinc|\brafineri|\bsu kayip|\bmeydan duzen|\bjeotermal|\bmaden|\bkanaliz|\bkonteyner|\bkamyon|\btoplama saat|\bmarka oner")
+    r"|\bnufus|\bplaka|\bmail\b|\btercume|\bceviri|\btelaffuz|\bdoviz|\bdolar kur|\baltin (?:fiyat|yuksel)|\bfatura|\bsu kayip|\bmeydan duzen|\bjeotermal|\bkanaliz|\bkonteyner|\bkamyon|\btoplama saat|\bmarka oner")
 _GUN_ADI = {"Çarşamba"}  # ilçe adı, haftanın günüyle karışır; sahası il adıyla (Samsun) tanınır
 # Yalnız yalın ad ve hâl ekleri: "Aydın'da" eşleşir, "aydınlatma" eşleşmez.
 _HAL_EKI = r"(?:['’]\w+|[dt]e(?:ki)?|[dt]a(?:ki)?|n?[iu]n|y?[eaiu])?"
-# İl adı ancak bir sahayı gösteriyorsa başka sahadır: "Zonguldak için", "Ankara'da iş emri yaz", "Karabük'teki çöplük".
-# "Ankara'daki Bakanlığa", "Ankara'ya gönderilecek", "Zonguldak'tan gelen" ve "Karabük'teki yarışma" değildir.
+# İstekte başka bir ilin adı geçiyorsa soru orası içindir. Atığın geldiği yer ("Zonguldak'tan gelen"), alıcı ("Ankara'ya
+# gönderilecek"), "Ankara'daki Bakanlık" ve "Karabük'teki yarışma" gibi kullanımlar sahayı göstermez.
 _IL_SAHASI = (
-    r"(?:\W+(?:(?:il|ili|belediyesi|buyuksehir|merkez)\w*\W+)?(?:icin\b|is em|cop(?:luk\w*|\b)|saha\w*|metan|olcum|kaca[kg]|sizinti|ne durum|nasil|plan\b|tesis\w*|deponi|depolama|duzenli|kati atik)"
-    r"|['’]?n?[iu]n\W+(?:\w+\W+)?(?:cop|saha|metan|kaca[kg]|tesis|deponi|durum)"
-    r"|['’]?[dt][ea]\W+(?:\w+\W+){0,2}?(?:is em|cop(?:luk\w*|\b)|saha\w*|metan|olcum|kaca[kg]|sizinti|gaz|durum|ne yap)"
+    r"(?:\b(?!['’]?\w)(?!\W+(?:birim\w*|valili\w*|universite\w*|juri\w*|yarisma\w*))|['’]?n?[iu]n\b|['’]?[dt][ea]\b"
     r"|['’]?[dt][ea]ki\W+(?:cop(?:luk\w*|\b)|saha\w*|tesis\w*|deponi|depolama|duzenli|kati atik|metan|kaca[kg]))")
+# Çöp sahası olmayan yerler: buradaki metan ürünün konusu değildir.
+_BASKA_TESIS = re.compile(
+    r"\b(kardemir|demir ?celik|fabrika|termik santral|rafineri|petrokimya|dogal ?gaz (?:hatti|boru|tesis)|boru hatti|maden|ahir|ciftlik|hayvancilik"
+    r"|cimento|organize sanayi|hastane|okul|apartman|ev(?:im|de)\w*|kombi|tup gaz|akaryakit|benzinlik|arac|otomobil|pirinc|aritma)\w*")
+
+
+def baska_tesis(istem: str) -> str | None:
+    """Soru çöp sahası olmayan bir yerdeki gaz içinse kullanıcıya gösterilecek cevap."""
+    m = _BASKA_TESIS.search(duz(istem))
+    if not m or re.search(r"\bcop|\batik|\bdeponi|\bdepolama|\bdolgu", duz(istem)):
+        return None
+    yer = re.sub(r"['’].*$", "", istem[m.start():m.end()])
+    return (f"Bu sistem yalnızca çöp sahalarındaki metanı inceler; sorduğunuz yer ({yer}) bir çöp sahası değil, elimde oraya ait ölçüm yok. "
+            "Oradaki bir gaz kaçağını tesisin işletmecisine ve ilin çevre müdürlüğüne bildirin; gaz kokusu ya da patlama tehlikesi varsa 112'yi arayın.")
 
 
 def konu(istem: str, saha_id: str) -> Literal["acik", "belirsiz", "disi"]:

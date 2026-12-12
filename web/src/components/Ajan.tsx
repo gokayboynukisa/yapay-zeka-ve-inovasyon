@@ -41,8 +41,10 @@ interface Kosu {
   iz: IzSatiri[];
   isEmri: WorkOrder | null;
   hata: string;
+  /** Hata değil: istek bu sahayla ilgili olmadığı için verilen cevap. */
+  cevap: boolean;
 }
-const BOS_KOSU: Kosu = { durum: "bos", mod: null, runId: null, iz: [], isEmri: null, hata: "" };
+const BOS_KOSU: Kosu = { durum: "bos", mod: null, runId: null, iz: [], isEmri: null, hata: "", cevap: false };
 
 function IzPaneli({ kosu }: { kosu: Kosu }) {
   if (kosu.durum === "bos")
@@ -103,7 +105,7 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
             const yeniMod = e.data?.mode in MOD ? e.data.mode : k.mod;
             const durum = e.type === "done" ? (isEmri ? "bitti" : "hata") : k.durum;
             const hata = e.type === "error" ? String(e.data?.message ?? "") : e.type === "done" && !isEmri ? k.hata || "Koşu iş emri üretmeden bitti." : k.hata;
-            return { ...k, isEmri, mod: yeniMod, durum, hata, iz: izeEkle(k.iz, e) };
+            return { ...k, isEmri, mod: yeniMod, durum, hata, cevap: k.cevap || !!e.data?.kapsam_disi, iz: izeEkle(k.iz, e) };
           });
         },
         () => no === kosuNo.current && setKosu((k) => (k.durum === "calisiyor" ? { ...k, durum: k.isEmri ? "bitti" : "hata", hata: "Bağlantı koptu." } : k)),
@@ -170,7 +172,7 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
               İş emrine git
             </button>
           )}
-          {kosu.durum === "hata" && (
+          {kosu.durum === "hata" && !kosu.cevap && (
             <div className="durum-notu durum-hata" role="alert">
               <p>{kosu.hata || "Koşu tamamlanamadı."}</p>
               <button type="button" className="dugme" onClick={() => void baslat(istem.trim())}>Yeniden dene</button>
@@ -186,8 +188,8 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
               dogrula={(wo) => api.dogrula(kosu.runId!, wo)}
             />
           ) : (
-            <div className="kagit kagit-bos">
-              <p>{kosu.durum === "calisiyor" ? "İş emri hazırlanıyor…" : "İş emri taslağı burada açılacak."}</p>
+            <div className="kagit kagit-bos" role={kosu.cevap ? "status" : undefined}>
+              <p>{kosu.cevap ? kosu.hata : kosu.durum === "calisiyor" ? "İş emri hazırlanıyor…" : "İş emri taslağı burada açılacak."}</p>
             </div>
           )}
         </div>

@@ -65,6 +65,7 @@ def test_konu(beklenen, istemler):
 
 
 @pytest.mark.parametrize("saha, istem, baska", [
+    ("seymen", "Karabük merkezde metan kaçağı mevcut, çözüm önerin nedir", "Karabük"), ("seymen", "Karabük durumu nasıl", "Karabük"),
     ("seymen", "Karabük iş emri yaz", "Karabük"), ("seymen", "Karabük'te sızıntı var mı?", "Karabük"), ("seymen", "Karabük'teki çöplük için iş emri yaz", "Karabük"),
     ("seymen", "Antep çöp sahası için iş emri yaz", "Antep"), ("seymen", "eskisehir icin is emri yaz", "Eskişehir"),
     ("seymen", "Komurcuoda icin is emri yaz", "Kömürcüoda"), ("seymen", "İstanbul Odayeri'nde kaçak var mı?", "Odayeri"),
@@ -78,3 +79,11 @@ def test_konu(beklenen, istemler):
 def test_baska_saha(saha, istem, baska):
     aciklama = istek.baska_saha(istem, saha)
     assert (aciklama is None) if baska is None else baska in (aciklama or "")
+
+
+@pytest.mark.parametrize("istem, yer", [
+    ("Karabük Kardemirde metan gazı kaçağı mevcut çözüm önerin nedir", "Kardemirde"), ("Fabrikamızda gaz kaçağı var", "Fabrikamızda"),
+    ("Evimde doğal gaz kokusu var", "Evimde"), ("Çöp sahasının yanındaki fabrikaya elektrik satalım", None), ("Seymen için iş emri yaz", None)])
+def test_cop_sahasi_olmayan_yer(istem, yer):
+    cevap = istek.baska_tesis(istem)
+    assert (cevap is None) if yer is None else f"({yer})" in cevap and "112" in cevap

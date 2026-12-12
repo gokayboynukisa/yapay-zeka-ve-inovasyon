@@ -197,7 +197,7 @@ def test_konu_disi_istekte_is_emri_yazilmaz():
     sahte = SahteClaude(*[sse([{"type": "text", "text": cevap}], "end_turn")] * 2)
     kosu = kos(sahte=sahte, istem="Bana bir şiir yaz.")
     assert kosu.is_emri is None and "değilse araç çağırma" in sahte.istekler[1]["messages"][2]["content"]
-    assert "fallback" not in tipler(kosu) and veri(kosu, "error") == [{"message": cevap}]
+    assert "fallback" not in tipler(kosu) and veri(kosu, "error") == [{"message": cevap, "kapsam_disi": True}]
     assert veri(kosu, "done") == [{"mode": "canli", "ok": False}]
 
 

@@ -135,7 +135,7 @@ async def _olcum(kosu: Kosu, kanit_id: str, kanit: dict) -> dict:
 async def kural_kosusu(kosu: Kosu) -> None:
     """Sabit plan. İstemden yalnızca bütçe okunur."""
     kosu.yay("progress", text="Kural modu: istemden yalnızca bütçe okunur, cümle yorumlanmaz.")
-    if aciklama := istek.baska_saha(kosu.istem, kosu.saha_id):
+    if aciklama := istek.baska_tesis(kosu.istem) or istek.baska_saha(kosu.istem, kosu.saha_id):
         raise KapsamDisi(aciklama)
     butce = istek.butce(kosu.istem)
     # Yedek olarak çalışıyorsa isteğin konuyla ilgili olduğuna dil modeli karar vermiştir.
