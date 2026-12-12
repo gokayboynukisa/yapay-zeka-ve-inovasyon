@@ -13,4 +13,6 @@ def tuyolcer() -> dict:
     dosya = DATA / "tuyolcer.json"
     if not dosya.exists():
         raise HTTPException(503, "TüyÖlçer sonuçları henüz üretilmedi")
-    return json.loads(dosya.read_text(encoding="utf-8"))
+    sonuc = json.loads(dosya.read_text(encoding="utf-8"))
+    ag = DATA / "tuy_agi.json"
+    return sonuc | {"network": json.loads(ag.read_text(encoding="utf-8")) if ag.exists() else None}

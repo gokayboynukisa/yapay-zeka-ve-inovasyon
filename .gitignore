@@ -10,3 +10,7 @@ dist/
 data/raw/
 *.log
 .DS_Store
+# İlk denemenin ağırlığı; sonuçları model kartında, kullanılan ağ cikti/zayif altında
+egitim/goruntu/cikti/tuy_unet.onnx
+egitim/dil/model/
+egitim/dil/cikti/

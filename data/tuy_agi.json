@@ -1,0 +1,46 @@
+{
+ "accepted": false,
+ "training": {
+  "real_weak_labels": 854,
+  "plumes": 1492,
+  "backgrounds": 668
+ },
+ "turkey_test": {
+  "threshold": {
+   "mdape": 6.2,
+   "mdape_ci95": [
+    4.3,
+    9.6
+   ],
+   "within30": 89.8,
+   "n": 59,
+   "no_mask": 2
+  },
+  "network": {
+   "mdape": 8.4,
+   "mdape_ci95": [
+    5.1,
+    12.6
+   ],
+   "within30": 91.5,
+   "n": 59,
+   "no_mask": 0
+  },
+  "n_sites": 21
+ },
+ "plumes": {
+  "tan20261108t102056c74s4001-A": {
+   "q_kg_h": 5131,
+   "date": "2026-11-08"
+  },
+  "tan20260426t101019c46s4001-A": {
+   "q_kg_h": 5458,
+   "date": "2026-04-26"
+  },
+  "tan20260215t100049c41s4001-A": {
+   "q_kg_h": 5447,
+   "date": "2026-02-15"
+  }
+ },
+ "source": "Data by Carbon Mapper®"
+}

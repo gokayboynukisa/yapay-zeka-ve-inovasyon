@@ -1,0 +1,153 @@
+{
+ "model": {
+  "n_zayif_etiket": "854",
+  "n_zemin": "668",
+  "tur": "tam",
+  "kodlayici": "resnet18",
+  "on_egitim": "ImageNet",
+  "dogrulama_iou": "0.6067",
+  "esik": "0.25",
+  "lisans": "Data by Carbon Mapper®, ticari olmayan kullanım",
+  "n_tuy": "1492"
+ },
+ "esik_k": 1.0,
+ "yari_sentetik": {
+  "keskin": {
+   "n_tuy": 41,
+   "n_saha": 13,
+   "n_zemin": 35,
+   "n_deneme": 785,
+   "esik": {
+    "iou_q1": 0.712,
+    "iou_medyan": 0.882,
+    "iou_q3": 0.92,
+    "kesinlik": 0.922,
+    "duyarlilik": 1.0,
+    "debi_mdape": 3.955,
+    "zayif_ceyrek_iou": 0.679,
+    "zayif_ceyrek_debi_mdape": 11.431
+   },
+   "ag": {
+    "iou_q1": 0.727,
+    "iou_medyan": 0.818,
+    "iou_q3": 0.927,
+    "kesinlik": 0.973,
+    "duyarlilik": 0.91,
+    "debi_mdape": 3.931,
+    "zayif_ceyrek_iou": 0.764,
+    "zayif_ceyrek_debi_mdape": 7.092
+   },
+   "fark": {
+    "ag_daha_iyi_pay": 0.512,
+    "medyan": -0.063,
+    "medyan_ci95": [
+     -0.109,
+     0.017
+    ],
+    "q1": 0.015,
+    "q1_ci95": [
+     -0.14,
+     0.193
+    ]
+   }
+  },
+  "haleli": {
+   "n_tuy": 41,
+   "n_saha": 13,
+   "n_zemin": 35,
+   "n_deneme": 785,
+   "esik": {
+    "iou_q1": 0.583,
+    "iou_medyan": 0.694,
+    "iou_q3": 0.772,
+    "kesinlik": 0.784,
+    "duyarlilik": 1.0,
+    "debi_mdape": 8.523,
+    "zayif_ceyrek_iou": 0.528,
+    "zayif_ceyrek_debi_mdape": 18.362
+   },
+   "ag": {
+    "iou_q1": 0.693,
+    "iou_medyan": 0.765,
+    "iou_q3": 0.822,
+    "kesinlik": 0.85,
+    "duyarlilik": 0.95,
+    "debi_mdape": 7.212,
+    "zayif_ceyrek_iou": 0.726,
+    "zayif_ceyrek_debi_mdape": 16.486
+   },
+   "fark": {
+    "ag_daha_iyi_pay": 0.659,
+    "medyan": 0.071,
+    "medyan_ci95": [
+     0.026,
+     0.105
+    ],
+    "q1": 0.109,
+    "q1_ci95": [
+     0.036,
+     0.201
+    ]
+   }
+  }
+ },
+ "gercek_ham": {
+  "n_tuy": 59,
+  "n_saha": 21,
+  "esik": {
+   "maske_cikmayan": 2,
+   "model_0": {
+    "mdape": 8.9,
+    "mdape_ci95": [
+     7.8,
+     12.6
+    ],
+    "within30": 86.4,
+    "spearman": 0.954,
+    "n": 59
+   },
+   "model_a": {
+    "mdape": 6.2,
+    "mdape_ci95": [
+     4.3,
+     9.6
+    ],
+    "within30": 89.8,
+    "spearman": 0.953,
+    "n": 59
+   }
+  },
+  "ag": {
+   "maske_cikmayan": 0,
+   "model_0": {
+    "mdape": 13.2,
+    "mdape_ci95": [
+     10.5,
+     15.9
+    ],
+    "within30": 83.1,
+    "spearman": 0.957,
+    "n": 59
+   },
+   "model_a": {
+    "mdape": 8.4,
+    "mdape_ci95": [
+     5.1,
+     12.6
+    ],
+    "within30": 91.5,
+    "spearman": 0.956,
+    "n": 59
+   }
+  }
+ },
+ "karar": {
+  "kosullar": {
+   "zayıf uçta kazanç (Q1 farkının %95 alt sınırı > 0, iki kurulumda da)": false,
+   "medyan örtüşme gerilemiyor (iki kurulumda da)": false,
+   "gerçek ham dairelerde debi hatası kötüleşmiyor": false
+  },
+  "ag_kazandi": false,
+  "TUYOLCER_MASKE": "esik"
+ }
+}

@@ -96,6 +96,23 @@ Her tahmin, Seymen'i hiç görmemiş kattan gelir. Bant, 4.000 çekimlik Monte C
 
 Üstte ham raster, altta çıkarılan maske; soldan sağa 15.02.2026, 26.04.2026, 08.11.2026.
 
+## İkinci görüş: ince ayarlı derin ağ
+
+ImageNet ön eğitimli ResNet-18 kodlayıcılı bir U-Net'i, tüy sınırını eşik kuralı olmadan bulması için ince ayarladık. Türkiye kutusundaki hiçbir görüntü eğitime ya da model seçimine girmedi.
+
+| Deneme | Eğitim verisi | Türkiye'de ortanca sapma | Tüyü bulamadığı |
+|---|---|---|---|
+| Eşik yöntemi (üründeki) | — | %6,2 (4,3–9,6) | 2 / 59 |
+| Ağ, 1. deneme | gerçek tüy + başka sahanın gerçek arka planı, birleştirilmiş | %12,3 (6,6–18,7) | 11 / 59 |
+| Ağ, 2. deneme | + 854 gerçek ham görüntü, zayıf etiketli | %8,4 (5,1–12,6) | **0 / 59** |
+
+- **Zayıf etiket:** ham görüntülerin maskesi yayımlanmıyor, debisi yayımlanıyor. Etiket, eşiği sahne sahne değiştirip debiyi yayımlanan değere %5 içinde getiren maskedir.
+- **Karar:** Kabul kuralı sonuçtan önce yazıldı (`egitim/goruntu/degerlendir.py`) ve ağ kuralı geçmedi. Ana ölçüm eşik yöntemidir. Ağ, iki yöntemin ayrıştığı görüntüleri yakalayan ikinci görüştür.
+- **Ağın daha iyi olduğu yer:** kenarı yumuşak tüylerde örtüşme 0,77'ye karşı 0,69 (farkın %95 aralığı 0,03–0,11). 15.02.2026 Seymen görüntüsünde eşik yöntemi yan yana iki tüyü birleştirip 6.412 kg/saat buldu; ağ 5.447, Carbon Mapper 4.919. Tek örnek, kanıt değildir.
+- **Daha kötü olduğu yer:** keskin kenarlı yarı sentetik sınamada örtüşme 0,82'ye karşı 0,88.
+- Türkiye sınamasına iki kez bakıldı; bu yüzden üçüncü bir deneme yapılmadı. Bu tabloda iki yöntem de sabit eşikle yarıştı, o nedenle eşik yönteminin değeri yukarıdaki sonuçtan biraz farklıdır.
+- Veri: Data by Carbon Mapper®, ticari olmayan kullanım. Ağırlıklar için de aynı sınır geçerlidir.
+
 ## Bilinen hatalar
 
 - **Komşu tüyler birleşebiliyor.** 15.02.2026'da yan yana iki tüy tek küme sayıldı; değerin sağlayıcıdan yüksek çıkmasının olası nedeni bu.

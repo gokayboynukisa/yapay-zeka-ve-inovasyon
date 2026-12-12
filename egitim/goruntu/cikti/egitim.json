@@ -1,0 +1,346 @@
+{
+ "tur": "tam",
+ "kodlayici": "resnet18",
+ "on_egitim": "ImageNet",
+ "esik": 0.35,
+ "dogrulama_iou": 0.6577,
+ "n_tuy": 1492,
+ "n_zemin": 668,
+ "lisans": "Data by Carbon Mapper®, ticari olmayan kullanım",
+ "adim": 6627,
+ "dakika": 40.0,
+ "gecmis": [
+  {
+   "adim": 100,
+   "kayip": 0.8331,
+   "dogrulama_iou": 0.5231
+  },
+  {
+   "adim": 200,
+   "kayip": 0.5307,
+   "dogrulama_iou": 0.5755
+  },
+  {
+   "adim": 300,
+   "kayip": 0.494,
+   "dogrulama_iou": 0.5758
+  },
+  {
+   "adim": 400,
+   "kayip": 0.4692,
+   "dogrulama_iou": 0.592
+  },
+  {
+   "adim": 500,
+   "kayip": 0.4658,
+   "dogrulama_iou": 0.6032
+  },
+  {
+   "adim": 600,
+   "kayip": 0.4539,
+   "dogrulama_iou": 0.6077
+  },
+  {
+   "adim": 700,
+   "kayip": 0.4606,
+   "dogrulama_iou": 0.6053
+  },
+  {
+   "adim": 800,
+   "kayip": 0.4365,
+   "dogrulama_iou": 0.6176
+  },
+  {
+   "adim": 900,
+   "kayip": 0.4418,
+   "dogrulama_iou": 0.6139
+  },
+  {
+   "adim": 1000,
+   "kayip": 0.4495,
+   "dogrulama_iou": 0.6207
+  },
+  {
+   "adim": 1100,
+   "kayip": 0.4376,
+   "dogrulama_iou": 0.6228
+  },
+  {
+   "adim": 1200,
+   "kayip": 0.4349,
+   "dogrulama_iou": 0.6276
+  },
+  {
+   "adim": 1300,
+   "kayip": 0.425,
+   "dogrulama_iou": 0.6239
+  },
+  {
+   "adim": 1400,
+   "kayip": 0.4223,
+   "dogrulama_iou": 0.6271
+  },
+  {
+   "adim": 1500,
+   "kayip": 0.42,
+   "dogrulama_iou": 0.626
+  },
+  {
+   "adim": 1600,
+   "kayip": 0.426,
+   "dogrulama_iou": 0.6333
+  },
+  {
+   "adim": 1700,
+   "kayip": 0.4136,
+   "dogrulama_iou": 0.626
+  },
+  {
+   "adim": 1800,
+   "kayip": 0.4167,
+   "dogrulama_iou": 0.6339
+  },
+  {
+   "adim": 1900,
+   "kayip": 0.4174,
+   "dogrulama_iou": 0.6411
+  },
+  {
+   "adim": 2000,
+   "kayip": 0.41,
+   "dogrulama_iou": 0.6399
+  },
+  {
+   "adim": 2100,
+   "kayip": 0.4188,
+   "dogrulama_iou": 0.6391
+  },
+  {
+   "adim": 2200,
+   "kayip": 0.4116,
+   "dogrulama_iou": 0.6377
+  },
+  {
+   "adim": 2300,
+   "kayip": 0.4092,
+   "dogrulama_iou": 0.6396
+  },
+  {
+   "adim": 2400,
+   "kayip": 0.4124,
+   "dogrulama_iou": 0.6418
+  },
+  {
+   "adim": 2500,
+   "kayip": 0.4072,
+   "dogrulama_iou": 0.6392
+  },
+  {
+   "adim": 2600,
+   "kayip": 0.4168,
+   "dogrulama_iou": 0.6391
+  },
+  {
+   "adim": 2700,
+   "kayip": 0.3981,
+   "dogrulama_iou": 0.6435
+  },
+  {
+   "adim": 2800,
+   "kayip": 0.4187,
+   "dogrulama_iou": 0.647
+  },
+  {
+   "adim": 2900,
+   "kayip": 0.4065,
+   "dogrulama_iou": 0.6435
+  },
+  {
+   "adim": 3000,
+   "kayip": 0.3918,
+   "dogrulama_iou": 0.6445
+  },
+  {
+   "adim": 3100,
+   "kayip": 0.3989,
+   "dogrulama_iou": 0.6422
+  },
+  {
+   "adim": 3200,
+   "kayip": 0.3964,
+   "dogrulama_iou": 0.6476
+  },
+  {
+   "adim": 3300,
+   "kayip": 0.3965,
+   "dogrulama_iou": 0.6461
+  },
+  {
+   "adim": 3400,
+   "kayip": 0.3906,
+   "dogrulama_iou": 0.6492
+  },
+  {
+   "adim": 3500,
+   "kayip": 0.3978,
+   "dogrulama_iou": 0.6492
+  },
+  {
+   "adim": 3600,
+   "kayip": 0.3909,
+   "dogrulama_iou": 0.6503
+  },
+  {
+   "adim": 3700,
+   "kayip": 0.3963,
+   "dogrulama_iou": 0.6501
+  },
+  {
+   "adim": 3800,
+   "kayip": 0.3894,
+   "dogrulama_iou": 0.651
+  },
+  {
+   "adim": 3900,
+   "kayip": 0.3906,
+   "dogrulama_iou": 0.6547
+  },
+  {
+   "adim": 4000,
+   "kayip": 0.3904,
+   "dogrulama_iou": 0.6536
+  },
+  {
+   "adim": 4100,
+   "kayip": 0.3919,
+   "dogrulama_iou": 0.6539
+  },
+  {
+   "adim": 4200,
+   "kayip": 0.3842,
+   "dogrulama_iou": 0.6503
+  },
+  {
+   "adim": 4300,
+   "kayip": 0.3925,
+   "dogrulama_iou": 0.655
+  },
+  {
+   "adim": 4400,
+   "kayip": 0.3881,
+   "dogrulama_iou": 0.6553
+  },
+  {
+   "adim": 4500,
+   "kayip": 0.3843,
+   "dogrulama_iou": 0.6549
+  },
+  {
+   "adim": 4600,
+   "kayip": 0.3813,
+   "dogrulama_iou": 0.6555
+  },
+  {
+   "adim": 4700,
+   "kayip": 0.383,
+   "dogrulama_iou": 0.6567
+  },
+  {
+   "adim": 4800,
+   "kayip": 0.3834,
+   "dogrulama_iou": 0.6563
+  },
+  {
+   "adim": 4900,
+   "kayip": 0.3809,
+   "dogrulama_iou": 0.6542
+  },
+  {
+   "adim": 5000,
+   "kayip": 0.3857,
+   "dogrulama_iou": 0.6551
+  },
+  {
+   "adim": 5100,
+   "kayip": 0.3894,
+   "dogrulama_iou": 0.6553
+  },
+  {
+   "adim": 5200,
+   "kayip": 0.381,
+   "dogrulama_iou": 0.6552
+  },
+  {
+   "adim": 5300,
+   "kayip": 0.3829,
+   "dogrulama_iou": 0.6564
+  },
+  {
+   "adim": 5400,
+   "kayip": 0.38,
+   "dogrulama_iou": 0.6565
+  },
+  {
+   "adim": 5500,
+   "kayip": 0.3849,
+   "dogrulama_iou": 0.6565
+  },
+  {
+   "adim": 5600,
+   "kayip": 0.3766,
+   "dogrulama_iou": 0.6568
+  },
+  {
+   "adim": 5700,
+   "kayip": 0.3746,
+   "dogrulama_iou": 0.6569
+  },
+  {
+   "adim": 5800,
+   "kayip": 0.376,
+   "dogrulama_iou": 0.6575
+  },
+  {
+   "adim": 5900,
+   "kayip": 0.3781,
+   "dogrulama_iou": 0.6577
+  },
+  {
+   "adim": 6000,
+   "kayip": 0.378,
+   "dogrulama_iou": 0.6572
+  },
+  {
+   "adim": 6100,
+   "kayip": 0.376,
+   "dogrulama_iou": 0.6573
+  },
+  {
+   "adim": 6200,
+   "kayip": 0.3783,
+   "dogrulama_iou": 0.6569
+  },
+  {
+   "adim": 6300,
+   "kayip": 0.3832,
+   "dogrulama_iou": 0.6564
+  },
+  {
+   "adim": 6400,
+   "kayip": 0.381,
+   "dogrulama_iou": 0.6569
+  },
+  {
+   "adim": 6500,
+   "kayip": 0.3834,
+   "dogrulama_iou": 0.6567
+  },
+  {
+   "adim": 6600,
+   "kayip": 0.3803,
+   "dogrulama_iou": 0.6569
+  }
+ ],
+ "cihaz": "mps",
+ "yigin": 32
+}

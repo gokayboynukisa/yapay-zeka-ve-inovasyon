@@ -69,6 +69,69 @@ function Karsilastirma({ tuyler }: { tuyler: Plume[] }) {
   );
 }
 
+interface Sinav {
+  mdape: number;
+  mdape_ci95: [number, number];
+  within30: number;
+  no_mask: number;
+  n: number;
+}
+
+interface Ag {
+  training: { real_weak_labels: number; plumes: number; backgrounds: number };
+  turkey_test: { threshold: Sinav; network: Sinav; n_sites: number };
+  plumes: Record<string, { q_kg_h: number; date: string }>;
+}
+
+function IkinciGorus({ ag, tuyler }: { ag: Ag; tuyler: Plume[] }) {
+  const { threshold, network, n_sites } = ag.turkey_test;
+  const seymen = tuyler.filter((t) => ag.plumes[t.id] && t.emission_kg_h !== null);
+  return (
+    <>
+      <h3>İkinci görüş: kendi ince ayar yaptığımız derin ağ</h3>
+      <p>
+        ImageNet ön eğitimli bir ResNet-18 U-Net'i, dünyadan {sayi(ag.training.real_weak_labels)} gerçek uydu görüntüsü ve{" "}
+        {sayi(ag.training.plumes)} tüyle ince ayarladık. Türkiye'deki hiçbir görüntü eğitime girmedi.
+      </p>
+      <div className="tablo-kap" tabIndex={0} role="region" aria-label="Eşik yöntemi ve derin ağ">
+        <table className="modeller">
+          <thead>
+            <tr>
+              <th scope="col">Türkiye sınavı, {sayi(network.n)} görüntü, {sayi(n_sites)} saha</th>
+              <th scope="col">Ortanca sapma, %95 aralık</th>
+              <th scope="col">±%30 içinde</th>
+              <th scope="col">Tüyü hiç bulamadığı</th>
+            </tr>
+          </thead>
+          <tbody>
+            {([["Eşik yöntemi", "üründe ana ölçüm", threshold], ["Derin ağ", "ikinci görüş", network]] as const).map(([ad, rol, s]) => (
+              <tr key={ad}>
+                <th scope="row">{ad}<small>{rol}</small></th>
+                <td>{yuzde(s.mdape)}<small>{sayi(s.mdape_ci95[0], 1)}–{sayi(s.mdape_ci95[1], 1)}</small></td>
+                <td>{yuzde(s.within30)}</td>
+                <td>{sayi(s.no_mask)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="soluk kucuk">
+        <p>
+          Ağ tüyü her görüntüde buldu, ama ortanca sapması daha yüksek. Sonucu görmeden koyduğumuz kuralı geçemediği için ana ölçüm eşik
+          yöntemi olarak kaldı; ağı, iki yöntemin ayrıştığı görüntüleri yakalamak için kullanıyoruz. Burada iki yöntem de sabit ayarla
+          yarıştı; eşik yönteminin değeri bu yüzden üstteki tablodan biraz farklı.
+        </p>
+        {seymen.length > 0 && (
+          <p>
+            Bu sahada ağın bulduğu, kg/saat:{" "}
+            {seymen.map((t) => `${tarih(t.date, true)} ${sayi(ag.plumes[t.id].q_kg_h)} (Carbon Mapper ${sayi(t.emission_kg_h!)})`).join(" · ")}
+          </p>
+        )}
+      </div>
+    </>
+  );
+}
+
 export function TuyOlcer({ tuyler, api }: { tuyler: Plume[]; api: Kaynak }) {
   const [veri, tekrar] = useVeri(() => api.tuyolcer(), "tuyolcer");
   const nicel = tuyler.filter((t) => t.emission_kg_h !== null);
@@ -92,7 +155,9 @@ export function TuyOlcer({ tuyler, api }: { tuyler: Plume[]; api: Kaynak }) {
           const hazirMaske = modelleriOku(v, "models_provider_mask");
           const disSinama = modelleriOku(v, "external_test");
           if (modeller.length === 0) return <p className="durum-notu">Model karşılaştırması: {VERI_YOK}.</p>;
+          const ag = (v as { network?: Ag | null }).network;
           return (
+            <>
             <div className="tablo-kap" tabIndex={0} role="region" aria-label="Model karşılaştırması">
               <table className="modeller">
                 <thead>
@@ -126,6 +191,8 @@ export function TuyOlcer({ tuyler, api }: { tuyler: Plume[]; api: Kaynak }) {
                 {disSinama.length > 0 && <p>Türkiye dışındaki {sapmaOzeti(disSinama)} (dış sınama; çoğunun sınırı hazır).</p>}
               </div>
             </div>
+            {ag && <IkinciGorus ag={ag} tuyler={tuyler} />}
+            </>
           );
         }}
       </Yukle>
