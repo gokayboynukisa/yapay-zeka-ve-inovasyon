@@ -28,20 +28,24 @@ Her iddia, rakamlarının kaynağını `{tool_call_id, json_path}` olarak taşı
 
 Reddettikleri:
 - kaynağı olmayan ya da kaynağıyla uyuşmayan rakam (yazıldığı hassasiyetin yuvarlama payı kadar tolerans, en çok %5),
-- uyumsuz birim ya da ölçek (`t/saat` yerine `t/yıl`, `milyon` yerine `milyar`),
+- uyumsuz birim, dönem ya da ölçek (`t/saat` yerine `t/yıl`, `TL/yıl` yerine `TL/ay`, `TL` yerine `dolar`, `milyon` yerine `milyar`); birim "5,11 (4,33–5,97) t/saat" yazımında ayracın arkasında da aranır,
 - bandın ucunu merkez değer gibi yazmak,
 - yazıyla yazılmış miktar ("beş milyon TL"),
-- araç çıktılarında geçmeyen tarih ve yıl,
+- araç çıktılarında geçmeyen tarih ve iddianın kaynağında geçmeyen yıl,
+- kaynaktan aynen aktarılan cümlede yeri değiştirilmiş rakam ("6 ölçüm" yerine "8 ölçüm"),
 - optimizasyon çıktısından farklı kalem ve toplam,
-- ölçüm iş emrinde TL tutarı, değiştirilmiş iş emri tipi ya da "TASLAK" damgası.
+- ölçüm iş emrinin herhangi bir yerinde para tutarı, değiştirilmiş iş emri tipi ya da "TASLAK" damgası,
+- koşu bittikten sonra değiştirilen saha, tarih, güven, kalem ya da toplam listesi.
 
 İlk ret sorun listesiyle modele döner. İkinci ret canlı koşuyu bitirir ve kural planı devreye girer.
 
-**Ölçüm (12.12.2026):** Kural planının iş emri metnindeki her hane, öteki dokuz rakamla tek tek değiştirildi. Seymen'de 828 bozmanın 808'i (%97,6), Karabük'te 378 bozmanın 374'ü (%98,9) reddedildi. Yeniden üretmek için: `pytest tests/test_agent.py -k bozma`.
+**Ölçüm (12.12.2026):** Kural planının iş emri metnindeki her hane, öteki dokuz rakamla tek tek değiştirildi. Seymen'de 738 bozmanın 733'ü (%99,3), Karabük'te 378 bozmanın 374'ü (%98,9) reddedildi. Geçenlerin biri bütçenin 25 yerine 21 milyon TL yazılmasıdır (plan maliyeti 21,1 milyon TL); ötekiler yıl rakamıdır. Yeniden üretmek için: `pytest tests/test_agent.py -k bozma`.
 
 **Yakalayamadıkları:**
-- Rakamı aynı iddianın kaynağındaki başka bir rakamla değiştirmek ("6 ölçüm" yerine "8 ölçüm").
-- Yılı, araç çıktısında geçen başka bir yılla değiştirmek ("2023 üretimi" yerine "2024 üretimi").
+- Serbest yazılmış bir cümlede, aynı iddianın kaynaklarındaki iki rakamın yer değiştirmesi (piyasa fiyatıyla 44,7 ile YEKDEM fiyatıyla 180,2). Bu yüzden istem ve kural planı iki fiyat tabanını ayrı iddialara yazar.
+- Yılı, aynı iddianın kaynağında geçen başka bir yılla değiştirmek ("2023 üretimine dönüş" yerine "2025").
+- Yılı yazılmamış tarih ("1 Ocak") ve rakamsız miktar ("milyonlarca lira").
+- "varsayım" sözcüğünün silinmesi ya da "önlenebilir" yerine "önlendi" yazılması.
 - Yuvarlama payı içindeki değişiklik (217.732 yerine 217.730; 21,1 yerine 21).
 - Rakam içermeyen yanlış cümle. Anlamı doğrulayıcı değil, onaylayan kişi denetler.
 
@@ -52,6 +56,10 @@ Reddettikleri:
 | `canli` | Sunucuda API anahtarı var ve istek doğru `X-Demo-Key` taşıyor | canlı |
 | `kayit` | Aynı istem için gerçek bir canlı koşunun kaydı var | kayıttan |
 | `kural` | Diğer bütün durumlar | dil modeli yok |
+
+Kural modu cümleyi yorumlamaz, yalnızca bütçeyi okur ve bunu ilk satırda söyler. Konu dışı ya da başka bir sahayı soran istekte iş emri yazmaz.
+
+Sunum anahtarıyla saatte en çok 60 canlı koşu yapılır; kota dolunca koşu `kayit` ya da `kural` moduyla sürer.
 
 Canlı koşu süre sınırına, hız sınırına, rete ya da ağ hatasına takılırsa aynı koşu `kayit` ya da `kural` moduyla sürer. Geçiş `fallback` olayıyla bildirilir.
 
@@ -67,7 +75,7 @@ Sayfa numarası PDF sayfasıdır, belgenin altında basılı numara değildir. Y
 
 ## Sınırlar
 
-- Canlı yol, gerçek SDK ile ama **sahte bir ağ katmanına** karşı test edildi. Gerçek Claude API'siyle sonuç bu kartın yazıldığı anda ölçülmedi.
+- Canlı yol, gerçek SDK ile ama **sahte bir ağ katmanına** karşı test edildi. Gerçek Claude API'siyle sonuç bu kartın yazıldığı anda ölçülmedi. Ölçüm betiği hazırdır: `scripts/ajan_olc.py`, beklenen sonucu önceden yazılmış 20 istem. Aynı istemler kural modunda 20/20 beklenen sonucu verdi; bu, dil modelinin başarısı hakkında bir şey söylemez.
 - Koşular bellekte tutulur; sunucu yeniden başlayınca silinir. En çok 200 koşu saklanır.
 - Uydu değerleri anlık taramadır, yıllık envanter değildir. Müdahale maliyet ve etkileri varsayımdır.
 - İstemdeki talimatlar rakamları değiştiremez: bütçe dışındaki istem rakamları kaynak sayılmaz.

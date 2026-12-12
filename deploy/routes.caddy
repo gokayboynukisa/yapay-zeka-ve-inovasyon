@@ -3,10 +3,15 @@
 # trusted_proxies: istekler Caddy'ye aynı makinedeki tünelden ulaşır. Bu satır olmazsa
 # bütün ziyaretçiler 127.0.0.1 görünür ve dakikalık koşu sınırını ortak tüketir.
 
+# request_body: en büyük meşru istek (iş emri doğrulama) 100 KB'ın altındadır.
+
 # Ajan akışı (SSE): her olay anında iletilir. "no-transform", site bloğundaki
 # "encode" yönergesinin akışı sıkıştırıp biriktirmesini önler.
 @ajan_akisi path /api/agent/runs/*/events
 handle @ajan_akisi {
+	request_body {
+		max_size 256KB
+	}
 	reverse_proxy 127.0.0.1:8000 {
 		trusted_proxies 127.0.0.1/32
 		flush_interval -1
@@ -15,6 +20,9 @@ handle @ajan_akisi {
 }
 
 handle {
+	request_body {
+		max_size 256KB
+	}
 	reverse_proxy 127.0.0.1:8000 {
 		trusted_proxies 127.0.0.1/32
 	}

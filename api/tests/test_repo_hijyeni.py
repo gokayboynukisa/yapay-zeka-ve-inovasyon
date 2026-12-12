@@ -12,14 +12,17 @@ from pydantic import BaseModel
 
 from app import contracts
 from app.card import tr
+from app.contracts import OptimizeRequest
 from app.evidence import get_site
+from app.optimize import optimize, toplamasiz_ha
 
 KOK = Path(__file__).resolve().parents[2]
 ATLANAN_KLASORLER = {".git", ".venv", "node_modules", "dist", "__pycache__", ".pytest_cache"}
 
 OKTET = r"(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)"
 IPV4 = re.compile(rf"(?<![\d.]){OKTET}(?:\.{OKTET}){{3}}(?![\d.]*\d)")
-IZINLI_ADRESLER = {"127.0.0.1", "0.0.0.0"}
+# Son ikisi bir makinenin adresi değil, Docker'ın iç ağlarına ayrılmış genel aralıklardır (api/Dockerfile).
+IZINLI_ADRESLER = {"127.0.0.1", "0.0.0.0", "172.16.0.0", "192.168.0.0"}
 SIRLAR = {
     "Anthropic anahtarı": re.compile(r"sk-ant-[\w-]{8,}"),
     "imzalı bağlantı": re.compile(r"Expires=\d"),
@@ -111,6 +114,8 @@ def test_readme_rakamlari_kartla_ayni():
     uydu = median(seymen["uydu_kg_saat"]) / 1000
     model = seymen["climate_trace_t_yil"] / 8760
     pay = get_site("seymen").reconciliation["captured_share"]
+    plan = optimize(OptimizeRequest(budget_tl=25e6)).totals
+    alan = toplamasiz_ha("seymen")
     olmasi_gereken = [
         tr(seymen["brut_uretim_mwh"]["2025"], 0) + " MWh",
         f"{tr(yakalanan['deger'], 2)} t/saat ({tr(yakalanan['alt'], 2)}–{tr(yakalanan['ust'], 2)})",
@@ -128,6 +133,10 @@ def test_readme_rakamlari_kartla_ayni():
         f"{tr(karabuk['ipcc_tier1_t_yil']['alt'], 0)}–{tr(karabuk['ipcc_tier1_t_yil']['ust'], 0)} t/yıl",
         f"{tr(seymen['S01_isletmedeki_guc_mw']['deger'], 3)} MW",
         f"%{tr(100 * beklenen['S05_kf_2025'], 1)}",
+        f"metanın {tr(plan['captured_t_h'].value, 2)} t/saat",
+        f"yaklaşık {tr(plan['co2e_t'].value / 1000, 0)} bin t CO₂e",
+        f"{tr(alan.mid, 1)} hektar", f"{tr(alan.low, 0)}–{tr(alan.high, 0)} hektar",
+        f"CO₂'nin {kart['sabitler']['K_GWP100']['deger']} katı",
     ]
     readme = (KOK / "README.md").read_text(encoding="utf-8")
     assert [r for r in olmasi_gereken if r not in readme] == []

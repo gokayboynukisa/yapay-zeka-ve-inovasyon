@@ -28,7 +28,7 @@ kopyala=(
   --include=.env.example --exclude='.env' --exclude='.env.*'
   --exclude=.git --exclude=.venv --exclude=node_modules --exclude=dist
   --exclude=__pycache__ --exclude=.pytest_cache --exclude=.DS_Store
-  --exclude=/data/raw
+  --exclude=/data/raw --exclude=/egitim
 )
 
 if ((kuru)); then

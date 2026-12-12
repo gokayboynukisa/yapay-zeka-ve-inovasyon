@@ -23,6 +23,18 @@ Uçlar, veri tipleri ve modüller arası fonksiyonlar [`SOZLESME.md`](SOZLESME.m
 | Ajan | `api/app/agent/` | Araç döngüsü, doğrulayıcı, kayıt ve kural modları |
 | Arayüz | `web/` | React, TypeScript, MapLibre; aynı kapsayıcıdan sunulur |
 
+## Tanık kuralları
+
+Bir tanığın durumu elle yazılmaz, veriden çıkar (`api/app/evidence.py`). En az iki tanık `ok` ise yakalama iş emri, değilse ölçüm iş emri yazılır.
+
+| Tanık | `ok` | `dusuk_guven` | `eksik` |
+|---|---|---|---|
+| Sayaç | Üretim serisi var | – | Seri yok |
+| Uydu | Debisi açıklanmış en az bir tüy var | Tüy var, hiçbirinin debisi açıklanmamış | Tüy kaydı yok |
+| Model | Sahaya ait tahminler arasında en çok 2 kat fark var (varsayım) | Tahminler 2 kattan fazla ayrışıyor | Tahmin yok |
+
+`ok`, "konuştu" demektir; "doğru" demek değildir. Seymen'de model uydunun 4,8 kat altında kalır: bu ayrışma modeli susturmaz, raporlanan bulgunun kendisidir. Seymen'in YSEPA satırı Avrupa Yakası toplamına dayandığı için sahaya ait tahmin sayılmaz.
+
 ## Bir koşunun akışı
 
 ```mermaid

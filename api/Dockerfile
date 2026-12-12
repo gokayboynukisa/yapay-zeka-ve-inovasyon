@@ -30,6 +30,7 @@ HEALTHCHECK --interval=15s --timeout=4s --start-period=20s --retries=4 \
     CMD ["python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
 
 # Tek işçi: ajan koşularının olayları bellekte tutulur, ikinci bir işçi onları göremez.
-# Port yalnızca ana makinenin 127.0.0.1 adresine açıldığı için vekil başlıklarına güvenilir.
+# Vekil başlığına yalnızca ana makineden ve Docker'ın iç ağlarından gelirse güvenilir; "*" olsaydı
+# ziyaretçi X-Forwarded-For uydurup koşu sınırını aşabilirdi.
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", \
-     "--workers", "1", "--proxy-headers", "--forwarded-allow-ips", "*"]
+     "--workers", "1", "--proxy-headers", "--forwarded-allow-ips", "127.0.0.1,172.16.0.0/12,192.168.0.0/16"]

@@ -1,6 +1,6 @@
 .git
 .github
-.venv
+**/.venv
 **/node_modules
 **/dist
 **/__pycache__
@@ -12,5 +12,6 @@
 data/raw
 docs
 deploy
+egitim
 api/tests
 *.pem
