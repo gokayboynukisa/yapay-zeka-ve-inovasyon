@@ -1,0 +1,773 @@
+{
+ "surum": 1,
+ "kayit_zamani": "2026-12-12T11:04:46+00:00",
+ "model": "claude-opus-5-5",
+ "istem": "Karabük'te metan kaçağı var mı? Kanıtı değerlendir ve yapılması gereken işi yaz.",
+ "site_id": "karabuk",
+ "olaylar": [
+  {
+   "id": 1,
+   "type": "run_started",
+   "t": 0.0,
+   "data": {
+    "mode": "canli",
+    "site_id": "karabuk",
+    "prompt": "Karabük'te metan kaçağı var mı? Kanıtı değerlendir ve yapılması gereken işi yaz.",
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": 2,
+   "type": "tool_call",
+   "t": 1.44,
+   "data": {
+    "tool_call_id": "t1",
+    "name": "saha_kaniti",
+    "input": {}
+   }
+  },
+  {
+   "id": 3,
+   "type": "tool_result",
+   "t": 1.44,
+   "data": {
+    "tool_call_id": "t1",
+    "name": "saha_kaniti",
+    "ok": true,
+    "output": {
+     "kaynak_id": "t1",
+     "saha": "Karabük – KAR-ÇEV Kaleköy",
+     "il": "Karabük",
+     "tanik_ozeti": {
+      "ok": 0,
+      "toplam": 3
+     },
+     "witnesses": [
+      {
+       "key": "sayac",
+       "title": "Tesis sayacı",
+       "status": "eksik",
+       "statement": "Sahanın gaz ya da elektrik sayacına ait kamuya açık veri yok.",
+       "value": null,
+       "details": [],
+       "as_of": ""
+      },
+      {
+       "key": "uydu",
+       "title": "Uydu tüyleri",
+       "status": "eksik",
+       "statement": "Carbon Mapper kataloğunda bu bölge için tüy kaydı yok; bölge yalnızca 2 kez görüntülendi. Bu, sahada kaçak olmadığı anlamına gelmez.",
+       "value": null,
+       "details": [
+        {
+         "id": "karabuk.tuy_sayisi",
+         "value": 0.0,
+         "unit": "tüy",
+         "low": null,
+         "high": null,
+         "confidence": "yuksek",
+         "source": "Carbon Mapper kataloğu"
+        },
+        {
+         "id": "karabuk.goruntuleme",
+         "value": 2.0,
+         "unit": "görüntüleme",
+         "low": null,
+         "high": null,
+         "confidence": "yuksek",
+         "source": "Carbon Mapper sahne kataloğu"
+        }
+       ],
+       "as_of": "2026-12-12"
+      },
+      {
+       "key": "model",
+       "title": "Emisyon modeli",
+       "status": "dusuk_guven",
+       "statement": "Üç yöntem yılda 556, 1.140 ve 2.700–3.380 ton metan diyor; aralarında 6 kata varan fark var. Tesis, Karabük Çevre Durum Raporu'nda geçiyor; haritadaki noktanın bu tesis olduğu doğrulanmadı.",
+       "value": null,
+       "details": [
+        {
+         "id": "karabuk.climate_trace",
+         "value": 556.0,
+         "unit": "t CH4/yıl",
+         "low": null,
+         "high": null,
+         "confidence": "dusuk",
+         "source": "Climate TRACE 2024, bölgedeki iki saha toplamı"
+        },
+        {
+         "id": "karabuk.ysepa_at1",
+         "value": 1140.0,
+         "unit": "t CH4/yıl",
+         "low": null,
+         "high": null,
+         "confidence": "dusuk",
+         "source": "YSEPA AT1 emisyon faktörü × il atık miktarı; atığın tamamının bu sahaya gittiği varsayılır"
+        },
+        {
+         "id": "karabuk.ipcc_tier1",
+         "value": 3040.0,
+         "unit": "t CH4/yıl",
+         "low": 2700.0,
+         "high": 3380.0,
+         "confidence": "dusuk",
+         "source": "IPCC Tier 1 denge yaklaşımı; sonuç tek sayı değil, banttır"
+        }
+       ],
+       "as_of": "2024"
+      }
+     ],
+     "reconciliation": {},
+     "verdict": "Karabük'te sayaç ve uydu tanığı yok, modeller de birbirini tutmuyor. Bu veriyle TL ya da tCO2e açığı hesaplanmaz; doğru ilk adım ölçüm iş emridir.",
+     "work_order_type": "olcum",
+     "production": [],
+     "plumes": []
+    },
+    "ms": 1
+   }
+  },
+  {
+   "id": 4,
+   "type": "progress",
+   "t": 2.32,
+   "data": {
+    "text": "Tip \"olcum\"; ölçüm planına ve belgelere bakıyorum."
+   }
+  },
+  {
+   "id": 5,
+   "type": "tool_call",
+   "t": 2.87,
+   "data": {
+    "tool_call_id": "t2",
+    "name": "olcum_planla",
+    "input": {}
+   }
+  },
+  {
+   "id": 6,
+   "type": "tool_result",
+   "t": 2.87,
+   "data": {
+    "tool_call_id": "t2",
+    "name": "olcum_planla",
+    "ok": true,
+    "output": {
+     "kaynak_id": "t2",
+     "eksik_taniklar": [
+      {
+       "tanik": "Tesis sayacı",
+       "durum": "eksik"
+      },
+      {
+       "tanik": "Uydu tüyleri",
+       "durum": "eksik"
+      },
+      {
+       "tanik": "Emisyon modeli",
+       "durum": "dusuk_guven"
+      }
+     ],
+     "adimlar": [
+      "Saha koordinatını işletmeciyle doğrulayın; ölçüm doğru alanda yapılsın.",
+      "Tesis işletmecisinden gaz toplama, yakma bacası ve varsa motor sayaç kayıtlarını isteyin: debi, metan oranı ve çalışma saati. Kayıt yoksa debi ölçer takılmasını planlayın.",
+      "Gaz görüntüleme kamerası ya da insansız hava aracıyla yüzey metan taraması yapın; tarih, hava durumu ve tarama hattını kayda geçirin.",
+      "Kantar tonaj kayıtlarını, atık kompozisyonunu ve sahanın açılış yılını toplayın; emisyon modelini saha verisiyle yeniden çalıştırın."
+     ],
+     "model_degerleri": {
+      "climate_trace": {
+       "id": "model.climate_trace",
+       "value": 556.0,
+       "unit": "t CH4/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "dusuk",
+       "source": "Climate TRACE modeli"
+      },
+      "ysepa_at1": {
+       "id": "model.ysepa_at1",
+       "value": 1140.0,
+       "unit": "t CH4/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "dusuk",
+       "source": "YSEPA emisyon faktörü × il atık miktarı; varsayım: il atığının tamamı sahaya gidiyor"
+      },
+      "ipcc_alt": {
+       "id": "model.ipcc_alt",
+       "value": 2700.0,
+       "unit": "t CH4/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "dusuk",
+       "source": "IPCC Tier 1 denge yaklaşımı, alt uç"
+      },
+      "ipcc_ust": {
+       "id": "model.ipcc_ust",
+       "value": 3380.0,
+       "unit": "t CH4/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "dusuk",
+       "source": "IPCC Tier 1 denge yaklaşımı, üst uç"
+      }
+     },
+     "not": "Modeller birbirinden uzak sonuç veriyor; hiçbiri ölçüm değildir.",
+     "kurul": {
+      "ad": "İl İklim Değişikliği Koordinasyon Kurulu",
+      "son_tarih": "31.12.2026",
+      "kalan_gun": {
+       "id": "kurul.kalan_gun",
+       "value": 19.0,
+       "unit": "gün",
+       "low": null,
+       "high": null,
+       "confidence": "yuksek",
+       "source": "YİDEP Yönetmeliği, Geçici Madde 1"
+      }
+     }
+    },
+    "ms": 3
+   }
+  },
+  {
+   "id": 7,
+   "type": "tool_call",
+   "t": 2.87,
+   "data": {
+    "tool_call_id": "t3",
+    "name": "belge_ara",
+    "input": {
+     "sorgu": "Karabük evsel atık miktarı düzenli depolama"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "type": "tool_result",
+   "t": 2.87,
+   "data": {
+    "tool_call_id": "t3",
+    "name": "belge_ara",
+    "ok": true,
+    "output": {
+     "kaynak_id": "t3",
+     "sorgu": "Karabük evsel atık miktarı düzenli depolama",
+     "hits": [
+      {
+       "doc": "yerel-envanter-kilavuzu",
+       "title": "Yerel Sera Gazı Envanteri Hazırlama Kılavuzu v1.0",
+       "page": 44,
+       "passage": "44\nNO SEVİYE SEKTÖR VE ALT\nSEKTÖR\nİLGİLİ FAALİYETLER FAALİYET ÖLÇÜTLERİ\nVE BİRİMLERİ\n2.5 3 Yol-dışı (Arazi\nve Tesis İçi)\nŞehir sınırları içindeki arazi araçları\nve mobil makinelerin kullandıkları\nenerjiden kaynaklanan emisyonlar.\nKolaylık sağlaması için sanayi\ntesislerinde ve tarım arazilerinde\ngerçekleşen yol-dışı emisyonların\nsabit enerji altında raporlanması\nönerilmektedir. İlgili veriler\nbulunamazsa ulaşım sektörü altında\nda raporlama yapılması\nmümkündür. Havaalanlarında ve\nlimanlarda yapılan yol-dışı\nemisyonlar ise yol-dışı başlığı altında\nraporlanmalıdır.\nBenzin / ton\nMotorin / ton\nLPG / ton\n3.1 3 Katı Atık\nYönetimi\nYönetimli alanlarda (ör. sıhhi atık\nsahası ve yönetimli çöplükler) ve\nyönetilmeyen alanlarda (ör. yer üstü\nyığınları, zemindeki delikler ve derin\nçukurlar gibi doğal yerlere dökülen\nçöpler dâhil açık çöplükler) giderilen\nkatı atıklardan kaynaklanan tüm\nemisyonlardır.\nDüzenli depolanan evsel\natık / ton\nVahşi depolanan evsel atık\n/ ton\n3.2 3 Biyolojik\nArıtma\nOrganik atığın gübreleştirilmesi ve\naneorobik sindirimi dâhil atıkların\nbiyolojik arıtılmasından kaynaklanan\ntüm emisyonlardır.\nBiyolojik arıtılan evsel atık /\nton\n3 2 Atık",
+       "score": 14.167,
+       "url": "https://iklim.gov.tr/db/turkce/icerikler/files/Tamamlay%C4%B1c%C4%B1%20Dok%C3%BCman%202_Yerel%20Sera%20Gaz%C4%B1%20Envanteri.pdf"
+      },
+      {
+       "doc": "karabuk-cdr-2023",
+       "title": "Karabük İli 2023 Yılı Çevre Durum Raporu",
+       "page": 63,
+       "passage": "54\nÇizelge 48 - Yıllara göre tıbbi atık miktarı\n(Atık Yönetim Uygulaması/Atık Beyan Sistemi*, Yıl)\n2018 2019 2020 2021 2022 2023\nTıbbi Atık Miktarı\n(ton)\n327,769 371,742 555,408 482,642 408,287 467,299\n*Atık Beyan Sisteminden alınan verilerin, yayınlanan en son Atık İstatistik Bülteni’nin ait olduğu yıl seçilerek\nraporlanması gerekmektedir.\nC.14. Maden Atıkları\nİlimizde maden zenginleştirme tesisi bulunmadığından grafik 32 doldurulamamıştır.\nÇizelge 49 – 2023 yılında maden zenginleştirme tesislerinden kaynaklanan atık miktarı\n(Camiş Madencilik, 2024)\nİşlenen Cevherin Adı Toplam Tesis Sayısı Zenginleştirme Atığı\nMiktarı (ton/yıl)\nKategori A\nTesis Sayısı\nKategori B\nTesis Sayısı\nKuvarsit madeni\n(Camiş Madencilik A.Ş.-\nEflani Şubesi)\n1\n120.845\n-\nX\nC.15. Sonuç ve Değerlendirme\nİlimizde atık yönetimi konusunda 2872 sayılı Çevre Kanunu ve ilgili mevzuat kapsamında gerekli\nçalışmalar yapılmaktadır.\nÇizelge 50 –2023 yılı itibariyle bulunan atık işleme tesisi sayısı*\n(e-izin, 2024)\nDüzenli Depolama Tesisi Sayısı (1. Sınıf) -\nDüzenli Depolama Tesisi Sayısı (2. Sınıf) 1\nDüzenli Depolama Tesisi Sayısı (3. Sınıf) -\nAtık Yakma ve Beraber Yakma (Piroliz) 1\nBiyobozunur Atık İşleme-Mekanik Ayırma 1",
+       "score": 13.082,
+       "url": "https://webdosya.csb.gov.tr/db/ced/icerikler/karabuk-icdr_2023-20240718152156.pdf"
+      },
+      {
+       "doc": "karabuk-cdr-2023",
+       "title": "Karabük İli 2023 Yılı Çevre Durum Raporu",
+       "page": 52,
+       "passage": "43\nÇizelge 27 – 2023 yılı için il/ilçe belediyelerince toplanan ve yerel yönetimlerce (büyükşehir belediyesi/ belediye/ birliklerce) yönetilen\nbelediye atığı miktarı ve toplanma, taşınma ve bertaraf yöntemleri\n(Safranbolu Belediyesi, 2024)\nBüyükşehir/İl/İlçe\nBelediye veya\nBirliğin Adı\nBüyükşehir\nBelediyesi / İlçe\nBelediyeleri/\nBirlik ise birliğe\nüye olan\nbelediyeler\nBirlik Üyesi\nOlmayan İlçe\nBelediyeleri\nNüfus\nToplanan\nAtık\nMiktarı\n(ton/gün)\nSıfır atık\nyönetim\nsistemi\nçerçevesinde\nkaynağında\nayrı toplanan\nAtık Miktarı\n(ton/gün)\nTesis\nİşletmecisi\n(*)\n(Belediye (B),\nÖzel Sektör\n(OS),\nBelediye\nŞirketi (BŞ))*\nMevcut Belediye Atığı Yönetim Tesisi Türü\nYaz Kış Düzenli\nDepolama\nDüzenli\nDepolama\nÖncesi Yapılan\nÖn İşlem\n(Mekanik\nAyırma/\nBiyokurutma/\nKompost/\nBiyometanizasy\non, ATY vb.)\nAtık\nYakma\nDepo\nGazından\nEnerji\nÜretimi\nDiğer\nSafranbolu B 51911 49,2\n82\n41,17\n244\nÖS + + +\nOvacık B 8.500 3 2\nEskipazar Belediyesi B 6.542 3.26 3.32\nKarabük B 120.000 110 120\nYenice B 9.550 20 4\nİl Geneli\n*Belediye (B), Özel Sektör (OS), Belediye Şirketi (BŞ) seçeneklerinden uygun olanın sembolünü yazınız.",
+       "score": 12.449,
+       "url": "https://webdosya.csb.gov.tr/db/ced/icerikler/karabuk-icdr_2023-20240718152156.pdf"
+      }
+     ]
+    },
+    "ms": 4
+   }
+  },
+  {
+   "id": 9,
+   "type": "progress",
+   "t": 4.26,
+   "data": {
+    "text": "Belgede il atık miktarı (s. 52) ve 2. sınıf depolama tesisi (s. 63) var; iş emrini gönderiyorum."
+   }
+  },
+  {
+   "id": 10,
+   "type": "tool_call",
+   "t": 11.61,
+   "data": {
+    "tool_call_id": "t4",
+    "name": "is_emri_gonder",
+    "input": {
+     "tip": "olcum",
+     "baslik": "Karabük – KAR-ÇEV Kaleköy: metan ölçüm iş emri",
+     "ozet": {
+      "text": "Karabük sahasında sayaç ve uydu tanığı yok, emisyon modelleri birbirini tutmuyor; bu nedenle kaçak var ya da yok denemez ve ilk iş ölçümdür. İl İklim Değişikliği Koordinasyon Kurulu son tarihine 19 gün kaldı.",
+      "refs": [
+       {
+        "tool_call_id": "t2",
+        "json_path": "kurul.kalan_gun"
+       }
+      ]
+     },
+     "gerekce": [
+      {
+       "text": "Tesis sayacı tanığı eksik: sahanın gaz ya da elektrik sayacına ait kamuya açık veri yok.",
+       "refs": []
+      },
+      {
+       "text": "Uydu tanığı eksik: Carbon Mapper kataloğunda bu bölge için tüy kaydı yok ve bölge yalnızca 2 kez görüntülendi; bu, sahada kaçak olmadığı anlamına gelmez.",
+       "refs": [
+        {
+         "tool_call_id": "t1",
+         "json_path": "witnesses[1].details[1].value"
+        }
+       ]
+      },
+      {
+       "text": "Emisyon modeli düşük güvenli: Climate TRACE yılda 556 t CH₄ tahmin ediyor.",
+       "refs": [
+        {
+         "tool_call_id": "t2",
+         "json_path": "model_degerleri.climate_trace"
+        }
+       ]
+      },
+      {
+       "text": "YSEPA yöntemi, il atığının tamamının sahaya gittiği varsayımıyla yılda 1.140 t CH₄ tahmin ediyor; IPCC Tier 1 bandı 2.700–3.380 t CH₄/yıl. Hiçbiri ölçüm değildir.",
+       "refs": [
+        {
+         "tool_call_id": "t2",
+         "json_path": "model_degerleri.ysepa_at1"
+        },
+        {
+         "tool_call_id": "t1",
+         "json_path": "witnesses[2].details[2]"
+        }
+       ]
+      },
+      {
+       "text": "Karabük İli 2023 Yılı Çevre Durum Raporu (s. 52), Karabük Belediyesi için günde 110–120 ton toplanan atık bildiriyor; modeli bu tür saha verisi ve kantar kayıtlarıyla yeniden çalıştırmak gerekiyor.",
+       "refs": [
+        {
+         "tool_call_id": "t3",
+         "json_path": "hits[2].passage"
+        }
+       ]
+      },
+      {
+       "text": "Aynı rapor (s. 63) ilde 1 adet 2. sınıf düzenli depolama tesisi gösteriyor; haritadaki noktanın bu tesis olduğu işletmeciyle doğrulanmalı.",
+       "refs": [
+        {
+         "tool_call_id": "t3",
+         "json_path": "hits[1].passage"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 11,
+   "type": "validator",
+   "t": 11.62,
+   "data": {
+    "attempt": 1,
+    "ok": true,
+    "checked": 13,
+    "issues": []
+   }
+  },
+  {
+   "id": 12,
+   "type": "work_order",
+   "t": 11.62,
+   "data": {
+    "work_order": {
+     "tip": "olcum",
+     "saha_id": "karabuk",
+     "saha": "Karabük – KAR-ÇEV Kaleköy",
+     "baslik": "Karabük – KAR-ÇEV Kaleköy: metan ölçüm iş emri",
+     "ozet": {
+      "text": "Karabük sahasında sayaç ve uydu tanığı yok, emisyon modelleri birbirini tutmuyor; bu nedenle kaçak var ya da yok denemez ve ilk iş ölçümdür. İl İklim Değişikliği Koordinasyon Kurulu son tarihine 19 gün kaldı.",
+      "refs": [
+       {
+        "tool_call_id": "t2",
+        "json_path": "kurul.kalan_gun"
+       }
+      ]
+     },
+     "gerekce": [
+      {
+       "text": "Tesis sayacı tanığı eksik: sahanın gaz ya da elektrik sayacına ait kamuya açık veri yok.",
+       "refs": []
+      },
+      {
+       "text": "Uydu tanığı eksik: Carbon Mapper kataloğunda bu bölge için tüy kaydı yok ve bölge yalnızca 2 kez görüntülendi; bu, sahada kaçak olmadığı anlamına gelmez.",
+       "refs": [
+        {
+         "tool_call_id": "t1",
+         "json_path": "witnesses[1].details[1].value"
+        }
+       ]
+      },
+      {
+       "text": "Emisyon modeli düşük güvenli: Climate TRACE yılda 556 t CH₄ tahmin ediyor.",
+       "refs": [
+        {
+         "tool_call_id": "t2",
+         "json_path": "model_degerleri.climate_trace"
+        }
+       ]
+      },
+      {
+       "text": "YSEPA yöntemi, il atığının tamamının sahaya gittiği varsayımıyla yılda 1.140 t CH₄ tahmin ediyor; IPCC Tier 1 bandı 2.700–3.380 t CH₄/yıl. Hiçbiri ölçüm değildir.",
+       "refs": [
+        {
+         "tool_call_id": "t2",
+         "json_path": "model_degerleri.ysepa_at1"
+        },
+        {
+         "tool_call_id": "t1",
+         "json_path": "witnesses[2].details[2]"
+        }
+       ]
+      },
+      {
+       "text": "Karabük İli 2023 Yılı Çevre Durum Raporu (s. 52), Karabük Belediyesi için günde 110–120 ton toplanan atık bildiriyor; modeli bu tür saha verisi ve kantar kayıtlarıyla yeniden çalıştırmak gerekiyor.",
+       "refs": [
+        {
+         "tool_call_id": "t3",
+         "json_path": "hits[2].passage"
+        }
+       ]
+      },
+      {
+       "text": "Aynı rapor (s. 63) ilde 1 adet 2. sınıf düzenli depolama tesisi gösteriyor; haritadaki noktanın bu tesis olduğu işletmeciyle doğrulanmalı.",
+       "refs": [
+        {
+         "tool_call_id": "t3",
+         "json_path": "hits[1].passage"
+        }
+       ]
+      }
+     ],
+     "kalemler": [],
+     "olcum_adimlari": [
+      "Saha koordinatını işletmeciyle doğrulayın; ölçüm doğru alanda yapılsın.",
+      "Tesis işletmecisinden gaz toplama, yakma bacası ve varsa motor sayaç kayıtlarını isteyin: debi, metan oranı ve çalışma saati. Kayıt yoksa debi ölçer takılmasını planlayın.",
+      "Gaz görüntüleme kamerası ya da insansız hava aracıyla yüzey metan taraması yapın; tarih, hava durumu ve tarama hattını kayda geçirin.",
+      "Kantar tonaj kayıtlarını, atık kompozisyonunu ve sahanın açılış yılını toplayın; emisyon modelini saha verisiyle yeniden çalıştırın."
+     ],
+     "uyarilar": [
+      "Uydu değerleri anlık tarama sonucudur; yıllık envanter yerine geçmez.",
+      "Katalogda tüy görünmemesi sahada kaçak olmadığı anlamına gelmez.",
+      "Ölçüm tamamlanmadan yakalama açığı ve TL değeri hesaplanmaz."
+     ],
+     "guven": "dusuk",
+     "durum": "TASLAK – onay yetkilide",
+     "tarih": "12.12.2026",
+     "toplamlar": {}
+    }
+   }
+  },
+  {
+   "id": 13,
+   "type": "tool_result",
+   "t": 11.62,
+   "data": {
+    "tool_call_id": "t4",
+    "name": "is_emri_gonder",
+    "ok": true,
+    "output": {
+     "kaynak_id": "t4",
+     "kabul": true,
+     "denetlenen_rakam": 13
+    },
+    "ms": 8
+   }
+  }
+ ],
+ "ciktilar": {
+  "t1": {
+   "saha": "Karabük – KAR-ÇEV Kaleköy",
+   "il": "Karabük",
+   "tanik_ozeti": {
+    "ok": 0,
+    "toplam": 3
+   },
+   "witnesses": [
+    {
+     "key": "sayac",
+     "title": "Tesis sayacı",
+     "status": "eksik",
+     "statement": "Sahanın gaz ya da elektrik sayacına ait kamuya açık veri yok.",
+     "value": null,
+     "details": [],
+     "as_of": ""
+    },
+    {
+     "key": "uydu",
+     "title": "Uydu tüyleri",
+     "status": "eksik",
+     "statement": "Carbon Mapper kataloğunda bu bölge için tüy kaydı yok; bölge yalnızca 2 kez görüntülendi. Bu, sahada kaçak olmadığı anlamına gelmez.",
+     "value": null,
+     "details": [
+      {
+       "id": "karabuk.tuy_sayisi",
+       "value": 0.0,
+       "unit": "tüy",
+       "low": null,
+       "high": null,
+       "confidence": "yuksek",
+       "source": "Carbon Mapper kataloğu"
+      },
+      {
+       "id": "karabuk.goruntuleme",
+       "value": 2.0,
+       "unit": "görüntüleme",
+       "low": null,
+       "high": null,
+       "confidence": "yuksek",
+       "source": "Carbon Mapper sahne kataloğu"
+      }
+     ],
+     "as_of": "2026-12-12"
+    },
+    {
+     "key": "model",
+     "title": "Emisyon modeli",
+     "status": "dusuk_guven",
+     "statement": "Üç yöntem yılda 556, 1.140 ve 2.700–3.380 ton metan diyor; aralarında 6 kata varan fark var. Tesis, Karabük Çevre Durum Raporu'nda geçiyor; haritadaki noktanın bu tesis olduğu doğrulanmadı.",
+     "value": null,
+     "details": [
+      {
+       "id": "karabuk.climate_trace",
+       "value": 556.0,
+       "unit": "t CH4/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "dusuk",
+       "source": "Climate TRACE 2024, bölgedeki iki saha toplamı"
+      },
+      {
+       "id": "karabuk.ysepa_at1",
+       "value": 1140.0,
+       "unit": "t CH4/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "dusuk",
+       "source": "YSEPA AT1 emisyon faktörü × il atık miktarı; atığın tamamının bu sahaya gittiği varsayılır"
+      },
+      {
+       "id": "karabuk.ipcc_tier1",
+       "value": 3040.0,
+       "unit": "t CH4/yıl",
+       "low": 2700.0,
+       "high": 3380.0,
+       "confidence": "dusuk",
+       "source": "IPCC Tier 1 denge yaklaşımı; sonuç tek sayı değil, banttır"
+      }
+     ],
+     "as_of": "2024"
+    }
+   ],
+   "reconciliation": {},
+   "verdict": "Karabük'te sayaç ve uydu tanığı yok, modeller de birbirini tutmuyor. Bu veriyle TL ya da tCO2e açığı hesaplanmaz; doğru ilk adım ölçüm iş emridir.",
+   "work_order_type": "olcum",
+   "production": [],
+   "plumes": []
+  },
+  "t2": {
+   "eksik_taniklar": [
+    {
+     "tanik": "Tesis sayacı",
+     "durum": "eksik"
+    },
+    {
+     "tanik": "Uydu tüyleri",
+     "durum": "eksik"
+    },
+    {
+     "tanik": "Emisyon modeli",
+     "durum": "dusuk_guven"
+    }
+   ],
+   "adimlar": [
+    "Saha koordinatını işletmeciyle doğrulayın; ölçüm doğru alanda yapılsın.",
+    "Tesis işletmecisinden gaz toplama, yakma bacası ve varsa motor sayaç kayıtlarını isteyin: debi, metan oranı ve çalışma saati. Kayıt yoksa debi ölçer takılmasını planlayın.",
+    "Gaz görüntüleme kamerası ya da insansız hava aracıyla yüzey metan taraması yapın; tarih, hava durumu ve tarama hattını kayda geçirin.",
+    "Kantar tonaj kayıtlarını, atık kompozisyonunu ve sahanın açılış yılını toplayın; emisyon modelini saha verisiyle yeniden çalıştırın."
+   ],
+   "model_degerleri": {
+    "climate_trace": {
+     "id": "model.climate_trace",
+     "value": 556.0,
+     "unit": "t CH4/yıl",
+     "low": null,
+     "high": null,
+     "confidence": "dusuk",
+     "source": "Climate TRACE modeli"
+    },
+    "ysepa_at1": {
+     "id": "model.ysepa_at1",
+     "value": 1140.0,
+     "unit": "t CH4/yıl",
+     "low": null,
+     "high": null,
+     "confidence": "dusuk",
+     "source": "YSEPA emisyon faktörü × il atık miktarı; varsayım: il atığının tamamı sahaya gidiyor"
+    },
+    "ipcc_alt": {
+     "id": "model.ipcc_alt",
+     "value": 2700.0,
+     "unit": "t CH4/yıl",
+     "low": null,
+     "high": null,
+     "confidence": "dusuk",
+     "source": "IPCC Tier 1 denge yaklaşımı, alt uç"
+    },
+    "ipcc_ust": {
+     "id": "model.ipcc_ust",
+     "value": 3380.0,
+     "unit": "t CH4/yıl",
+     "low": null,
+     "high": null,
+     "confidence": "dusuk",
+     "source": "IPCC Tier 1 denge yaklaşımı, üst uç"
+    }
+   },
+   "not": "Modeller birbirinden uzak sonuç veriyor; hiçbiri ölçüm değildir.",
+   "kurul": {
+    "ad": "İl İklim Değişikliği Koordinasyon Kurulu",
+    "son_tarih": "31.12.2026",
+    "kalan_gun": {
+     "id": "kurul.kalan_gun",
+     "value": 19.0,
+     "unit": "gün",
+     "low": null,
+     "high": null,
+     "confidence": "yuksek",
+     "source": "YİDEP Yönetmeliği, Geçici Madde 1"
+    }
+   }
+  },
+  "t3": {
+   "sorgu": "Karabük evsel atık miktarı düzenli depolama",
+   "hits": [
+    {
+     "doc": "yerel-envanter-kilavuzu",
+     "title": "Yerel Sera Gazı Envanteri Hazırlama Kılavuzu v1.0",
+     "page": 44,
+     "passage": "44\nNO SEVİYE SEKTÖR VE ALT\nSEKTÖR\nİLGİLİ FAALİYETLER FAALİYET ÖLÇÜTLERİ\nVE BİRİMLERİ\n2.5 3 Yol-dışı (Arazi\nve Tesis İçi)\nŞehir sınırları içindeki arazi araçları\nve mobil makinelerin kullandıkları\nenerjiden kaynaklanan emisyonlar.\nKolaylık sağlaması için sanayi\ntesislerinde ve tarım arazilerinde\ngerçekleşen yol-dışı emisyonların\nsabit enerji altında raporlanması\nönerilmektedir. İlgili veriler\nbulunamazsa ulaşım sektörü altında\nda raporlama yapılması\nmümkündür. Havaalanlarında ve\nlimanlarda yapılan yol-dışı\nemisyonlar ise yol-dışı başlığı altında\nraporlanmalıdır.\nBenzin / ton\nMotorin / ton\nLPG / ton\n3.1 3 Katı Atık\nYönetimi\nYönetimli alanlarda (ör. sıhhi atık\nsahası ve yönetimli çöplükler) ve\nyönetilmeyen alanlarda (ör. yer üstü\nyığınları, zemindeki delikler ve derin\nçukurlar gibi doğal yerlere dökülen\nçöpler dâhil açık çöplükler) giderilen\nkatı atıklardan kaynaklanan tüm\nemisyonlardır.\nDüzenli depolanan evsel\natık / ton\nVahşi depolanan evsel atık\n/ ton\n3.2 3 Biyolojik\nArıtma\nOrganik atığın gübreleştirilmesi ve\naneorobik sindirimi dâhil atıkların\nbiyolojik arıtılmasından kaynaklanan\ntüm emisyonlardır.\nBiyolojik arıtılan evsel atık /\nton\n3 2 Atık",
+     "score": 14.167,
+     "url": "https://iklim.gov.tr/db/turkce/icerikler/files/Tamamlay%C4%B1c%C4%B1%20Dok%C3%BCman%202_Yerel%20Sera%20Gaz%C4%B1%20Envanteri.pdf"
+    },
+    {
+     "doc": "karabuk-cdr-2023",
+     "title": "Karabük İli 2023 Yılı Çevre Durum Raporu",
+     "page": 63,
+     "passage": "54\nÇizelge 48 - Yıllara göre tıbbi atık miktarı\n(Atık Yönetim Uygulaması/Atık Beyan Sistemi*, Yıl)\n2018 2019 2020 2021 2022 2023\nTıbbi Atık Miktarı\n(ton)\n327,769 371,742 555,408 482,642 408,287 467,299\n*Atık Beyan Sisteminden alınan verilerin, yayınlanan en son Atık İstatistik Bülteni’nin ait olduğu yıl seçilerek\nraporlanması gerekmektedir.\nC.14. Maden Atıkları\nİlimizde maden zenginleştirme tesisi bulunmadığından grafik 32 doldurulamamıştır.\nÇizelge 49 – 2023 yılında maden zenginleştirme tesislerinden kaynaklanan atık miktarı\n(Camiş Madencilik, 2024)\nİşlenen Cevherin Adı Toplam Tesis Sayısı Zenginleştirme Atığı\nMiktarı (ton/yıl)\nKategori A\nTesis Sayısı\nKategori B\nTesis Sayısı\nKuvarsit madeni\n(Camiş Madencilik A.Ş.-\nEflani Şubesi)\n1\n120.845\n-\nX\nC.15. Sonuç ve Değerlendirme\nİlimizde atık yönetimi konusunda 2872 sayılı Çevre Kanunu ve ilgili mevzuat kapsamında gerekli\nçalışmalar yapılmaktadır.\nÇizelge 50 –2023 yılı itibariyle bulunan atık işleme tesisi sayısı*\n(e-izin, 2024)\nDüzenli Depolama Tesisi Sayısı (1. Sınıf) -\nDüzenli Depolama Tesisi Sayısı (2. Sınıf) 1\nDüzenli Depolama Tesisi Sayısı (3. Sınıf) -\nAtık Yakma ve Beraber Yakma (Piroliz) 1\nBiyobozunur Atık İşleme-Mekanik Ayırma 1",
+     "score": 13.082,
+     "url": "https://webdosya.csb.gov.tr/db/ced/icerikler/karabuk-icdr_2023-20240718152156.pdf"
+    },
+    {
+     "doc": "karabuk-cdr-2023",
+     "title": "Karabük İli 2023 Yılı Çevre Durum Raporu",
+     "page": 52,
+     "passage": "43\nÇizelge 27 – 2023 yılı için il/ilçe belediyelerince toplanan ve yerel yönetimlerce (büyükşehir belediyesi/ belediye/ birliklerce) yönetilen\nbelediye atığı miktarı ve toplanma, taşınma ve bertaraf yöntemleri\n(Safranbolu Belediyesi, 2024)\nBüyükşehir/İl/İlçe\nBelediye veya\nBirliğin Adı\nBüyükşehir\nBelediyesi / İlçe\nBelediyeleri/\nBirlik ise birliğe\nüye olan\nbelediyeler\nBirlik Üyesi\nOlmayan İlçe\nBelediyeleri\nNüfus\nToplanan\nAtık\nMiktarı\n(ton/gün)\nSıfır atık\nyönetim\nsistemi\nçerçevesinde\nkaynağında\nayrı toplanan\nAtık Miktarı\n(ton/gün)\nTesis\nİşletmecisi\n(*)\n(Belediye (B),\nÖzel Sektör\n(OS),\nBelediye\nŞirketi (BŞ))*\nMevcut Belediye Atığı Yönetim Tesisi Türü\nYaz Kış Düzenli\nDepolama\nDüzenli\nDepolama\nÖncesi Yapılan\nÖn İşlem\n(Mekanik\nAyırma/\nBiyokurutma/\nKompost/\nBiyometanizasy\non, ATY vb.)\nAtık\nYakma\nDepo\nGazından\nEnerji\nÜretimi\nDiğer\nSafranbolu B 51911 49,2\n82\n41,17\n244\nÖS + + +\nOvacık B 8.500 3 2\nEskipazar Belediyesi B 6.542 3.26 3.32\nKarabük B 120.000 110 120\nYenice B 9.550 20 4\nİl Geneli\n*Belediye (B), Özel Sektör (OS), Belediye Şirketi (BŞ) seçeneklerinden uygun olanın sembolünü yazınız.",
+     "score": 12.449,
+     "url": "https://webdosya.csb.gov.tr/db/ced/icerikler/karabuk-icdr_2023-20240718152156.pdf"
+    }
+   ]
+  }
+ },
+ "is_emri": {
+  "tip": "olcum",
+  "saha_id": "karabuk",
+  "saha": "Karabük – KAR-ÇEV Kaleköy",
+  "baslik": "Karabük – KAR-ÇEV Kaleköy: metan ölçüm iş emri",
+  "ozet": {
+   "text": "Karabük sahasında sayaç ve uydu tanığı yok, emisyon modelleri birbirini tutmuyor; bu nedenle kaçak var ya da yok denemez ve ilk iş ölçümdür. İl İklim Değişikliği Koordinasyon Kurulu son tarihine 19 gün kaldı.",
+   "refs": [
+    {
+     "tool_call_id": "t2",
+     "json_path": "kurul.kalan_gun"
+    }
+   ]
+  },
+  "gerekce": [
+   {
+    "text": "Tesis sayacı tanığı eksik: sahanın gaz ya da elektrik sayacına ait kamuya açık veri yok.",
+    "refs": []
+   },
+   {
+    "text": "Uydu tanığı eksik: Carbon Mapper kataloğunda bu bölge için tüy kaydı yok ve bölge yalnızca 2 kez görüntülendi; bu, sahada kaçak olmadığı anlamına gelmez.",
+    "refs": [
+     {
+      "tool_call_id": "t1",
+      "json_path": "witnesses[1].details[1].value"
+     }
+    ]
+   },
+   {
+    "text": "Emisyon modeli düşük güvenli: Climate TRACE yılda 556 t CH₄ tahmin ediyor.",
+    "refs": [
+     {
+      "tool_call_id": "t2",
+      "json_path": "model_degerleri.climate_trace"
+     }
+    ]
+   },
+   {
+    "text": "YSEPA yöntemi, il atığının tamamının sahaya gittiği varsayımıyla yılda 1.140 t CH₄ tahmin ediyor; IPCC Tier 1 bandı 2.700–3.380 t CH₄/yıl. Hiçbiri ölçüm değildir.",
+    "refs": [
+     {
+      "tool_call_id": "t2",
+      "json_path": "model_degerleri.ysepa_at1"
+     },
+     {
+      "tool_call_id": "t1",
+      "json_path": "witnesses[2].details[2]"
+     }
+    ]
+   },
+   {
+    "text": "Karabük İli 2023 Yılı Çevre Durum Raporu (s. 52), Karabük Belediyesi için günde 110–120 ton toplanan atık bildiriyor; modeli bu tür saha verisi ve kantar kayıtlarıyla yeniden çalıştırmak gerekiyor.",
+    "refs": [
+     {
+      "tool_call_id": "t3",
+      "json_path": "hits[2].passage"
+     }
+    ]
+   },
+   {
+    "text": "Aynı rapor (s. 63) ilde 1 adet 2. sınıf düzenli depolama tesisi gösteriyor; haritadaki noktanın bu tesis olduğu işletmeciyle doğrulanmalı.",
+    "refs": [
+     {
+      "tool_call_id": "t3",
+      "json_path": "hits[1].passage"
+     }
+    ]
+   }
+  ],
+  "kalemler": [],
+  "olcum_adimlari": [
+   "Saha koordinatını işletmeciyle doğrulayın; ölçüm doğru alanda yapılsın.",
+   "Tesis işletmecisinden gaz toplama, yakma bacası ve varsa motor sayaç kayıtlarını isteyin: debi, metan oranı ve çalışma saati. Kayıt yoksa debi ölçer takılmasını planlayın.",
+   "Gaz görüntüleme kamerası ya da insansız hava aracıyla yüzey metan taraması yapın; tarih, hava durumu ve tarama hattını kayda geçirin.",
+   "Kantar tonaj kayıtlarını, atık kompozisyonunu ve sahanın açılış yılını toplayın; emisyon modelini saha verisiyle yeniden çalıştırın."
+  ],
+  "uyarilar": [
+   "Uydu değerleri anlık tarama sonucudur; yıllık envanter yerine geçmez.",
+   "Katalogda tüy görünmemesi sahada kaçak olmadığı anlamına gelmez.",
+   "Ölçüm tamamlanmadan yakalama açığı ve TL değeri hesaplanmaz."
+  ],
+  "guven": "dusuk",
+  "durum": "TASLAK – onay yetkilide",
+  "tarih": "12.12.2026",
+  "toplamlar": {}
+ }
+}

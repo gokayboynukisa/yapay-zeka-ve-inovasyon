@@ -1,0 +1,1879 @@
+{
+ "surum": 1,
+ "kayit_zamani": "2026-12-12T11:04:09+00:00",
+ "model": "claude-opus-5-5",
+ "istem": "Seymen için 25 milyon TL bütçeyle en çok metanı hangi müdahale yakalar? İş emri taslağı yaz.",
+ "site_id": "seymen",
+ "olaylar": [
+  {
+   "id": 1,
+   "type": "run_started",
+   "t": 0.0,
+   "data": {
+    "mode": "canli",
+    "site_id": "seymen",
+    "prompt": "Seymen için 25 milyon TL bütçeyle en çok metanı hangi müdahale yakalar? İş emri taslağı yaz.",
+    "model": "claude-opus-5-5"
+   }
+  },
+  {
+   "id": 2,
+   "type": "tool_call",
+   "t": 2.01,
+   "data": {
+    "tool_call_id": "t1",
+    "name": "saha_kaniti",
+    "input": {}
+   }
+  },
+  {
+   "id": 3,
+   "type": "tool_result",
+   "t": 2.04,
+   "data": {
+    "tool_call_id": "t1",
+    "name": "saha_kaniti",
+    "ok": true,
+    "output": {
+     "kaynak_id": "t1",
+     "saha": "Seymen Atık Bertaraf Tesisi",
+     "il": "İstanbul",
+     "tanik_ozeti": {
+      "ok": 3,
+      "toplam": 3
+     },
+     "witnesses": [
+      {
+       "key": "sayac",
+       "title": "Tesis sayacı",
+       "status": "ok",
+       "statement": "2025'te 217.732 MWh brüt elektrik üretildi; bu, motorlara saatte 4,3–6,0 ton metan girdiği anlamına gelir.",
+       "value": {
+        "id": "seymen.captured_t_h",
+        "value": 5.113076144372744,
+        "unit": "t CH4/saat",
+        "low": 4.333115376587072,
+        "high": 5.965255501768201,
+        "confidence": "orta",
+        "source": "2025 brüt sayaç üretimi ÷ (metanın ısıl değeri × motor verimi); bant verim bandıdır"
+       },
+       "details": [
+        {
+         "id": "seymen.brut_2025",
+         "value": 217732.0,
+         "unit": "MWh/yıl",
+         "low": null,
+         "high": null,
+         "confidence": "yuksek",
+         "source": "İBB tesis tablosu, brüt"
+        },
+        {
+         "id": "seymen.brut_2023",
+         "value": 256939.5,
+         "unit": "MWh/yıl",
+         "low": null,
+         "high": null,
+         "confidence": "yuksek",
+         "source": "İBB tesis tablosu, brüt"
+        },
+        {
+         "id": "seymen.isletmedeki_guc",
+         "value": 43.834,
+         "unit": "MW",
+         "low": null,
+         "high": null,
+         "confidence": "yuksek",
+         "source": "EPDK 2026 nihai YEK listesi, 31 ünite"
+        },
+        {
+         "id": "seymen.lisans_tavani",
+         "value": 51.972,
+         "unit": "MW",
+         "low": null,
+         "high": null,
+         "confidence": "yuksek",
+         "source": "EPDK YEKDEM'e esas güç"
+        }
+       ],
+       "as_of": "2025"
+      },
+      {
+       "key": "uydu",
+       "title": "Uydu tüyleri",
+       "status": "ok",
+       "statement": "Carbon Mapper 8 gözlem gününün 8 tanesinde tüy gördü; 6 nicel ölçümün medyanı saatte 5,1 ton. Bunlar anlık ölçümdür, yıllık envanter değildir.",
+       "value": {
+        "id": "seymen.uydu_medyan",
+        "value": 5.109,
+        "unit": "t CH4/saat",
+        "low": 4.024,
+        "high": 11.969,
+        "confidence": "yuksek",
+        "source": "Carbon Mapper, 6 nicel ölçümün medyanı; bant en düşük ve en yüksek ölçümdür"
+       },
+       "details": [
+        {
+         "id": "seymen.tuy.tan20261108t102056c74s4001-A",
+         "value": 4.8019,
+         "unit": "t CH4/saat",
+         "low": 4.3,
+         "high": 5.303799999999999,
+         "confidence": "yuksek",
+         "source": "Tanager-1, 2026-11-08"
+        },
+        {
+         "id": "seymen.tuy.tan20260426t101019c46s4001-A",
+         "value": 5.4506000000000006,
+         "unit": "t CH4/saat",
+         "low": 4.915700000000001,
+         "high": 5.9855,
+         "confidence": "yuksek",
+         "source": "Tanager-1, 2026-04-26"
+        },
+        {
+         "id": "seymen.tuy.tan20260215t100049c41s4001-A",
+         "value": 4.9188,
+         "unit": "t CH4/saat",
+         "low": 4.1539,
+         "high": 5.6837,
+         "confidence": "yuksek",
+         "source": "Tanager-1, 2026-02-15"
+        },
+        {
+         "id": "seymen.tuy.tan20251125t095222c15s4001-E",
+         "value": 11.9688,
+         "unit": "t CH4/saat",
+         "low": 10.344599999999998,
+         "high": 13.593,
+         "confidence": "yuksek",
+         "source": "Tanager-1, 2025-11-25"
+        },
+        {
+         "id": "seymen.tuy.emi20240816t104126p07026-A",
+         "value": 4.0235,
+         "unit": "t CH4/saat",
+         "low": 2.7594000000000003,
+         "high": 5.2876,
+         "confidence": "yuksek",
+         "source": "EMIT (ISS), 2024-08-16"
+        },
+        {
+         "id": "seymen.tuy.emi20240611t064013p05016-A",
+         "value": 5.2985,
+         "unit": "t CH4/saat",
+         "low": 4.634399999999999,
+         "high": 5.9626,
+         "confidence": "yuksek",
+         "source": "EMIT (ISS), 2024-06-11"
+        }
+       ],
+       "as_of": "2026-11-08"
+      },
+      {
+       "key": "model",
+       "title": "Emisyon modeli",
+       "status": "ok",
+       "statement": "Climate TRACE saatte 1,06 ton hesaplıyor; uydu medyanı bunun 4,8 katı.",
+       "value": {
+        "id": "seymen.climate_trace",
+        "value": 1.0617579908675798,
+        "unit": "t CH4/saat",
+        "low": null,
+        "high": null,
+        "confidence": "dusuk",
+        "source": "Climate TRACE 2024 yıllık model değeri ÷ 8.760 saat"
+       },
+       "details": [
+        {
+         "id": "seymen.climate_trace_yil",
+         "value": 9301.0,
+         "unit": "t CH4/yıl",
+         "low": null,
+         "high": null,
+         "confidence": "dusuk",
+         "source": "Climate TRACE v6, 2024"
+        },
+        {
+         "id": "seymen.uydu_model_orani",
+         "value": 4.811830985915494,
+         "unit": "kat",
+         "low": null,
+         "high": null,
+         "confidence": "orta",
+         "source": "Uydu medyanı ÷ model değeri"
+        }
+       ],
+       "as_of": "2024"
+      }
+     ],
+     "reconciliation": {
+      "captured_t_h": {
+       "id": "seymen.captured_t_h",
+       "value": 5.113076144372744,
+       "unit": "t CH4/saat",
+       "low": 4.333115376587072,
+       "high": 5.965255501768201,
+       "confidence": "orta",
+       "source": "2025 brüt sayaç üretimi ÷ (metanın ısıl değeri × motor verimi); bant verim bandıdır"
+      },
+      "uncaptured_t_h": {
+       "id": "seymen.uncaptured_t_h",
+       "value": 5.11,
+       "unit": "t CH4/saat",
+       "low": 4.0,
+       "high": 6.0,
+       "confidence": "orta",
+       "source": "Nicel uydu ölçümlerinin medyanı; bant savunulabilir aralıktır"
+      },
+      "generated_t_h": {
+       "id": "seymen.generated_t_h",
+       "value": 10.790853922150522,
+       "unit": "t CH4/saat",
+       "low": 8.333115376587072,
+       "high": 12.631922168434867,
+       "confidence": "orta",
+       "source": "Yakalanan + kaçan ÷ (1 − örtüde oksitlenme)"
+      },
+      "captured_share": {
+       "id": "seymen.captured_share",
+       "value": 0.4738342471560169,
+       "unit": "oran",
+       "low": 0.39392738506528946,
+       "high": 0.5986053745144564,
+       "confidence": "orta",
+       "source": "Yakalanan ÷ üretilen; bacada yakılan gaz bilinmediği için dahil değildir"
+      },
+      "capacity_factor": {
+       "id": "seymen.capacity_factor",
+       "value": 0.5670313259468109,
+       "unit": "oran",
+       "low": null,
+       "high": null,
+       "confidence": "yuksek",
+       "source": "2025 ortalama güç ÷ işletmedeki güç"
+      },
+      "idle_mw": {
+       "id": "seymen.idle_mw",
+       "value": 18.978748858447492,
+       "unit": "MW",
+       "low": null,
+       "high": null,
+       "confidence": "yuksek",
+       "source": "İşletmedeki güç − 2025 ortalama güç; EPDK 2026 nihai YEK listesi, 31 ünite"
+      },
+      "idle_mw_90": {
+       "id": "seymen.idle_mw_90",
+       "value": 14.59534885844749,
+       "unit": "MW",
+       "low": null,
+       "high": null,
+       "confidence": "orta",
+       "source": "Aynı hesap, motorların %90 kullanılabilir olduğu varsayımıyla"
+      }
+     },
+     "verdict": "Üç tanık da konuşuyor. Sayaç motora giren gazı, uydu havaya çıkan gazı ölçer. Uydu medyanı yıl boyunca geçerliyse (varsayım), üretilen gazın kabaca yarısı (%39–60) enerjiye dönüşüyor. Motorların 19,0 MW'ı boştayken üretim 2023'e göre %15 geriledi: veriler darboğazın motorda değil, gaz toplamada olduğuna işaret ediyor.",
+     "work_order_type": "yakalama",
+     "production": [
+      {
+       "year": 2021,
+       "gross_mwh": 207281.71,
+       "net_mwh": null,
+       "capacity_mw": null
+      },
+      {
+       "year": 2022,
+       "gross_mwh": 241614.607,
+       "net_mwh": null,
+       "capacity_mw": null
+      },
+      {
+       "year": 2023,
+       "gross_mwh": 256939.5,
+       "net_mwh": 240471.0,
+       "capacity_mw": 36.764
+      },
+      {
+       "year": 2024,
+       "gross_mwh": 238949.004,
+       "net_mwh": 222410.0,
+       "capacity_mw": 42.08
+      },
+      {
+       "year": 2025,
+       "gross_mwh": 217732.0,
+       "net_mwh": 203282.0,
+       "capacity_mw": 43.834
+      }
+     ],
+     "plumes": [
+      {
+       "date": "2026-11-08",
+       "platform": "Tanager-1",
+       "emission_kg_h": 4801.9,
+       "uncertainty_kg_h": 501.9
+      },
+      {
+       "date": "2026-04-26",
+       "platform": "Tanager-1",
+       "emission_kg_h": 5450.6,
+       "uncertainty_kg_h": 534.9
+      },
+      {
+       "date": "2026-02-24",
+       "platform": "Tanager-1",
+       "emission_kg_h": null,
+       "uncertainty_kg_h": null
+      },
+      {
+       "date": "2026-02-15",
+       "platform": "Tanager-1",
+       "emission_kg_h": 4918.8,
+       "uncertainty_kg_h": 764.9
+      },
+      {
+       "date": "2026-02-15",
+       "platform": "Tanager-1",
+       "emission_kg_h": null,
+       "uncertainty_kg_h": null
+      },
+      {
+       "date": "2025-11-25",
+       "platform": "Tanager-1",
+       "emission_kg_h": 11968.8,
+       "uncertainty_kg_h": 1624.2
+      },
+      {
+       "date": "2025-11-25",
+       "platform": "Tanager-1",
+       "emission_kg_h": null,
+       "uncertainty_kg_h": null
+      },
+      {
+       "date": "2025-06-21",
+       "platform": "EMIT (ISS)",
+       "emission_kg_h": null,
+       "uncertainty_kg_h": null
+      },
+      {
+       "date": "2024-08-16",
+       "platform": "EMIT (ISS)",
+       "emission_kg_h": 4023.5,
+       "uncertainty_kg_h": 1264.1
+      },
+      {
+       "date": "2024-06-11",
+       "platform": "EMIT (ISS)",
+       "emission_kg_h": 5298.5,
+       "uncertainty_kg_h": 664.1
+      }
+     ]
+    },
+    "ms": 24
+   }
+  },
+  {
+   "id": 4,
+   "type": "progress",
+   "t": 3.42,
+   "data": {
+    "text": "Üç tanık da \"ok\"; şimdi kaybı fiyatlayıp müdahaleleri seçiyorum."
+   }
+  },
+  {
+   "id": 5,
+   "type": "tool_call",
+   "t": 4.38,
+   "data": {
+    "tool_call_id": "t2",
+    "name": "kayip_fiyatla",
+    "input": {
+     "scenario": "geri_donus_2023",
+     "price_basis": "ptf"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "type": "tool_result",
+   "t": 4.38,
+   "data": {
+    "tool_call_id": "t2",
+    "name": "kayip_fiyatla",
+    "ok": true,
+    "output": {
+     "kaynak_id": "t2",
+     "site_id": "seymen",
+     "scenario": "geri_donus_2023",
+     "price_basis": "ptf",
+     "results": {
+      "energy_gross_mwh": {
+       "id": "geri_donus_2023.energy_gross_mwh",
+       "value": 39207.5,
+       "unit": "MWh/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "orta",
+       "source": "2023 ile 2025 sayaç üretimi arasındaki fark (brüt: İBB, net: İSTAÇ)"
+      },
+      "energy_net_mwh": {
+       "id": "geri_donus_2023.energy_net_mwh",
+       "value": 37189.0,
+       "unit": "MWh/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "orta",
+       "source": "2023 ile 2025 sayaç üretimi arasındaki fark (brüt: İBB, net: İSTAÇ)"
+      },
+      "gross_tl": {
+       "id": "geri_donus_2023.gross_tl",
+       "value": 116838912.64000002,
+       "unit": "TL/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "orta",
+       "source": "Net MWh × fiyat; EPİAŞ PTF günlük ortalama 12.12.2026 (donmuş)"
+      },
+      "net_tl": {
+       "id": "geri_donus_2023.net_tl",
+       "value": 44655063.64000001,
+       "unit": "TL/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "orta",
+       "source": "Net MWh × (fiyat − 1.941 TL/MWh işletme gideri varsayımı)"
+      },
+      "co2e_t": {
+       "id": "geri_donus_2023.co2e_t",
+       "value": 199186.48705081036,
+       "unit": "t CO2e/yıl",
+       "low": 199186.48705081036,
+       "high": 221318.31894534486,
+       "confidence": "orta",
+       "source": "Merkez motor verimiyle metan × imha verimi × GWP100; bant yalnızca örtüde oksitlenme payıdır"
+      },
+      "ch4_t_h": {
+       "id": "geri_donus_2023.ch4_t_h",
+       "value": 0.9207233338714309,
+       "unit": "t CH4/saat",
+       "low": 0.7802740117554499,
+       "high": 1.0741772228500026,
+       "confidence": "orta",
+       "source": "2023 ile 2025 sayaç üretimi arasındaki fark (brüt: İBB, net: İSTAÇ)"
+      },
+      "households": {
+       "id": "geri_donus_2023.households",
+       "value": 20366.374589266157,
+       "unit": "mesken",
+       "low": null,
+       "high": null,
+       "confidence": "orta",
+       "source": "Net MWh ÷ mesken başına yıllık tüketim, EPDK 2025"
+      }
+     },
+     "notes": [
+      "Hedef, tesisin 2023'te ulaştığı üretime dönmektir. Ek gazın aksi hâlde atmosfere çıkacağı varsayılır; yakma bacasından motora kayan gaz metan kazancı sayılmaz.",
+      "Fiyat: 3.141,76 TL/MWh (EPİAŞ PTF günlük ortalama 12.12.2026 (donmuş)).",
+      "Metan brüt sayaç serisinden, TL satılan net MWh'den hesaplanır. Şebekede ikame edilen elektriğin karbonu tCO2e'ye eklenmez."
+     ]
+    },
+    "ms": 1
+   }
+  },
+  {
+   "id": 7,
+   "type": "tool_call",
+   "t": 4.38,
+   "data": {
+    "tool_call_id": "t3",
+    "name": "mudahale_sec",
+    "input": {
+     "budget_tl": 25000000,
+     "idle_case": "kullanilabilir"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "type": "tool_result",
+   "t": 5.55,
+   "data": {
+    "tool_call_id": "t3",
+    "name": "mudahale_sec",
+    "ok": true,
+    "output": {
+     "kaynak_id": "t3",
+     "status": "OPTIMAL",
+     "reason": "25,0 milyon TL bütçeyle saatte 0,28 t ek metan yakalayan plan seçildi (varsayım). Bağlayıcı kısıt: bütçe. Plan 1,4 MW doldurur; boş kapasite 14,6 MW. Fiyat bandının üst ucu 28,1 milyon TL olup bütçeyi aşar; sipariş öncesi teklif alınmalıdır. Bu plan merkez varsayımlara bağlıdır; motor verimi %30 ya da %41,3 veya kaçak saatte 4,0 ya da 6,0 ton alınırsa seçilen iş değişir. Siparişten önce toplama hattı haritası istenmelidir. Plana alınmayanlar: kaynaklı fiyatı olmayan M3 Geçici geomembran örtü, M4 Kuyu susuzlaştırma pompası, M6 Yakma bacasından motora yönlendirme; etkisi rakamlaştırılamayan M5 Kuyu başı ayar ve izleme turu.",
+     "items": [
+      {
+       "code": "M2",
+       "name": "Aktif hücrede yatay kollektör",
+       "cost_tl": 21098605.0,
+       "captured_t_h": 0.2824,
+       "quantity": "1 iş paketi, 6,8 ha (varsayım; bantlara göre 0–28 ha)",
+       "assumption": true
+      }
+     ],
+     "totals": {
+      "budget_tl": {
+       "id": "plan.budget_tl",
+       "value": 25000000.0,
+       "unit": "TL",
+       "low": null,
+       "high": null,
+       "confidence": "yuksek",
+       "source": "Kullanıcının girdiği bütçe"
+      },
+      "cost_tl": {
+       "id": "plan.cost_tl",
+       "value": 21098605.3642,
+       "unit": "TL",
+       "low": 14065736.9095,
+       "high": 28131473.8189,
+       "confidence": "dusuk",
+       "source": "EPA LMOP Bölüm 4 birim yatırımı × alan × TCMB kuru; varsayım"
+      },
+      "captured_t_h": {
+       "id": "plan.captured_t_h",
+       "value": 0.2824,
+       "unit": "t CH4/saat",
+       "low": 0.218,
+       "high": 0.3305,
+       "confidence": "dusuk",
+       "source": "EPA HH-3 sınıf değişimi × üretilen metan × alan payı; varsayım"
+      },
+      "energy_gross_mwh": {
+       "id": "plan.energy_gross_mwh",
+       "value": 12023.4486,
+       "unit": "MWh/yıl",
+       "low": 9284.9727,
+       "high": 14074.8144,
+       "confidence": "dusuk",
+       "source": "Ek metan × alt ısıl değer × motor verimi"
+      },
+      "energy_net_mwh": {
+       "id": "plan.energy_net_mwh",
+       "value": 11229.901,
+       "unit": "MWh/yıl",
+       "low": 8672.1645,
+       "high": 13145.8767,
+       "confidence": "dusuk",
+       "source": "Brüt × net/brüt oranı (2025)"
+      },
+      "gross_tl": {
+       "id": "plan.gross_tl",
+       "value": 35281653.6343,
+       "unit": "TL/yıl",
+       "low": 27245859.5522,
+       "high": 41301189.4978,
+       "confidence": "dusuk",
+       "source": "Net MWh × donmuş PTF (P01)"
+      },
+      "net_tl": {
+       "id": "plan.net_tl",
+       "value": 13484415.8745,
+       "unit": "TL/yıl",
+       "low": 10413188.2499,
+       "high": 15785042.8745,
+       "confidence": "dusuk",
+       "source": "Net MWh × (P01 - motor işletme gideri)"
+      },
+      "collection_opex_tl": {
+       "id": "plan.collection_opex_tl",
+       "value": 4717167.866,
+       "unit": "TL/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "dusuk",
+       "source": "EPA LMOP Bölüm 4 toplama işletme gideri × alan; varsayım"
+      },
+      "cash_ptf_tl": {
+       "id": "plan.cash_ptf_tl",
+       "value": 8767248.0085,
+       "unit": "TL/yıl",
+       "low": 5696020.3839,
+       "high": 11067875.0085,
+       "confidence": "dusuk",
+       "source": "PTF ile net gelir - toplama işletme gideri"
+      },
+      "cash_yekdem_tl": {
+       "id": "plan.cash_yekdem_tl",
+       "value": 49686087.3258,
+       "unit": "TL/yıl",
+       "low": 37295133.0738,
+       "high": 58968031.6789,
+       "confidence": "dusuk",
+       "source": "YEKDEM fiyatıyla net gelir - toplama işletme gideri"
+      },
+      "co2e_t": {
+       "id": "plan.co2e_t",
+       "value": 61082.9173,
+       "unit": "t CO2e/yıl",
+       "low": 47170.5948,
+       "high": 79449.4489,
+       "confidence": "dusuk",
+       "source": "Ek metan × imha verimi × (1 - OX) × GWP100 28; gazın aksi halde atmosfere gideceği varsayımıyla"
+      },
+      "used_mw": {
+       "id": "plan.used_mw",
+       "value": 1.3725,
+       "unit": "MW",
+       "low": null,
+       "high": null,
+       "confidence": "dusuk",
+       "source": "Planın doldurduğu motor gücü"
+      },
+      "idle_mw": {
+       "id": "plan.idle_mw",
+       "value": 14.5953,
+       "unit": "MW",
+       "low": null,
+       "high": null,
+       "confidence": "orta",
+       "source": "İşletmedeki güç - 2025 ortalama üretimi"
+      },
+      "payback_ptf_years": {
+       "id": "plan.payback_ptf_years",
+       "value": 2.4065,
+       "unit": "yıl",
+       "low": 1.2709,
+       "high": 4.9388,
+       "confidence": "dusuk",
+       "source": "Yatırım / PTF fiyatıyla yıllık nakit; varsayım"
+      },
+      "payback_yekdem_years": {
+       "id": "plan.payback_yekdem_years",
+       "value": 0.4246,
+       "unit": "yıl",
+       "low": 0.2385,
+       "high": 0.7543,
+       "confidence": "dusuk",
+       "source": "Yatırım / YEKDEM fiyatıyla yıllık nakit; varsayım"
+      }
+     },
+     "binding_constraint": "Bütçe",
+     "notlar": [
+      "Bu plan merkez varsayımlara bağlıdır; motor verimi %30 ya da %41,3 veya kaçak saatte 4,0 ya da 6,0 ton alınırsa seçilen iş değişir. Siparişten önce toplama hattı haritası istenmelidir."
+     ],
+     "butce": {
+      "id": "girdi.butce",
+      "value": 25000000.0,
+      "unit": "TL",
+      "low": null,
+      "high": null,
+      "confidence": "yuksek",
+      "source": "İstemdeki bütçe"
+     },
+     "butce_varsayim": false
+    },
+    "ms": 1172
+   }
+  },
+  {
+   "id": 9,
+   "type": "progress",
+   "t": 7.39,
+   "data": {
+    "text": "Plan seçildi: aktif hücrede yatay kollektör (M2). Şimdi iş emrini doğrulayıcıya gönderiyorum."
+   }
+  },
+  {
+   "id": 10,
+   "type": "tool_call",
+   "t": 15.09,
+   "data": {
+    "tool_call_id": "t4",
+    "name": "is_emri_gonder",
+    "input": {
+     "tip": "yakalama",
+     "baslik": "Seymen: aktif hücrede yatay kollektör ile gaz toplamayı artırma",
+     "ozet": {
+      "text": "25 milyon TL bütçeyle seçilen plan, aktif hücrede yatay kollektör kurularak saatte 0,28 t CH₄ ek metan yakalanmasını öngörüyor (varsayım). Bu plan yılda 61.083 t CO2e salımı önleyebilir (bant 47.171–79.449).",
+      "refs": [
+       {
+        "tool_call_id": "t3",
+        "json_path": "totals.budget_tl"
+       },
+       {
+        "tool_call_id": "t3",
+        "json_path": "totals.captured_t_h"
+       },
+       {
+        "tool_call_id": "t3",
+        "json_path": "totals.co2e_t"
+       }
+      ]
+     },
+     "gerekce": [
+      {
+       "text": "Uydu ölçümlerinin medyanı saatte 5,1 t CH₄; bu anlık bir ölçümdür, yıllık envanter değildir.",
+       "refs": [
+        {
+         "tool_call_id": "t1",
+         "json_path": "witnesses[1].value"
+        }
+       ]
+      },
+      {
+       "text": "Motorların 43,8 MW işletmedeki gücünün bakım payı düşülünce 14,6 MW'ı boşta; veriler darboğazın motorda değil gaz toplamada olduğuna işaret ediyor.",
+       "refs": [
+        {
+         "tool_call_id": "t1",
+         "json_path": "witnesses[0].details[2]"
+        },
+        {
+         "tool_call_id": "t1",
+         "json_path": "reconciliation.idle_mw_90"
+        }
+       ]
+      },
+      {
+       "text": "Plan saatte 0,28 t CH₄ ek yakalama öngörüyor; 2023 üretimine dönüş hedefi ise saatte 0,92 t CH₄, yani plan hedefin bir bölümünü karşılıyor.",
+       "refs": [
+        {
+         "tool_call_id": "t3",
+         "json_path": "totals.captured_t_h"
+        },
+        {
+         "tool_call_id": "t2",
+         "json_path": "results.ch4_t_h"
+        }
+       ]
+      },
+      {
+       "text": "Yatırım maliyeti 21,1 milyon TL (varsayım); fiyat bandının üst ucu 28,1 milyon TL olduğundan sipariş öncesi teklif alınmalı.",
+       "refs": [
+        {
+         "tool_call_id": "t3",
+         "json_path": "totals.cost_tl"
+        },
+        {
+         "tool_call_id": "t3",
+         "json_path": "totals.cost_tl.high"
+        }
+       ]
+      },
+      {
+       "text": "Piyasa fiyatıyla (PTF) yıllık net nakit 8,8 milyon TL ve geri ödeme 2,4 yıl olarak öngörülüyor (varsayım).",
+       "refs": [
+        {
+         "tool_call_id": "t3",
+         "json_path": "totals.cash_ptf_tl"
+        },
+        {
+         "tool_call_id": "t3",
+         "json_path": "totals.payback_ptf_years"
+        }
+       ]
+      },
+      {
+       "text": "Seçim merkez varsayımlara bağlı; siparişten önce toplama hattı haritası istenmeli.",
+       "refs": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": 11,
+   "type": "validator",
+   "t": 15.1,
+   "data": {
+    "attempt": 1,
+    "ok": true,
+    "checked": 36,
+    "issues": []
+   }
+  },
+  {
+   "id": 12,
+   "type": "work_order",
+   "t": 15.1,
+   "data": {
+    "work_order": {
+     "tip": "yakalama",
+     "saha_id": "seymen",
+     "saha": "Seymen Atık Bertaraf Tesisi",
+     "baslik": "Seymen: aktif hücrede yatay kollektör ile gaz toplamayı artırma",
+     "ozet": {
+      "text": "25 milyon TL bütçeyle seçilen plan, aktif hücrede yatay kollektör kurularak saatte 0,28 t CH₄ ek metan yakalanmasını öngörüyor (varsayım). Bu plan yılda 61.083 t CO2e salımı önleyebilir (bant 47.171–79.449).",
+      "refs": [
+       {
+        "tool_call_id": "t3",
+        "json_path": "totals.budget_tl"
+       },
+       {
+        "tool_call_id": "t3",
+        "json_path": "totals.captured_t_h"
+       },
+       {
+        "tool_call_id": "t3",
+        "json_path": "totals.co2e_t"
+       }
+      ]
+     },
+     "gerekce": [
+      {
+       "text": "Uydu ölçümlerinin medyanı saatte 5,1 t CH₄; bu anlık bir ölçümdür, yıllık envanter değildir.",
+       "refs": [
+        {
+         "tool_call_id": "t1",
+         "json_path": "witnesses[1].value"
+        }
+       ]
+      },
+      {
+       "text": "Motorların 43,8 MW işletmedeki gücünün bakım payı düşülünce 14,6 MW'ı boşta; veriler darboğazın motorda değil gaz toplamada olduğuna işaret ediyor.",
+       "refs": [
+        {
+         "tool_call_id": "t1",
+         "json_path": "witnesses[0].details[2]"
+        },
+        {
+         "tool_call_id": "t1",
+         "json_path": "reconciliation.idle_mw_90"
+        }
+       ]
+      },
+      {
+       "text": "Plan saatte 0,28 t CH₄ ek yakalama öngörüyor; 2023 üretimine dönüş hedefi ise saatte 0,92 t CH₄, yani plan hedefin bir bölümünü karşılıyor.",
+       "refs": [
+        {
+         "tool_call_id": "t3",
+         "json_path": "totals.captured_t_h"
+        },
+        {
+         "tool_call_id": "t2",
+         "json_path": "results.ch4_t_h"
+        }
+       ]
+      },
+      {
+       "text": "Yatırım maliyeti 21,1 milyon TL (varsayım); fiyat bandının üst ucu 28,1 milyon TL olduğundan sipariş öncesi teklif alınmalı.",
+       "refs": [
+        {
+         "tool_call_id": "t3",
+         "json_path": "totals.cost_tl"
+        },
+        {
+         "tool_call_id": "t3",
+         "json_path": "totals.cost_tl.high"
+        }
+       ]
+      },
+      {
+       "text": "Piyasa fiyatıyla (PTF) yıllık net nakit 8,8 milyon TL ve geri ödeme 2,4 yıl olarak öngörülüyor (varsayım).",
+       "refs": [
+        {
+         "tool_call_id": "t3",
+         "json_path": "totals.cash_ptf_tl"
+        },
+        {
+         "tool_call_id": "t3",
+         "json_path": "totals.payback_ptf_years"
+        }
+       ]
+      },
+      {
+       "text": "Seçim merkez varsayımlara bağlı; siparişten önce toplama hattı haritası istenmeli.",
+       "refs": []
+      }
+     ],
+     "kalemler": [
+      {
+       "code": "M2",
+       "name": "Aktif hücrede yatay kollektör",
+       "cost_tl": 21098605.0,
+       "captured_t_h": 0.2824,
+       "quantity": "1 iş paketi, 6,8 ha (varsayım; bantlara göre 0–28 ha)",
+       "assumption": true
+      }
+     ],
+     "olcum_adimlari": [],
+     "uyarilar": [
+      "Uydu değerleri anlık tarama sonucudur; yıllık envanter yerine geçmez.",
+      "Müdahale maliyetleri ve etkileri varsayımdır; siparişten önce teklif ve pilot ölçüm gerekir.",
+      "Bu plan merkez varsayımlara bağlıdır; motor verimi %30 ya da %41,3 veya kaçak saatte 4,0 ya da 6,0 ton alınırsa seçilen iş değişir. Siparişten önce toplama hattı haritası istenmelidir."
+     ],
+     "guven": "dusuk",
+     "durum": "TASLAK – onay yetkilide",
+     "tarih": "12.12.2026",
+     "toplamlar": {
+      "budget_tl": {
+       "id": "plan.budget_tl",
+       "value": 25000000.0,
+       "unit": "TL",
+       "low": null,
+       "high": null,
+       "confidence": "yuksek",
+       "source": "Kullanıcının girdiği bütçe"
+      },
+      "cost_tl": {
+       "id": "plan.cost_tl",
+       "value": 21098605.3642,
+       "unit": "TL",
+       "low": 14065736.9095,
+       "high": 28131473.8189,
+       "confidence": "dusuk",
+       "source": "EPA LMOP Bölüm 4 birim yatırımı × alan × TCMB kuru; varsayım"
+      },
+      "captured_t_h": {
+       "id": "plan.captured_t_h",
+       "value": 0.2824,
+       "unit": "t CH4/saat",
+       "low": 0.218,
+       "high": 0.3305,
+       "confidence": "dusuk",
+       "source": "EPA HH-3 sınıf değişimi × üretilen metan × alan payı; varsayım"
+      },
+      "energy_gross_mwh": {
+       "id": "plan.energy_gross_mwh",
+       "value": 12023.4486,
+       "unit": "MWh/yıl",
+       "low": 9284.9727,
+       "high": 14074.8144,
+       "confidence": "dusuk",
+       "source": "Ek metan × alt ısıl değer × motor verimi"
+      },
+      "energy_net_mwh": {
+       "id": "plan.energy_net_mwh",
+       "value": 11229.901,
+       "unit": "MWh/yıl",
+       "low": 8672.1645,
+       "high": 13145.8767,
+       "confidence": "dusuk",
+       "source": "Brüt × net/brüt oranı (2025)"
+      },
+      "gross_tl": {
+       "id": "plan.gross_tl",
+       "value": 35281653.6343,
+       "unit": "TL/yıl",
+       "low": 27245859.5522,
+       "high": 41301189.4978,
+       "confidence": "dusuk",
+       "source": "Net MWh × donmuş PTF (P01)"
+      },
+      "net_tl": {
+       "id": "plan.net_tl",
+       "value": 13484415.8745,
+       "unit": "TL/yıl",
+       "low": 10413188.2499,
+       "high": 15785042.8745,
+       "confidence": "dusuk",
+       "source": "Net MWh × (P01 - motor işletme gideri)"
+      },
+      "collection_opex_tl": {
+       "id": "plan.collection_opex_tl",
+       "value": 4717167.866,
+       "unit": "TL/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "dusuk",
+       "source": "EPA LMOP Bölüm 4 toplama işletme gideri × alan; varsayım"
+      },
+      "cash_ptf_tl": {
+       "id": "plan.cash_ptf_tl",
+       "value": 8767248.0085,
+       "unit": "TL/yıl",
+       "low": 5696020.3839,
+       "high": 11067875.0085,
+       "confidence": "dusuk",
+       "source": "PTF ile net gelir - toplama işletme gideri"
+      },
+      "cash_yekdem_tl": {
+       "id": "plan.cash_yekdem_tl",
+       "value": 49686087.3258,
+       "unit": "TL/yıl",
+       "low": 37295133.0738,
+       "high": 58968031.6789,
+       "confidence": "dusuk",
+       "source": "YEKDEM fiyatıyla net gelir - toplama işletme gideri"
+      },
+      "co2e_t": {
+       "id": "plan.co2e_t",
+       "value": 61082.9173,
+       "unit": "t CO2e/yıl",
+       "low": 47170.5948,
+       "high": 79449.4489,
+       "confidence": "dusuk",
+       "source": "Ek metan × imha verimi × (1 - OX) × GWP100 28; gazın aksi halde atmosfere gideceği varsayımıyla"
+      },
+      "used_mw": {
+       "id": "plan.used_mw",
+       "value": 1.3725,
+       "unit": "MW",
+       "low": null,
+       "high": null,
+       "confidence": "dusuk",
+       "source": "Planın doldurduğu motor gücü"
+      },
+      "idle_mw": {
+       "id": "plan.idle_mw",
+       "value": 14.5953,
+       "unit": "MW",
+       "low": null,
+       "high": null,
+       "confidence": "orta",
+       "source": "İşletmedeki güç - 2025 ortalama üretimi"
+      },
+      "payback_ptf_years": {
+       "id": "plan.payback_ptf_years",
+       "value": 2.4065,
+       "unit": "yıl",
+       "low": 1.2709,
+       "high": 4.9388,
+       "confidence": "dusuk",
+       "source": "Yatırım / PTF fiyatıyla yıllık nakit; varsayım"
+      },
+      "payback_yekdem_years": {
+       "id": "plan.payback_yekdem_years",
+       "value": 0.4246,
+       "unit": "yıl",
+       "low": 0.2385,
+       "high": 0.7543,
+       "confidence": "dusuk",
+       "source": "Yatırım / YEKDEM fiyatıyla yıllık nakit; varsayım"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": 13,
+   "type": "tool_result",
+   "t": 15.1,
+   "data": {
+    "tool_call_id": "t4",
+    "name": "is_emri_gonder",
+    "ok": true,
+    "output": {
+     "kaynak_id": "t4",
+     "kabul": true,
+     "denetlenen_rakam": 36
+    },
+    "ms": 9
+   }
+  }
+ ],
+ "ciktilar": {
+  "t1": {
+   "saha": "Seymen Atık Bertaraf Tesisi",
+   "il": "İstanbul",
+   "tanik_ozeti": {
+    "ok": 3,
+    "toplam": 3
+   },
+   "witnesses": [
+    {
+     "key": "sayac",
+     "title": "Tesis sayacı",
+     "status": "ok",
+     "statement": "2025'te 217.732 MWh brüt elektrik üretildi; bu, motorlara saatte 4,3–6,0 ton metan girdiği anlamına gelir.",
+     "value": {
+      "id": "seymen.captured_t_h",
+      "value": 5.113076144372744,
+      "unit": "t CH4/saat",
+      "low": 4.333115376587072,
+      "high": 5.965255501768201,
+      "confidence": "orta",
+      "source": "2025 brüt sayaç üretimi ÷ (metanın ısıl değeri × motor verimi); bant verim bandıdır"
+     },
+     "details": [
+      {
+       "id": "seymen.brut_2025",
+       "value": 217732.0,
+       "unit": "MWh/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "yuksek",
+       "source": "İBB tesis tablosu, brüt"
+      },
+      {
+       "id": "seymen.brut_2023",
+       "value": 256939.5,
+       "unit": "MWh/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "yuksek",
+       "source": "İBB tesis tablosu, brüt"
+      },
+      {
+       "id": "seymen.isletmedeki_guc",
+       "value": 43.834,
+       "unit": "MW",
+       "low": null,
+       "high": null,
+       "confidence": "yuksek",
+       "source": "EPDK 2026 nihai YEK listesi, 31 ünite"
+      },
+      {
+       "id": "seymen.lisans_tavani",
+       "value": 51.972,
+       "unit": "MW",
+       "low": null,
+       "high": null,
+       "confidence": "yuksek",
+       "source": "EPDK YEKDEM'e esas güç"
+      }
+     ],
+     "as_of": "2025"
+    },
+    {
+     "key": "uydu",
+     "title": "Uydu tüyleri",
+     "status": "ok",
+     "statement": "Carbon Mapper 8 gözlem gününün 8 tanesinde tüy gördü; 6 nicel ölçümün medyanı saatte 5,1 ton. Bunlar anlık ölçümdür, yıllık envanter değildir.",
+     "value": {
+      "id": "seymen.uydu_medyan",
+      "value": 5.109,
+      "unit": "t CH4/saat",
+      "low": 4.024,
+      "high": 11.969,
+      "confidence": "yuksek",
+      "source": "Carbon Mapper, 6 nicel ölçümün medyanı; bant en düşük ve en yüksek ölçümdür"
+     },
+     "details": [
+      {
+       "id": "seymen.tuy.tan20261108t102056c74s4001-A",
+       "value": 4.8019,
+       "unit": "t CH4/saat",
+       "low": 4.3,
+       "high": 5.303799999999999,
+       "confidence": "yuksek",
+       "source": "Tanager-1, 2026-11-08"
+      },
+      {
+       "id": "seymen.tuy.tan20260426t101019c46s4001-A",
+       "value": 5.4506000000000006,
+       "unit": "t CH4/saat",
+       "low": 4.915700000000001,
+       "high": 5.9855,
+       "confidence": "yuksek",
+       "source": "Tanager-1, 2026-04-26"
+      },
+      {
+       "id": "seymen.tuy.tan20260215t100049c41s4001-A",
+       "value": 4.9188,
+       "unit": "t CH4/saat",
+       "low": 4.1539,
+       "high": 5.6837,
+       "confidence": "yuksek",
+       "source": "Tanager-1, 2026-02-15"
+      },
+      {
+       "id": "seymen.tuy.tan20251125t095222c15s4001-E",
+       "value": 11.9688,
+       "unit": "t CH4/saat",
+       "low": 10.344599999999998,
+       "high": 13.593,
+       "confidence": "yuksek",
+       "source": "Tanager-1, 2025-11-25"
+      },
+      {
+       "id": "seymen.tuy.emi20240816t104126p07026-A",
+       "value": 4.0235,
+       "unit": "t CH4/saat",
+       "low": 2.7594000000000003,
+       "high": 5.2876,
+       "confidence": "yuksek",
+       "source": "EMIT (ISS), 2024-08-16"
+      },
+      {
+       "id": "seymen.tuy.emi20240611t064013p05016-A",
+       "value": 5.2985,
+       "unit": "t CH4/saat",
+       "low": 4.634399999999999,
+       "high": 5.9626,
+       "confidence": "yuksek",
+       "source": "EMIT (ISS), 2024-06-11"
+      }
+     ],
+     "as_of": "2026-11-08"
+    },
+    {
+     "key": "model",
+     "title": "Emisyon modeli",
+     "status": "ok",
+     "statement": "Climate TRACE saatte 1,06 ton hesaplıyor; uydu medyanı bunun 4,8 katı.",
+     "value": {
+      "id": "seymen.climate_trace",
+      "value": 1.0617579908675798,
+      "unit": "t CH4/saat",
+      "low": null,
+      "high": null,
+      "confidence": "dusuk",
+      "source": "Climate TRACE 2024 yıllık model değeri ÷ 8.760 saat"
+     },
+     "details": [
+      {
+       "id": "seymen.climate_trace_yil",
+       "value": 9301.0,
+       "unit": "t CH4/yıl",
+       "low": null,
+       "high": null,
+       "confidence": "dusuk",
+       "source": "Climate TRACE v6, 2024"
+      },
+      {
+       "id": "seymen.uydu_model_orani",
+       "value": 4.811830985915494,
+       "unit": "kat",
+       "low": null,
+       "high": null,
+       "confidence": "orta",
+       "source": "Uydu medyanı ÷ model değeri"
+      }
+     ],
+     "as_of": "2024"
+    }
+   ],
+   "reconciliation": {
+    "captured_t_h": {
+     "id": "seymen.captured_t_h",
+     "value": 5.113076144372744,
+     "unit": "t CH4/saat",
+     "low": 4.333115376587072,
+     "high": 5.965255501768201,
+     "confidence": "orta",
+     "source": "2025 brüt sayaç üretimi ÷ (metanın ısıl değeri × motor verimi); bant verim bandıdır"
+    },
+    "uncaptured_t_h": {
+     "id": "seymen.uncaptured_t_h",
+     "value": 5.11,
+     "unit": "t CH4/saat",
+     "low": 4.0,
+     "high": 6.0,
+     "confidence": "orta",
+     "source": "Nicel uydu ölçümlerinin medyanı; bant savunulabilir aralıktır"
+    },
+    "generated_t_h": {
+     "id": "seymen.generated_t_h",
+     "value": 10.790853922150522,
+     "unit": "t CH4/saat",
+     "low": 8.333115376587072,
+     "high": 12.631922168434867,
+     "confidence": "orta",
+     "source": "Yakalanan + kaçan ÷ (1 − örtüde oksitlenme)"
+    },
+    "captured_share": {
+     "id": "seymen.captured_share",
+     "value": 0.4738342471560169,
+     "unit": "oran",
+     "low": 0.39392738506528946,
+     "high": 0.5986053745144564,
+     "confidence": "orta",
+     "source": "Yakalanan ÷ üretilen; bacada yakılan gaz bilinmediği için dahil değildir"
+    },
+    "capacity_factor": {
+     "id": "seymen.capacity_factor",
+     "value": 0.5670313259468109,
+     "unit": "oran",
+     "low": null,
+     "high": null,
+     "confidence": "yuksek",
+     "source": "2025 ortalama güç ÷ işletmedeki güç"
+    },
+    "idle_mw": {
+     "id": "seymen.idle_mw",
+     "value": 18.978748858447492,
+     "unit": "MW",
+     "low": null,
+     "high": null,
+     "confidence": "yuksek",
+     "source": "İşletmedeki güç − 2025 ortalama güç; EPDK 2026 nihai YEK listesi, 31 ünite"
+    },
+    "idle_mw_90": {
+     "id": "seymen.idle_mw_90",
+     "value": 14.59534885844749,
+     "unit": "MW",
+     "low": null,
+     "high": null,
+     "confidence": "orta",
+     "source": "Aynı hesap, motorların %90 kullanılabilir olduğu varsayımıyla"
+    }
+   },
+   "verdict": "Üç tanık da konuşuyor. Sayaç motora giren gazı, uydu havaya çıkan gazı ölçer. Uydu medyanı yıl boyunca geçerliyse (varsayım), üretilen gazın kabaca yarısı (%39–60) enerjiye dönüşüyor. Motorların 19,0 MW'ı boştayken üretim 2023'e göre %15 geriledi: veriler darboğazın motorda değil, gaz toplamada olduğuna işaret ediyor.",
+   "work_order_type": "yakalama",
+   "production": [
+    {
+     "year": 2021,
+     "gross_mwh": 207281.71,
+     "net_mwh": null,
+     "capacity_mw": null
+    },
+    {
+     "year": 2022,
+     "gross_mwh": 241614.607,
+     "net_mwh": null,
+     "capacity_mw": null
+    },
+    {
+     "year": 2023,
+     "gross_mwh": 256939.5,
+     "net_mwh": 240471.0,
+     "capacity_mw": 36.764
+    },
+    {
+     "year": 2024,
+     "gross_mwh": 238949.004,
+     "net_mwh": 222410.0,
+     "capacity_mw": 42.08
+    },
+    {
+     "year": 2025,
+     "gross_mwh": 217732.0,
+     "net_mwh": 203282.0,
+     "capacity_mw": 43.834
+    }
+   ],
+   "plumes": [
+    {
+     "date": "2026-11-08",
+     "platform": "Tanager-1",
+     "emission_kg_h": 4801.9,
+     "uncertainty_kg_h": 501.9
+    },
+    {
+     "date": "2026-04-26",
+     "platform": "Tanager-1",
+     "emission_kg_h": 5450.6,
+     "uncertainty_kg_h": 534.9
+    },
+    {
+     "date": "2026-02-24",
+     "platform": "Tanager-1",
+     "emission_kg_h": null,
+     "uncertainty_kg_h": null
+    },
+    {
+     "date": "2026-02-15",
+     "platform": "Tanager-1",
+     "emission_kg_h": 4918.8,
+     "uncertainty_kg_h": 764.9
+    },
+    {
+     "date": "2026-02-15",
+     "platform": "Tanager-1",
+     "emission_kg_h": null,
+     "uncertainty_kg_h": null
+    },
+    {
+     "date": "2025-11-25",
+     "platform": "Tanager-1",
+     "emission_kg_h": 11968.8,
+     "uncertainty_kg_h": 1624.2
+    },
+    {
+     "date": "2025-11-25",
+     "platform": "Tanager-1",
+     "emission_kg_h": null,
+     "uncertainty_kg_h": null
+    },
+    {
+     "date": "2025-06-21",
+     "platform": "EMIT (ISS)",
+     "emission_kg_h": null,
+     "uncertainty_kg_h": null
+    },
+    {
+     "date": "2024-08-16",
+     "platform": "EMIT (ISS)",
+     "emission_kg_h": 4023.5,
+     "uncertainty_kg_h": 1264.1
+    },
+    {
+     "date": "2024-06-11",
+     "platform": "EMIT (ISS)",
+     "emission_kg_h": 5298.5,
+     "uncertainty_kg_h": 664.1
+    }
+   ]
+  },
+  "t2": {
+   "site_id": "seymen",
+   "scenario": "geri_donus_2023",
+   "price_basis": "ptf",
+   "results": {
+    "energy_gross_mwh": {
+     "id": "geri_donus_2023.energy_gross_mwh",
+     "value": 39207.5,
+     "unit": "MWh/yıl",
+     "low": null,
+     "high": null,
+     "confidence": "orta",
+     "source": "2023 ile 2025 sayaç üretimi arasındaki fark (brüt: İBB, net: İSTAÇ)"
+    },
+    "energy_net_mwh": {
+     "id": "geri_donus_2023.energy_net_mwh",
+     "value": 37189.0,
+     "unit": "MWh/yıl",
+     "low": null,
+     "high": null,
+     "confidence": "orta",
+     "source": "2023 ile 2025 sayaç üretimi arasındaki fark (brüt: İBB, net: İSTAÇ)"
+    },
+    "gross_tl": {
+     "id": "geri_donus_2023.gross_tl",
+     "value": 116838912.64000002,
+     "unit": "TL/yıl",
+     "low": null,
+     "high": null,
+     "confidence": "orta",
+     "source": "Net MWh × fiyat; EPİAŞ PTF günlük ortalama 12.12.2026 (donmuş)"
+    },
+    "net_tl": {
+     "id": "geri_donus_2023.net_tl",
+     "value": 44655063.64000001,
+     "unit": "TL/yıl",
+     "low": null,
+     "high": null,
+     "confidence": "orta",
+     "source": "Net MWh × (fiyat − 1.941 TL/MWh işletme gideri varsayımı)"
+    },
+    "co2e_t": {
+     "id": "geri_donus_2023.co2e_t",
+     "value": 199186.48705081036,
+     "unit": "t CO2e/yıl",
+     "low": 199186.48705081036,
+     "high": 221318.31894534486,
+     "confidence": "orta",
+     "source": "Merkez motor verimiyle metan × imha verimi × GWP100; bant yalnızca örtüde oksitlenme payıdır"
+    },
+    "ch4_t_h": {
+     "id": "geri_donus_2023.ch4_t_h",
+     "value": 0.9207233338714309,
+     "unit": "t CH4/saat",
+     "low": 0.7802740117554499,
+     "high": 1.0741772228500026,
+     "confidence": "orta",
+     "source": "2023 ile 2025 sayaç üretimi arasındaki fark (brüt: İBB, net: İSTAÇ)"
+    },
+    "households": {
+     "id": "geri_donus_2023.households",
+     "value": 20366.374589266157,
+     "unit": "mesken",
+     "low": null,
+     "high": null,
+     "confidence": "orta",
+     "source": "Net MWh ÷ mesken başına yıllık tüketim, EPDK 2025"
+    }
+   },
+   "notes": [
+    "Hedef, tesisin 2023'te ulaştığı üretime dönmektir. Ek gazın aksi hâlde atmosfere çıkacağı varsayılır; yakma bacasından motora kayan gaz metan kazancı sayılmaz.",
+    "Fiyat: 3.141,76 TL/MWh (EPİAŞ PTF günlük ortalama 12.12.2026 (donmuş)).",
+    "Metan brüt sayaç serisinden, TL satılan net MWh'den hesaplanır. Şebekede ikame edilen elektriğin karbonu tCO2e'ye eklenmez."
+   ]
+  },
+  "t3": {
+   "status": "OPTIMAL",
+   "reason": "25,0 milyon TL bütçeyle saatte 0,28 t ek metan yakalayan plan seçildi (varsayım). Bağlayıcı kısıt: bütçe. Plan 1,4 MW doldurur; boş kapasite 14,6 MW. Fiyat bandının üst ucu 28,1 milyon TL olup bütçeyi aşar; sipariş öncesi teklif alınmalıdır. Bu plan merkez varsayımlara bağlıdır; motor verimi %30 ya da %41,3 veya kaçak saatte 4,0 ya da 6,0 ton alınırsa seçilen iş değişir. Siparişten önce toplama hattı haritası istenmelidir. Plana alınmayanlar: kaynaklı fiyatı olmayan M3 Geçici geomembran örtü, M4 Kuyu susuzlaştırma pompası, M6 Yakma bacasından motora yönlendirme; etkisi rakamlaştırılamayan M5 Kuyu başı ayar ve izleme turu.",
+   "items": [
+    {
+     "code": "M2",
+     "name": "Aktif hücrede yatay kollektör",
+     "cost_tl": 21098605.0,
+     "captured_t_h": 0.2824,
+     "quantity": "1 iş paketi, 6,8 ha (varsayım; bantlara göre 0–28 ha)",
+     "assumption": true
+    }
+   ],
+   "totals": {
+    "budget_tl": {
+     "id": "plan.budget_tl",
+     "value": 25000000.0,
+     "unit": "TL",
+     "low": null,
+     "high": null,
+     "confidence": "yuksek",
+     "source": "Kullanıcının girdiği bütçe"
+    },
+    "cost_tl": {
+     "id": "plan.cost_tl",
+     "value": 21098605.3642,
+     "unit": "TL",
+     "low": 14065736.9095,
+     "high": 28131473.8189,
+     "confidence": "dusuk",
+     "source": "EPA LMOP Bölüm 4 birim yatırımı × alan × TCMB kuru; varsayım"
+    },
+    "captured_t_h": {
+     "id": "plan.captured_t_h",
+     "value": 0.2824,
+     "unit": "t CH4/saat",
+     "low": 0.218,
+     "high": 0.3305,
+     "confidence": "dusuk",
+     "source": "EPA HH-3 sınıf değişimi × üretilen metan × alan payı; varsayım"
+    },
+    "energy_gross_mwh": {
+     "id": "plan.energy_gross_mwh",
+     "value": 12023.4486,
+     "unit": "MWh/yıl",
+     "low": 9284.9727,
+     "high": 14074.8144,
+     "confidence": "dusuk",
+     "source": "Ek metan × alt ısıl değer × motor verimi"
+    },
+    "energy_net_mwh": {
+     "id": "plan.energy_net_mwh",
+     "value": 11229.901,
+     "unit": "MWh/yıl",
+     "low": 8672.1645,
+     "high": 13145.8767,
+     "confidence": "dusuk",
+     "source": "Brüt × net/brüt oranı (2025)"
+    },
+    "gross_tl": {
+     "id": "plan.gross_tl",
+     "value": 35281653.6343,
+     "unit": "TL/yıl",
+     "low": 27245859.5522,
+     "high": 41301189.4978,
+     "confidence": "dusuk",
+     "source": "Net MWh × donmuş PTF (P01)"
+    },
+    "net_tl": {
+     "id": "plan.net_tl",
+     "value": 13484415.8745,
+     "unit": "TL/yıl",
+     "low": 10413188.2499,
+     "high": 15785042.8745,
+     "confidence": "dusuk",
+     "source": "Net MWh × (P01 - motor işletme gideri)"
+    },
+    "collection_opex_tl": {
+     "id": "plan.collection_opex_tl",
+     "value": 4717167.866,
+     "unit": "TL/yıl",
+     "low": null,
+     "high": null,
+     "confidence": "dusuk",
+     "source": "EPA LMOP Bölüm 4 toplama işletme gideri × alan; varsayım"
+    },
+    "cash_ptf_tl": {
+     "id": "plan.cash_ptf_tl",
+     "value": 8767248.0085,
+     "unit": "TL/yıl",
+     "low": 5696020.3839,
+     "high": 11067875.0085,
+     "confidence": "dusuk",
+     "source": "PTF ile net gelir - toplama işletme gideri"
+    },
+    "cash_yekdem_tl": {
+     "id": "plan.cash_yekdem_tl",
+     "value": 49686087.3258,
+     "unit": "TL/yıl",
+     "low": 37295133.0738,
+     "high": 58968031.6789,
+     "confidence": "dusuk",
+     "source": "YEKDEM fiyatıyla net gelir - toplama işletme gideri"
+    },
+    "co2e_t": {
+     "id": "plan.co2e_t",
+     "value": 61082.9173,
+     "unit": "t CO2e/yıl",
+     "low": 47170.5948,
+     "high": 79449.4489,
+     "confidence": "dusuk",
+     "source": "Ek metan × imha verimi × (1 - OX) × GWP100 28; gazın aksi halde atmosfere gideceği varsayımıyla"
+    },
+    "used_mw": {
+     "id": "plan.used_mw",
+     "value": 1.3725,
+     "unit": "MW",
+     "low": null,
+     "high": null,
+     "confidence": "dusuk",
+     "source": "Planın doldurduğu motor gücü"
+    },
+    "idle_mw": {
+     "id": "plan.idle_mw",
+     "value": 14.5953,
+     "unit": "MW",
+     "low": null,
+     "high": null,
+     "confidence": "orta",
+     "source": "İşletmedeki güç - 2025 ortalama üretimi"
+    },
+    "payback_ptf_years": {
+     "id": "plan.payback_ptf_years",
+     "value": 2.4065,
+     "unit": "yıl",
+     "low": 1.2709,
+     "high": 4.9388,
+     "confidence": "dusuk",
+     "source": "Yatırım / PTF fiyatıyla yıllık nakit; varsayım"
+    },
+    "payback_yekdem_years": {
+     "id": "plan.payback_yekdem_years",
+     "value": 0.4246,
+     "unit": "yıl",
+     "low": 0.2385,
+     "high": 0.7543,
+     "confidence": "dusuk",
+     "source": "Yatırım / YEKDEM fiyatıyla yıllık nakit; varsayım"
+    }
+   },
+   "binding_constraint": "Bütçe",
+   "notlar": [
+    "Bu plan merkez varsayımlara bağlıdır; motor verimi %30 ya da %41,3 veya kaçak saatte 4,0 ya da 6,0 ton alınırsa seçilen iş değişir. Siparişten önce toplama hattı haritası istenmelidir."
+   ],
+   "butce": {
+    "id": "girdi.butce",
+    "value": 25000000.0,
+    "unit": "TL",
+    "low": null,
+    "high": null,
+    "confidence": "yuksek",
+    "source": "İstemdeki bütçe"
+   },
+   "butce_varsayim": false
+  }
+ },
+ "is_emri": {
+  "tip": "yakalama",
+  "saha_id": "seymen",
+  "saha": "Seymen Atık Bertaraf Tesisi",
+  "baslik": "Seymen: aktif hücrede yatay kollektör ile gaz toplamayı artırma",
+  "ozet": {
+   "text": "25 milyon TL bütçeyle seçilen plan, aktif hücrede yatay kollektör kurularak saatte 0,28 t CH₄ ek metan yakalanmasını öngörüyor (varsayım). Bu plan yılda 61.083 t CO2e salımı önleyebilir (bant 47.171–79.449).",
+   "refs": [
+    {
+     "tool_call_id": "t3",
+     "json_path": "totals.budget_tl"
+    },
+    {
+     "tool_call_id": "t3",
+     "json_path": "totals.captured_t_h"
+    },
+    {
+     "tool_call_id": "t3",
+     "json_path": "totals.co2e_t"
+    }
+   ]
+  },
+  "gerekce": [
+   {
+    "text": "Uydu ölçümlerinin medyanı saatte 5,1 t CH₄; bu anlık bir ölçümdür, yıllık envanter değildir.",
+    "refs": [
+     {
+      "tool_call_id": "t1",
+      "json_path": "witnesses[1].value"
+     }
+    ]
+   },
+   {
+    "text": "Motorların 43,8 MW işletmedeki gücünün bakım payı düşülünce 14,6 MW'ı boşta; veriler darboğazın motorda değil gaz toplamada olduğuna işaret ediyor.",
+    "refs": [
+     {
+      "tool_call_id": "t1",
+      "json_path": "witnesses[0].details[2]"
+     },
+     {
+      "tool_call_id": "t1",
+      "json_path": "reconciliation.idle_mw_90"
+     }
+    ]
+   },
+   {
+    "text": "Plan saatte 0,28 t CH₄ ek yakalama öngörüyor; 2023 üretimine dönüş hedefi ise saatte 0,92 t CH₄, yani plan hedefin bir bölümünü karşılıyor.",
+    "refs": [
+     {
+      "tool_call_id": "t3",
+      "json_path": "totals.captured_t_h"
+     },
+     {
+      "tool_call_id": "t2",
+      "json_path": "results.ch4_t_h"
+     }
+    ]
+   },
+   {
+    "text": "Yatırım maliyeti 21,1 milyon TL (varsayım); fiyat bandının üst ucu 28,1 milyon TL olduğundan sipariş öncesi teklif alınmalı.",
+    "refs": [
+     {
+      "tool_call_id": "t3",
+      "json_path": "totals.cost_tl"
+     },
+     {
+      "tool_call_id": "t3",
+      "json_path": "totals.cost_tl.high"
+     }
+    ]
+   },
+   {
+    "text": "Piyasa fiyatıyla (PTF) yıllık net nakit 8,8 milyon TL ve geri ödeme 2,4 yıl olarak öngörülüyor (varsayım).",
+    "refs": [
+     {
+      "tool_call_id": "t3",
+      "json_path": "totals.cash_ptf_tl"
+     },
+     {
+      "tool_call_id": "t3",
+      "json_path": "totals.payback_ptf_years"
+     }
+    ]
+   },
+   {
+    "text": "Seçim merkez varsayımlara bağlı; siparişten önce toplama hattı haritası istenmeli.",
+    "refs": []
+   }
+  ],
+  "kalemler": [
+   {
+    "code": "M2",
+    "name": "Aktif hücrede yatay kollektör",
+    "cost_tl": 21098605.0,
+    "captured_t_h": 0.2824,
+    "quantity": "1 iş paketi, 6,8 ha (varsayım; bantlara göre 0–28 ha)",
+    "assumption": true
+   }
+  ],
+  "olcum_adimlari": [],
+  "uyarilar": [
+   "Uydu değerleri anlık tarama sonucudur; yıllık envanter yerine geçmez.",
+   "Müdahale maliyetleri ve etkileri varsayımdır; siparişten önce teklif ve pilot ölçüm gerekir.",
+   "Bu plan merkez varsayımlara bağlıdır; motor verimi %30 ya da %41,3 veya kaçak saatte 4,0 ya da 6,0 ton alınırsa seçilen iş değişir. Siparişten önce toplama hattı haritası istenmelidir."
+  ],
+  "guven": "dusuk",
+  "durum": "TASLAK – onay yetkilide",
+  "tarih": "12.12.2026",
+  "toplamlar": {
+   "budget_tl": {
+    "id": "plan.budget_tl",
+    "value": 25000000.0,
+    "unit": "TL",
+    "low": null,
+    "high": null,
+    "confidence": "yuksek",
+    "source": "Kullanıcının girdiği bütçe"
+   },
+   "cost_tl": {
+    "id": "plan.cost_tl",
+    "value": 21098605.3642,
+    "unit": "TL",
+    "low": 14065736.9095,
+    "high": 28131473.8189,
+    "confidence": "dusuk",
+    "source": "EPA LMOP Bölüm 4 birim yatırımı × alan × TCMB kuru; varsayım"
+   },
+   "captured_t_h": {
+    "id": "plan.captured_t_h",
+    "value": 0.2824,
+    "unit": "t CH4/saat",
+    "low": 0.218,
+    "high": 0.3305,
+    "confidence": "dusuk",
+    "source": "EPA HH-3 sınıf değişimi × üretilen metan × alan payı; varsayım"
+   },
+   "energy_gross_mwh": {
+    "id": "plan.energy_gross_mwh",
+    "value": 12023.4486,
+    "unit": "MWh/yıl",
+    "low": 9284.9727,
+    "high": 14074.8144,
+    "confidence": "dusuk",
+    "source": "Ek metan × alt ısıl değer × motor verimi"
+   },
+   "energy_net_mwh": {
+    "id": "plan.energy_net_mwh",
+    "value": 11229.901,
+    "unit": "MWh/yıl",
+    "low": 8672.1645,
+    "high": 13145.8767,
+    "confidence": "dusuk",
+    "source": "Brüt × net/brüt oranı (2025)"
+   },
+   "gross_tl": {
+    "id": "plan.gross_tl",
+    "value": 35281653.6343,
+    "unit": "TL/yıl",
+    "low": 27245859.5522,
+    "high": 41301189.4978,
+    "confidence": "dusuk",
+    "source": "Net MWh × donmuş PTF (P01)"
+   },
+   "net_tl": {
+    "id": "plan.net_tl",
+    "value": 13484415.8745,
+    "unit": "TL/yıl",
+    "low": 10413188.2499,
+    "high": 15785042.8745,
+    "confidence": "dusuk",
+    "source": "Net MWh × (P01 - motor işletme gideri)"
+   },
+   "collection_opex_tl": {
+    "id": "plan.collection_opex_tl",
+    "value": 4717167.866,
+    "unit": "TL/yıl",
+    "low": null,
+    "high": null,
+    "confidence": "dusuk",
+    "source": "EPA LMOP Bölüm 4 toplama işletme gideri × alan; varsayım"
+   },
+   "cash_ptf_tl": {
+    "id": "plan.cash_ptf_tl",
+    "value": 8767248.0085,
+    "unit": "TL/yıl",
+    "low": 5696020.3839,
+    "high": 11067875.0085,
+    "confidence": "dusuk",
+    "source": "PTF ile net gelir - toplama işletme gideri"
+   },
+   "cash_yekdem_tl": {
+    "id": "plan.cash_yekdem_tl",
+    "value": 49686087.3258,
+    "unit": "TL/yıl",
+    "low": 37295133.0738,
+    "high": 58968031.6789,
+    "confidence": "dusuk",
+    "source": "YEKDEM fiyatıyla net gelir - toplama işletme gideri"
+   },
+   "co2e_t": {
+    "id": "plan.co2e_t",
+    "value": 61082.9173,
+    "unit": "t CO2e/yıl",
+    "low": 47170.5948,
+    "high": 79449.4489,
+    "confidence": "dusuk",
+    "source": "Ek metan × imha verimi × (1 - OX) × GWP100 28; gazın aksi halde atmosfere gideceği varsayımıyla"
+   },
+   "used_mw": {
+    "id": "plan.used_mw",
+    "value": 1.3725,
+    "unit": "MW",
+    "low": null,
+    "high": null,
+    "confidence": "dusuk",
+    "source": "Planın doldurduğu motor gücü"
+   },
+   "idle_mw": {
+    "id": "plan.idle_mw",
+    "value": 14.5953,
+    "unit": "MW",
+    "low": null,
+    "high": null,
+    "confidence": "orta",
+    "source": "İşletmedeki güç - 2025 ortalama üretimi"
+   },
+   "payback_ptf_years": {
+    "id": "plan.payback_ptf_years",
+    "value": 2.4065,
+    "unit": "yıl",
+    "low": 1.2709,
+    "high": 4.9388,
+    "confidence": "dusuk",
+    "source": "Yatırım / PTF fiyatıyla yıllık nakit; varsayım"
+   },
+   "payback_yekdem_years": {
+    "id": "plan.payback_yekdem_years",
+    "value": 0.4246,
+    "unit": "yıl",
+    "low": 0.2385,
+    "high": 0.7543,
+    "confidence": "dusuk",
+    "source": "Yatırım / YEKDEM fiyatıyla yıllık nakit; varsayım"
+   }
+  }
+ }
+}
