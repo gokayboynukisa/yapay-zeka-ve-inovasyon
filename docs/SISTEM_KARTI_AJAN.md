@@ -75,7 +75,7 @@ Sayfa numarası PDF sayfasıdır, belgenin altında basılı numara değildir. Y
 
 ## Sınırlar
 
-- Canlı yol, gerçek SDK ile ama **sahte bir ağ katmanına** karşı test edildi. Gerçek Claude API'siyle sonuç bu kartın yazıldığı anda ölçülmedi. Ölçüm betiği hazırdır: `scripts/ajan_olc.py`, beklenen sonucu önceden yazılmış 20 istem. Aynı istemler kural modunda 20/20 beklenen sonucu verdi; bu, dil modelinin başarısı hakkında bir şey söylemez.
+- Canlı yol 12.12.2026'da gerçek Claude API'siyle, beklenen sonucu önceden yazılmış 20 istemle ölçüldü (`scripts/ajan_olc.py`). İlk tur 18/20: iki konu dışı isteğe iş emri yazıldı. Düzeltmeden sonra 20/20; iş emri beklenen 16 koşunun 12'sinde doğrulayıcı ilk denemede, 4'ünde tek düzeltmeyle kabul etti. İstemleri ekip yazdı; küme küçüktür ve bağımsız değildir. Birim testleri sahte ağ katmanı kullanır.
 - Koşular bellekte tutulur; sunucu yeniden başlayınca silinir. En çok 200 koşu saklanır.
 - Uydu değerleri anlık taramadır, yıllık envanter değildir. Müdahale maliyet ve etkileri varsayımdır.
 - İstemdeki talimatlar rakamları değiştiremez: bütçe dışındaki istem rakamları kaynak sayılmaz.

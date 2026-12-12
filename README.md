@@ -81,9 +81,11 @@ Dil modeli kaynaksız bir rakam yazarsa doğrulayıcı iş emrini geri çevirir.
 |---|---|
 | İş emri metninde tek hanesi bozulan rakamın reddi | Seymen 733/738, Karabük 374/378 |
 | Kural modu, 20 istem (bütçe, YEKDEM, konu dışı, başka saha, sokuşturulmuş rakam): beklenen sonuç | 20/20 |
-| Canlı dil modeli, aynı 20 istem | **henüz ölçülmedi** |
+| Canlı dil modeli, aynı 20 istem: beklenen sonuç | **20/20** (ilk tur 18/20) |
+| Canlı dil modeli: iş emrini doğrulayıcı ilk denemede kabul etti | 12/16; kalan 4'ü tek düzeltmeyle geçti |
+| Canlı dil modeli: yanıt süresi | iş emri 10–27 sn (bir koşu 63 sn), konu dışı ret 2–4 sn |
 
-İstemleri ve kuralları aynı ekip yazdı; kural modunun 20/20'si bağımsız bir sınav ya da dil modeli başarısı değildir. Canlı ölçüm anahtarla tek komuttur: `python scripts/ajan_olc.py`.
+İlk turda ajan "bana şiir yaz" ve "makarna tarifi ver" isteklerine de iş emri yazdı; nedeni, kodumuzun modeli zorlayan hatırlatmasıydı. Düzelttik ve aynı 20 istemi yeniden koştuk. İstemleri ve kuralları aynı ekip yazdığı için bu sonuç bağımsız bir sınav değildir. Ölçümü yinelemek için: `python scripts/ajan_olc.py` (API anahtarı gerekir).
 
 > TüyÖlçer metrikleri bu sayfaya elle yazılmaz. Güncel değerler: [`data/tuyolcer.json`](data/tuyolcer.json) · Yöntem, sonuçlar ve bilinen hatalar: [model kartı](docs/MODEL_KARTI_TUYOLCER.md) · BelgeBul'un elle etiketli soruları ve eşikleri: [`test_belgebul.py`](api/tests/test_belgebul.py)
 
@@ -157,7 +159,7 @@ Kod [MIT](LICENSE) lisanslıdır; **veriler bu lisansın dışındadır**. Ayrı
 - TL değerleri donmuş fiyatla hesaplanır. Müdahale maliyetleri ve etkileri varsayımdır; saha teklifiyle değiştirilmelidir.
 - Meşalede (flare) yakılan gaz açık veride yoktur; sayaçtan bulunan yakalama bu yüzden alt sınırdır.
 - Ayrıntılı analiz iki saha içindir; BelgeBul derleminde yalnızca Karabük'ün il belgeleri ve ulusal mevzuat vardır. Karabük sonucu bir emisyon ölçümü değil, ölçüm planıdır.
-- Ajanın canlı koşuları için toplu bir başarım ölçümü henüz yok; doğrulayıcı her koşuyu ayrı ayrı denetler. [Yakalayamadıkları](docs/SISTEM_KARTI_AJAN.md#doğrulayıcı) sistem kartındadır.
+- Ajanın canlı başarımı 20 istemle ölçüldü; küme küçük ve istemleri biz yazdık. Doğrulayıcı her koşuyu ayrıca denetler. [Yakalayamadıkları](docs/SISTEM_KARTI_AJAN.md#doğrulayıcı) sistem kartındadır.
 - Yatay kollektör için yazılan 6,8 hektar ölçülmüş bir alan değildir; motor verimi ve kaçak varsayımından geri hesaplanır ve bantlara göre 0–28 hektar arasında değişir.
 - İş emri taslaktır. Yetkili onayı olmadan sahada uygulanmaz.
 
