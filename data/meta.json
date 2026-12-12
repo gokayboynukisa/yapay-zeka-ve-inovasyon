@@ -1,0 +1,102 @@
+{
+ "cekim": "2026-12-12T13:00+03:00",
+ "not": "emission_t_h, Carbon Mapper'ın kalıcılık ağırlıklı kaynak değeridir; yıllık envanter değildir.",
+ "kaynaklar": {
+  "carbon_mapper": {
+   "ad": "Data by Carbon Mapper®",
+   "url": "https://data.carbonmapper.org",
+   "lisans": "Ticari olmayan kullanım, atıf, aynı koşullarla paylaşım"
+  },
+  "climate_trace": {
+   "ad": "Climate TRACE",
+   "url": "https://climatetrace.org",
+   "lisans": "CC BY 4.0"
+  },
+  "osm": {
+   "ad": "© OpenStreetMap katkıcıları",
+   "url": "https://www.openstreetmap.org/way/150290579",
+   "lisans": "ODbL 1.0"
+  },
+  "ibb": {
+   "ad": "İBB Açık Veri Portalı",
+   "url": "https://data.ibb.gov.tr/dataset/ibb-mudurlukleri-enerji-uretim-bilgisi",
+   "lisans": "İBB Açık Veri Lisansı"
+  }
+ },
+ "denetim": [
+  {
+   "ad": "Seymen nicel tüy değerleri (kg/saat)",
+   "kart": [
+    4024,
+    4802,
+    4919,
+    5299,
+    5451,
+    11969
+   ],
+   "canli": [
+    4024,
+    4802,
+    4919,
+    5299,
+    5451,
+    11969
+   ],
+   "uyumlu": true
+  },
+  {
+   "ad": "Seymen tespit / gözlem günü",
+   "kart": [
+    8,
+    8
+   ],
+   "canli": [
+    8,
+    8
+   ],
+   "uyumlu": true
+  },
+  {
+   "ad": "Seymen Climate TRACE 2024 (t CH4/yıl)",
+   "kart": 9301,
+   "canli": 9301,
+   "uyumlu": true
+  },
+  {
+   "ad": "Karabük Climate TRACE 2024 (t CH4/yıl)",
+   "kart": 556,
+   "canli": 556,
+   "uyumlu": true
+  },
+  {
+   "ad": "Karabük tüy / görüntüleme",
+   "kart": [
+    0,
+    2
+   ],
+   "canli": [
+    0,
+    2
+   ],
+   "uyumlu": true
+  },
+  {
+   "ad": "Seymen brüt üretim (GWh)",
+   "kart": [
+    207.3,
+    241.6,
+    256.9,
+    238.9,
+    217.7
+   ],
+   "canli": [
+    207.3,
+    241.6,
+    256.9,
+    238.9,
+    217.7
+   ],
+   "uyumlu": true
+  }
+ ]
+}

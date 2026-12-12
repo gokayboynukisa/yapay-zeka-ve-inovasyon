@@ -1,0 +1,204 @@
+{
+ "seymen": [
+  {
+   "id": "tan20261108t102056c74s4001-A",
+   "date": "2026-11-08",
+   "platform": "Tanager-1",
+   "emission_kg_h": 4801.9,
+   "uncertainty_kg_h": 501.9,
+   "wind_ms": 3.08,
+   "origin": [
+    28.144553,
+    41.211483
+   ],
+   "bounds": [
+    28.120646,
+    41.193504,
+    28.161514,
+    41.22425
+   ],
+   "image": "/plumes/tan20261108t102056c74s4001-A.png",
+   "scene_image": "/plumes/tan20261108t102056c74s4001-A_sahne.png"
+  },
+  {
+   "id": "tan20260426t101019c46s4001-A",
+   "date": "2026-04-26",
+   "platform": "Tanager-1",
+   "emission_kg_h": 5450.6,
+   "uncertainty_kg_h": 534.9,
+   "wind_ms": 2.55,
+   "origin": [
+    28.148825,
+    41.213534
+   ],
+   "bounds": [
+    28.134455,
+    41.205271,
+    28.194702,
+    41.250852
+   ],
+   "image": "/plumes/tan20260426t101019c46s4001-A.png",
+   "scene_image": "/plumes/tan20260426t101019c46s4001-A_sahne.png"
+  },
+  {
+   "id": "tan20260224t101631c17s4001-A",
+   "date": "2026-02-24",
+   "platform": "Tanager-1",
+   "emission_kg_h": null,
+   "uncertainty_kg_h": null,
+   "wind_ms": 3.81,
+   "origin": [
+    28.146435,
+    41.216107
+   ],
+   "bounds": [
+    28.129047,
+    41.203162,
+    28.185704,
+    41.245776
+   ],
+   "image": "/plumes/tan20260224t101631c17s4001-A.png",
+   "scene_image": "/plumes/tan20260224t101631c17s4001-A_sahne.png"
+  },
+  {
+   "id": "tan20260215t100049c41s4001-A",
+   "date": "2026-02-15",
+   "platform": "Tanager-1",
+   "emission_kg_h": 4918.8,
+   "uncertainty_kg_h": 764.9,
+   "wind_ms": 5.59,
+   "origin": [
+    28.147354,
+    41.216282
+   ],
+   "bounds": [
+    28.095463,
+    41.204873,
+    28.189436,
+    41.275535
+   ],
+   "image": "/plumes/tan20260215t100049c41s4001-A.png",
+   "scene_image": "/plumes/tan20260215t100049c41s4001-A_sahne.png"
+  },
+  {
+   "id": "tan20260215t100049c41s4001-B",
+   "date": "2026-02-15",
+   "platform": "Tanager-1",
+   "emission_kg_h": null,
+   "uncertainty_kg_h": null,
+   "wind_ms": 5.59,
+   "origin": [
+    28.148296,
+    41.22008
+   ],
+   "bounds": [
+    28.095463,
+    41.204873,
+    28.189436,
+    41.275535
+   ],
+   "image": "/plumes/tan20260215t100049c41s4001-B.png",
+   "scene_image": "/plumes/tan20260215t100049c41s4001-B_sahne.png"
+  },
+  {
+   "id": "tan20251125t095222c15s4001-E",
+   "date": "2025-11-25",
+   "platform": "Tanager-1",
+   "emission_kg_h": 11968.8,
+   "uncertainty_kg_h": 1624.2,
+   "wind_ms": 3.79,
+   "origin": [
+    28.149963,
+    41.215512
+   ],
+   "bounds": [
+    28.112232,
+    41.202269,
+    28.201895,
+    41.269426
+   ],
+   "image": "/plumes/tan20251125t095222c15s4001-E.png",
+   "scene_image": "/plumes/tan20251125t095222c15s4001-E_sahne.png"
+  },
+  {
+   "id": "tan20251125t095222c15s4001-F",
+   "date": "2025-11-25",
+   "platform": "Tanager-1",
+   "emission_kg_h": null,
+   "uncertainty_kg_h": null,
+   "wind_ms": 3.79,
+   "origin": [
+    28.145859,
+    41.216015
+   ],
+   "bounds": [
+    28.112232,
+    41.202269,
+    28.201895,
+    41.269426
+   ],
+   "image": "/plumes/tan20251125t095222c15s4001-F.png",
+   "scene_image": "/plumes/tan20251125t095222c15s4001-F_sahne.png"
+  },
+  {
+   "id": "emi20250621t081908p05014-A",
+   "date": "2025-06-21",
+   "platform": "EMIT (ISS)",
+   "emission_kg_h": null,
+   "uncertainty_kg_h": null,
+   "wind_ms": 6.37,
+   "origin": [
+    28.144907,
+    41.212518
+   ],
+   "bounds": [
+    28.106254,
+    41.183677,
+    28.178363,
+    41.237456
+   ],
+   "image": "/plumes/emi20250621t081908p05014-A.png",
+   "scene_image": "/plumes/emi20250621t081908p05014-A_sahne.png"
+  },
+  {
+   "id": "emi20240816t104126p07026-A",
+   "date": "2024-08-16",
+   "platform": "EMIT (ISS)",
+   "emission_kg_h": 4023.5,
+   "uncertainty_kg_h": 1264.1,
+   "wind_ms": 6.19,
+   "origin": [
+    28.145885,
+    41.214937
+   ],
+   "bounds": [
+    28.101232,
+    41.185161,
+    28.172854,
+    41.239041
+   ],
+   "image": "/plumes/emi20240816t104126p07026-A.png",
+   "scene_image": "/plumes/emi20240816t104126p07026-A_sahne.png"
+  },
+  {
+   "id": "emi20240611t064013p05016-A",
+   "date": "2024-06-11",
+   "platform": "EMIT (ISS)",
+   "emission_kg_h": 5298.5,
+   "uncertainty_kg_h": 664.1,
+   "wind_ms": 2.9,
+   "origin": [
+    28.149529,
+    41.215731
+   ],
+   "bounds": [
+    28.108119,
+    41.196964,
+    28.178222,
+    41.249691
+   ],
+   "image": "/plumes/emi20240611t064013p05016-A.png",
+   "scene_image": "/plumes/emi20240611t064013p05016-A_sahne.png"
+  }
+ ]
+}

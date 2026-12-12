@@ -1,0 +1,562 @@
+{
+ "sites": [
+  {
+   "id": "seymen",
+   "name": "Seymen Atık Bertaraf Tesisi",
+   "province": "İstanbul",
+   "lon": 28.14716,
+   "lat": 41.21522,
+   "emission_t_h": 6.077,
+   "detections": 8,
+   "observations": 8,
+   "first_detection": "2024-06-11",
+   "last_detection": "2026-11-08"
+  },
+  {
+   "id": "komurcuoda",
+   "name": "Kömürcüoda Atık Bertaraf Tesisi",
+   "province": "İstanbul",
+   "lon": 29.3662,
+   "lat": 41.14664,
+   "emission_t_h": 3.588,
+   "detections": 7,
+   "observations": 8,
+   "first_detection": "2025-07-03",
+   "last_detection": "2026-10-07"
+  },
+  {
+   "id": "yenikent",
+   "name": "Yenikent Katı Atık Depolama Alanı",
+   "province": "Bursa",
+   "lon": 28.97102,
+   "lat": 40.26273,
+   "emission_t_h": 2.258,
+   "detections": 8,
+   "observations": 10,
+   "first_detection": "2024-08-04",
+   "last_detection": "2026-08-03"
+  },
+  {
+   "id": "harmandali",
+   "name": "Harmandalı Depolama Sahası",
+   "province": "İzmir",
+   "lon": 27.06605,
+   "lat": 38.53109,
+   "emission_t_h": 2.142,
+   "detections": 10,
+   "observations": 16,
+   "first_detection": "2025-06-24",
+   "last_detection": "2026-11-08"
+  },
+  {
+   "id": "izaydas",
+   "name": "İZAYDAŞ Depolama Sahası",
+   "province": "Kocaeli",
+   "lon": 30.01945,
+   "lat": 40.7855,
+   "emission_t_h": 2.134,
+   "detections": 9,
+   "observations": 9,
+   "first_detection": "2023-02-22",
+   "last_detection": "2026-05-12"
+  },
+  {
+   "id": "ankara-bati",
+   "name": "Ankara Batı Depolama Sahası (Gökler)",
+   "province": "Ankara",
+   "lon": 32.45988,
+   "lat": 39.95165,
+   "emission_t_h": 1.189,
+   "detections": 6,
+   "observations": 7,
+   "first_detection": "2025-06-22",
+   "last_detection": "2026-04-24"
+  },
+  {
+   "id": "odayeri",
+   "name": "Odayeri Depolama Sahası",
+   "province": "İstanbul",
+   "lon": 28.85478,
+   "lat": 41.2178,
+   "emission_t_h": 1.067,
+   "detections": 1,
+   "observations": 4,
+   "first_detection": "2025-11-25",
+   "last_detection": "2025-11-25"
+  },
+  {
+   "id": "sofulu",
+   "name": "Sofulu Çöp Arıtma Tesisi",
+   "province": "Adana",
+   "lon": 35.39922,
+   "lat": 37.05499,
+   "emission_t_h": 0.881,
+   "detections": 15,
+   "observations": 19,
+   "first_detection": "2023-02-22",
+   "last_detection": "2026-09-10"
+  },
+  {
+   "id": "kizilli",
+   "name": "Kızıllı Depolama Sahası",
+   "province": "Antalya",
+   "lon": 30.75099,
+   "lat": 37.10196,
+   "emission_t_h": 0.692,
+   "detections": 6,
+   "observations": 13,
+   "first_detection": "2024-06-23",
+   "last_detection": "2026-09-07"
+  },
+  {
+   "id": "konya-karatay",
+   "name": "Karatay Atık Sahası (Saraçoğlu)",
+   "province": "Konya",
+   "lon": 32.6114,
+   "lat": 37.74113,
+   "emission_t_h": 0.649,
+   "detections": 9,
+   "observations": 11,
+   "first_detection": "2025-06-08",
+   "last_detection": "2026-09-26"
+  },
+  {
+   "id": "eskisehir-odunpazari",
+   "name": "Odunpazarı Atık Sahası (Ihlamurkent)",
+   "province": "Eskişehir",
+   "lon": 30.53997,
+   "lat": 39.70485,
+   "emission_t_h": 0.6,
+   "detections": 2,
+   "observations": 4,
+   "first_detection": "2025-08-31",
+   "last_detection": "2026-10-21"
+  },
+  {
+   "id": "kayseri-bogazkopru",
+   "name": "Kocasinan Atık Sahası (Boğazköprü)",
+   "province": "Kayseri",
+   "lon": 35.31201,
+   "lat": 38.78103,
+   "emission_t_h": 0.442,
+   "detections": 4,
+   "observations": 4,
+   "first_detection": "2025-11-02",
+   "last_detection": "2026-09-12"
+  },
+  {
+   "id": "manisa-yunusemre",
+   "name": "Yunusemre Atık Sahası (Uzunburun)",
+   "province": "Manisa",
+   "lon": 27.23785,
+   "lat": 38.63317,
+   "emission_t_h": 0.403,
+   "detections": 1,
+   "observations": 8,
+   "first_detection": "2026-06-15",
+   "last_detection": "2026-06-15"
+  },
+  {
+   "id": "nigde-merkez",
+   "name": "Niğde Merkez Atık Sahası (Nar)",
+   "province": "Niğde",
+   "lon": 34.72721,
+   "lat": 37.941,
+   "emission_t_h": 0.36,
+   "detections": 2,
+   "observations": 6,
+   "first_detection": "2025-10-31",
+   "last_detection": "2026-05-31"
+  },
+  {
+   "id": "gaziantep-oguzeli",
+   "name": "Oğuzeli Atık Sahası (Körkün)",
+   "province": "Gaziantep",
+   "lon": 37.40255,
+   "lat": 36.9862,
+   "emission_t_h": 0.343,
+   "detections": 4,
+   "observations": 12,
+   "first_detection": "2022-08-27",
+   "last_detection": "2026-09-03"
+  },
+  {
+   "id": "denizli",
+   "name": "Denizli Katı Atık Düzenli Depolama Sahası",
+   "province": "Denizli",
+   "lon": 29.05338,
+   "lat": 37.86162,
+   "emission_t_h": 0.314,
+   "detections": 3,
+   "observations": 4,
+   "first_detection": "2025-07-22",
+   "last_detection": "2026-06-06"
+  },
+  {
+   "id": "aydin-kusadasi",
+   "name": "Kuşadası Atık Sahası (Yaylaköy)",
+   "province": "Aydın",
+   "lon": 27.34098,
+   "lat": 37.80755,
+   "emission_t_h": 0.301,
+   "detections": 1,
+   "observations": 5,
+   "first_detection": "2025-11-20",
+   "last_detection": "2025-11-20"
+  },
+  {
+   "id": "mardin-yesilli",
+   "name": "Yeşilli Atık Sahası (Zeytinlik)",
+   "province": "Mardin",
+   "lon": 40.82311,
+   "lat": 37.21952,
+   "emission_t_h": 0.3,
+   "detections": 5,
+   "observations": 13,
+   "first_detection": "2023-06-25",
+   "last_detection": "2025-09-17"
+  },
+  {
+   "id": "samsun-ilkadim",
+   "name": "İlkadım Atık Sahası (Gürgendağ)",
+   "province": "Samsun",
+   "lon": 36.21563,
+   "lat": 41.24415,
+   "emission_t_h": 0.28,
+   "detections": 3,
+   "observations": 5,
+   "first_detection": "2026-03-11",
+   "last_detection": "2026-09-05"
+  },
+  {
+   "id": "elazig-merkez",
+   "name": "Elazığ Merkez Atık Sahası (Çöteli)",
+   "province": "Elazığ",
+   "lon": 38.99265,
+   "lat": 38.75095,
+   "emission_t_h": 0.073,
+   "detections": 1,
+   "observations": 8,
+   "first_detection": "2025-12-17",
+   "last_detection": "2025-12-17"
+  },
+  {
+   "id": "batman-merkez",
+   "name": "Batman Merkez Atık Sahası (Yolveren)",
+   "province": "Batman",
+   "lon": 41.25771,
+   "lat": 37.80204,
+   "emission_t_h": 0.071,
+   "detections": 1,
+   "observations": 10,
+   "first_detection": "2026-11-09",
+   "last_detection": "2026-11-09"
+  },
+  {
+   "id": "kayseri-molu",
+   "name": "Kocasinan Atık Sahası (Molu)",
+   "province": "Kayseri",
+   "lon": 35.32778,
+   "lat": 38.78797,
+   "emission_t_h": 0.046,
+   "detections": 1,
+   "observations": 3,
+   "first_detection": "2025-11-02",
+   "last_detection": "2025-11-02"
+  },
+  {
+   "id": "samsun-carsamba",
+   "name": "Çarşamba Atık Sahası (Şenyurt)",
+   "province": "Samsun",
+   "lon": 36.6886,
+   "lat": 41.17071,
+   "emission_t_h": 0.03,
+   "detections": 1,
+   "observations": 6,
+   "first_detection": "2026-04-06",
+   "last_detection": "2026-04-06"
+  },
+  {
+   "id": "mamak",
+   "name": "Mamak Atık Sahası",
+   "province": "Ankara",
+   "lon": 32.92984,
+   "lat": 39.87914,
+   "emission_t_h": null,
+   "detections": 2,
+   "observations": 8,
+   "first_detection": "2025-10-07",
+   "last_detection": "2026-03-04"
+  },
+  {
+   "id": "kahramanmaras-onikisubat",
+   "name": "Onikişubat Atık Sahası (Kürtül)",
+   "province": "Kahramanmaraş",
+   "lon": 36.70359,
+   "lat": 37.65579,
+   "emission_t_h": null,
+   "detections": 1,
+   "observations": 5,
+   "first_detection": "2026-10-10",
+   "last_detection": "2026-10-10"
+  },
+  {
+   "id": "karabuk",
+   "name": "Karabük – KAR-ÇEV Kaleköy",
+   "province": "Karabük",
+   "lon": 32.6423,
+   "lat": 41.1227,
+   "emission_t_h": null,
+   "detections": 0,
+   "observations": 2,
+   "first_detection": null,
+   "last_detection": null,
+   "location_note": "Haritadaki nokta OpenStreetMap'teki depolama alanıdır; KAR-ÇEV sahası olduğu doğrulanmadı."
+  }
+ ],
+ "polygons": {
+  "seymen": {
+   "type": "Feature",
+   "properties": {
+    "name": "Seymen Atık Bertaraf Tesisi",
+    "osm_way": 150290579,
+    "attribution": "© OpenStreetMap katkıcıları"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       28.136704,
+       41.2073526
+      ],
+      [
+       28.1380401,
+       41.2091224
+      ],
+      [
+       28.1390499,
+       41.2096267
+      ],
+      [
+       28.1437991,
+       41.2165236
+      ],
+      [
+       28.1449406,
+       41.2167845
+      ],
+      [
+       28.1464963,
+       41.2171402
+      ],
+      [
+       28.1454277,
+       41.2181297
+      ],
+      [
+       28.1445372,
+       41.2188963
+      ],
+      [
+       28.1448913,
+       41.2199132
+      ],
+      [
+       28.1454062,
+       41.220704
+      ],
+      [
+       28.146522,
+       41.2220275
+      ],
+      [
+       28.1476271,
+       41.2234316
+      ],
+      [
+       28.1486034,
+       41.2239077
+      ],
+      [
+       28.1494961,
+       41.2249729
+      ],
+      [
+       28.1502299,
+       41.2251747
+      ],
+      [
+       28.153146,
+       41.2278149
+      ],
+      [
+       28.1546073,
+       41.2272742
+      ],
+      [
+       28.1532705,
+       41.2254893
+      ],
+      [
+       28.1530733,
+       41.2245928
+      ],
+      [
+       28.1529336,
+       41.2239577
+      ],
+      [
+       28.155191,
+       41.2229733
+      ],
+      [
+       28.1575233,
+       41.2220323
+      ],
+      [
+       28.1551373,
+       41.2205426
+      ],
+      [
+       28.15503,
+       41.22001
+      ],
+      [
+       28.156296,
+       41.2201956
+      ],
+      [
+       28.1563175,
+       41.2205991
+      ],
+      [
+       28.157165,
+       41.221043
+      ],
+      [
+       28.1599224,
+       41.221398
+      ],
+      [
+       28.1613171,
+       41.2208009
+      ],
+      [
+       28.1613276,
+       41.2192741
+      ],
+      [
+       28.1604971,
+       41.2191316
+      ],
+      [
+       28.16001,
+       41.2190643
+      ],
+      [
+       28.1596427,
+       41.2190974
+      ],
+      [
+       28.1593564,
+       41.2191547
+      ],
+      [
+       28.1580663,
+       41.2195984
+      ],
+      [
+       28.1571098,
+       41.2194956
+      ],
+      [
+       28.1584677,
+       41.2153118
+      ],
+      [
+       28.1585562,
+       41.2148727
+      ],
+      [
+       28.1581228,
+       41.2130031
+      ],
+      [
+       28.1578132,
+       41.2120716
+      ],
+      [
+       28.1574506,
+       41.2116125
+      ],
+      [
+       28.1568138,
+       41.2116591
+      ],
+      [
+       28.1564246,
+       41.2114462
+      ],
+      [
+       28.1558409,
+       41.2113796
+      ],
+      [
+       28.1554782,
+       41.2112732
+      ],
+      [
+       28.1553279,
+       41.2110336
+      ],
+      [
+       28.1549829,
+       41.211027
+      ],
+      [
+       28.1546115,
+       41.2103416
+      ],
+      [
+       28.1543461,
+       41.2102485
+      ],
+      [
+       28.1541692,
+       41.2101354
+      ],
+      [
+       28.1539714,
+       41.2095997
+      ],
+      [
+       28.1527916,
+       41.2081697
+      ],
+      [
+       28.1508213,
+       41.2077524
+      ],
+      [
+       28.1494084,
+       41.2068785
+      ],
+      [
+       28.1481992,
+       41.204943
+      ],
+      [
+       28.142501,
+       41.2049653
+      ],
+      [
+       28.136704,
+       41.2073526
+      ]
+     ]
+    ]
+   }
+  }
+ }
+}
