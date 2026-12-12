@@ -49,8 +49,24 @@ class IsPaketi:
     guc_kw: float
 
 
-def _mwh_per_t() -> float:
-    return constant("K_LHV_MWH_T") * constant("K_ETA")
+@dataclass(frozen=True)
+class Varsayim:
+    """Toplamasız alanı, dolayısıyla planı belirleyen iki belirsiz girdi."""
+    eta: float     # motor verimi
+    kacak: float   # t CH4/saat
+
+
+def _merkez(saha: dict) -> Varsayim:
+    return Varsayim(constant("K_ETA"), saha["savunulabilir_kacak_t_saat"]["deger"])
+
+
+def _bant_uclari(saha: dict) -> list[Varsayim]:
+    e = saha["savunulabilir_kacak_t_saat"]
+    return [Varsayim(eta, kacak) for eta in bounds("K_ETA") for kacak in (e["alt"], e["ust"])]
+
+
+def _mwh_per_t(eta: float | None = None) -> float:
+    return constant("K_LHV_MWH_T") * (constant("K_ETA") if eta is None else eta)
 
 
 def _saha(site_id: str) -> dict | None:
@@ -71,17 +87,18 @@ def idle_mw(saha: dict, idle_case: str) -> float:
     return max(0.0, kurulu - _son_yil_mwh(saha) / HOURS_PER_YEAR)
 
 
-def _metan_dengesi(saha: dict) -> tuple[float, Band]:
+def _metan_dengesi(saha: dict, varsayim: Varsayim) -> tuple[float, Band]:
     """Yakalanan (R) ve üretilen (G) metan, t/saat. IPCC 2006 C5 Denk. 3.1: G = R + E / (1 - OX)."""
     r = methane_burned_t(_son_yil_mwh(saha) / HOURS_PER_YEAR)
+    r_merkez = r.mid * constant("K_ETA") / varsayim.eta
     e = saha["savunulabilir_kacak_t_saat"]
     ox_low, ox_high = bounds("K_OX")
     g = Band(
-        r.mid + e["deger"] / (1 - constant("K_OX")),
+        r_merkez + varsayim.kacak / (1 - constant("K_OX")),
         r.low + e["alt"] / (1 - ox_low),
         r.high + e["ust"] / (1 - ox_high),
     )
-    return r.mid, g
+    return r_merkez, g
 
 
 def _tl_per_ha(kalem: str) -> float:
@@ -89,11 +106,12 @@ def _tl_per_ha(kalem: str) -> float:
     return birim[kalem]["deger"] / birim["acre_ha"]["deger"] * constant("K_USDTRY")
 
 
-def build_packages(site_id: str) -> list[IsPaketi]:
+def build_packages(site_id: str, varsayim: Varsayim | None = None) -> list[IsPaketi]:
     saha = _saha(site_id)
+    varsayim = varsayim or _merkez(saha)
     alan = KATALOG["saha_alani"][site_id]["deger"]
     verim = KATALOG["toplama_verimi"]
-    r, g = _metan_dengesi(saha)
+    r, g = _metan_dengesi(saha, varsayim)
 
     toplamali_pay = min(1.0, (r / g.mid) / verim["gunluk_ortu"])
     toplamali_ha = alan * toplamali_pay
@@ -114,7 +132,7 @@ def build_packages(site_id: str) -> list[IsPaketi]:
             paketler.append(IsPaketi(
                 kod=m["kod"], ad=m["ad"], blok=ilk_blok + i, ha=ha,
                 maliyet_tl=Band(c["deger"], c["alt"], c["ust"]) * (_tl_per_ha("toplama_yatirim") * ha),
-                ek_t_h=ek, guc_kw=ek.mid * _mwh_per_t() * 1000,
+                ek_t_h=ek, guc_kw=ek.mid * _mwh_per_t(varsayim.eta) * 1000,
             ))
     return paketler
 
@@ -140,6 +158,32 @@ def solve(paketler: list[IsPaketi], butce_tl: float, bos_kw: float) -> list[IsPa
     if solver.solve(model) != cp_model.OPTIMAL:
         raise RuntimeError("CP-SAT süre sınırında en iyi planı kanıtlayamadı")
     return [p for p, v in zip(paketler, x) if solver.value(v)]
+
+
+def toplamasiz_ha(site_id: str) -> Band:
+    """Toplama hattı olmayan alan ölçülmüş değildir; kaçak ve motor verimi varsayımından geri hesaplanır."""
+    def ha(varsayim: Varsayim) -> float:
+        return sum(p.ha for p in build_packages(site_id, varsayim) if p.blok == 0)
+
+    saha = _saha(site_id)
+    uclar = [ha(v) for v in _bant_uclari(saha)]
+    return Band(ha(_merkez(saha)), min(uclar), max(uclar))
+
+
+def plan_degistiren_varsayimlar(site_id: str, butce_tl: float, bos_kw: float) -> list[str]:
+    """Her varsayımı tek tek bandının ucuna çeker ve yeniden çözer; farklı iş seçtiren uçları döner."""
+    saha = _saha(site_id)
+    m, kacak = _merkez(saha), saha["savunulabilir_kacak_t_saat"]
+
+    def isler(varsayim: Varsayim) -> set[str]:
+        return {p.kod for p in solve(build_packages(site_id, varsayim), butce_tl, bos_kw)}
+
+    def degisenler(uclar: dict[str, Varsayim]) -> str:
+        return " ya da ".join(ad for ad, varsayim in uclar.items() if isler(varsayim) != isler(m))
+
+    verim = degisenler({f"%{tr(eta * 100).removesuffix(',0')}": Varsayim(eta, m.kacak) for eta in bounds("K_ETA")})
+    kacan = degisenler({tr(kacak[uc]): Varsayim(m.eta, kacak[uc]) for uc in ("alt", "ust")})
+    return [*([f"motor verimi {verim}"] if verim else []), *([f"kaçak saatte {kacan} ton"] if kacan else [])]
 
 
 def _kazanc(plan: list[IsPaketi]) -> float:
@@ -203,20 +247,30 @@ def _totals(plan: list[IsPaketi], butce_tl: float, bos_mw: float) -> dict[str, N
     for ad, yillik in nakit.items():
         if yillik.mid > 0:
             key = f"payback_{ad}_years"
-            totals[key] = _num(key, maliyet.mid / yillik.mid, "yıl", f"Yatırım / {ad.upper()} fiyatıyla yıllık nakit; varsayım")
+            sure: Band | float = maliyet.mid / yillik.mid
+            if yillik.low > 0:
+                sure = Band(sure, maliyet.low / yillik.high, maliyet.high / yillik.low)
+            totals[key] = _num(key, sure, "yıl", f"Yatırım / {ad.upper()} fiyatıyla yıllık nakit; varsayım")
     return totals
 
 
-def _items(plan: list[IsPaketi]) -> list[PlanItem]:
+def _miktar(site_id: str, grup: list[IsPaketi]) -> str:
+    metin = f"{len(grup)} iş paketi, {tr(sum(p.ha for p in grup))} ha"
+    if grup[0].blok == 0:
+        ha = toplamasiz_ha(site_id)
+        metin += f" (varsayım; bantlara göre {tr(ha.low, 0)}–{tr(ha.high, 0)} ha)"
+    return metin
+
+
+def _items(site_id: str, plan: list[IsPaketi]) -> list[PlanItem]:
     items = []
     for kod in dict.fromkeys(p.kod for p in plan):
         grup = [p for p in plan if p.kod == kod]
-        ha = sum(p.ha for p in grup)
         items.append(PlanItem(
             code=kod, name=grup[0].ad,
             cost_tl=round(sum(p.maliyet_tl.mid for p in grup)),
             captured_t_h=round(_kazanc(grup), 4),
-            quantity=f"{len(grup)} iş paketi, {tr(ha)} ha",
+            quantity=_miktar(site_id, grup),
         ))
     return items
 
@@ -232,6 +286,35 @@ def _milyon(tl: float) -> str:
     return f"{tr(tl / 1e6)} milyon TL"
 
 
+def _kendini_odemeyenler(plan: list[IsPaketi]) -> list[str]:
+    """PTF fiyatıyla getirisi kendi toplama giderinin altında kalan müdahaleler."""
+    def nakit(p: IsPaketi) -> float:
+        net_mwh = p.ek_t_h.mid * HOURS_PER_YEAR * _mwh_per_t() * constant("K_NET_BRUT")
+        return net_mwh * (constant("P01") - constant("K_OPEX")) - p.ha * _tl_per_ha("toplama_isletme")
+    return [kod for kod in dict.fromkeys(p.kod for p in plan) if sum(nakit(p) for p in plan if p.kod == kod) < 0]
+
+
+def plan_notlari(req: OptimizeRequest, plan: list[IsPaketi] | None = None) -> list[str]:
+    """Planı okuyanın bilmesi gereken iki şey: neye bağlı olduğu ve neden en kârlı plan olmayabileceği."""
+    saha = _saha(req.site_id)
+    butce, bos_kw = _butce(req), idle_mw(saha, req.idle_case) * 1000
+    plan = solve(build_packages(req.site_id), butce, bos_kw) if plan is None else plan
+    if not plan:
+        return []
+    notlar = []
+    if uclar := plan_degistiren_varsayimlar(req.site_id, butce, bos_kw):
+        notlar.append(f"Bu plan merkez varsayımlara bağlıdır; {' veya '.join(uclar)} alınırsa seçilen iş değişir. "
+                      "Siparişten önce toplama hattı haritası istenmelidir.")
+    if kodlar := _kendini_odemeyenler(plan):
+        notlar.append(f"{', '.join(kodlar)} paketi piyasa fiyatıyla kendini ödemez; plana ek metan için girer. "
+                      "Amaç en çok metandır, en çok kâr değil.")
+    return notlar
+
+
+def _butce(req: OptimizeRequest) -> float:
+    return min(max(req.budget_tl, 0.0), 1e12) if math.isfinite(req.budget_tl) else 0.0
+
+
 def optimize(req: OptimizeRequest) -> OptimizeResult:
     saha = _saha(req.site_id)
     if saha is None:
@@ -241,7 +324,7 @@ def optimize(req: OptimizeRequest) -> OptimizeResult:
         )
 
     paketler = build_packages(req.site_id)
-    butce = min(max(req.budget_tl, 0.0), 1e12) if math.isfinite(req.budget_tl) else 0.0
+    butce = _butce(req)
     bos_mw = idle_mw(saha, req.idle_case)
     plan = solve(paketler, butce, bos_mw * 1000)
 
@@ -269,7 +352,7 @@ def optimize(req: OptimizeRequest) -> OptimizeResult:
         reason.append(f"Fiyat bandının üst ucu {_milyon(totals['cost_tl'].high)} olup bütçeyi aşar; sipariş öncesi teklif alınmalıdır.")
     if totals["cash_ptf_tl"].value <= 0:
         reason.append("PTF fiyatıyla yıllık gelir, toplama işletme giderini karşılamaz.")
-    reason.append(_plan_disi())
+    reason += [*plan_notlari(req, plan), _plan_disi()]
     return OptimizeResult(
-        status="OPTIMAL", reason=" ".join(reason), items=_items(plan), totals=totals, binding_constraint=baglayan,
+        status="OPTIMAL", reason=" ".join(reason), items=_items(req.site_id, plan), totals=totals, binding_constraint=baglayan,
     )

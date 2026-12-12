@@ -155,7 +155,7 @@ def karabuk_site() -> dict:
         "observations": len(scenes["items"]),
         "first_detection": None,
         "last_detection": None,
-        "location_note": "Haritadaki nokta OpenStreetMap'teki depolama alanıdır; KAR-ÇEV sahası olduğu doğrulanmadı.",
+        "location_note": "Tesis, Karabük Çevre Durum Raporu'nda geçiyor; haritadaki noktanın bu tesis olduğu doğrulanmadı.",
     }
 
 

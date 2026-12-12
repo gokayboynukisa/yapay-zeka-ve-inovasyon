@@ -41,6 +41,23 @@ def test_seymen_reconciliation_matches_design_notes():
     assert (share.low, share.value, share.high) == pytest.approx((0.39, 0.47, 0.60), abs=0.006)
 
 
+def test_order_type_follows_the_number_of_ok_witnesses():
+    witnesses = evidence.get_site("seymen").witnesses
+    silent = [w.model_copy(update={"status": "eksik"}) for w in witnesses]
+    assert evidence.is_emri_tipi(witnesses) == "yakalama"
+    assert evidence.is_emri_tipi([silent[0], *witnesses[1:]]) == "yakalama"
+    assert evidence.is_emri_tipi([*silent[:2], witnesses[2]]) == "olcum"
+
+
+def test_witness_status_rules():
+    plumes = evidence.get_site("seymen").plumes
+    hidden = [p for p in plumes if p.emission_kg_h is None]
+    assert [evidence.uydu_durumu(p) for p in (plumes, hidden, [])] == ["ok", "dusuk_guven", "eksik"]
+    assert [evidence.sayac_durumu(u) for u in ({"2025": 1.0}, {})] == ["ok", "eksik"]
+    models = evidence.get_site("karabuk").witnesses[2].details
+    assert [evidence.model_durumu(m) for m in (models, models[:1], [])] == ["dusuk_guven", "ok", "eksik"]
+
+
 def test_karabuk_refuses_to_price_and_orders_a_measurement():
     detail = evidence.get_site("karabuk")
     assert statuses("karabuk") == {"sayac": "eksik", "uydu": "eksik", "model": "dusuk_guven"}

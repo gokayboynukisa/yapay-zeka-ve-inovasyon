@@ -8,8 +8,9 @@ from __future__ import annotations
 import csv
 import io
 import json
+from statistics import median
 
-from .card import CARD, constant, tr
+from .card import CARD, HOURS_PER_YEAR, constant, tr
 from .config import DATA
 from .loss import methane_burned_t
 
@@ -52,7 +53,8 @@ def draft_row(site_id: str) -> dict:
     geri = yakilan and yakilan.mid
 
     satirlar = [
-        _satir(1, "42", atik["ton"], "ton atık", "Depolanan atık", atik["kaynak"], "O"),
+        _satir(1, "42", atik["ton"], "ton atık", "Depolanan atık", atik["kaynak"],
+               "D" if atik["yil"] is None else "O"),  # yılı bilinmeyen tonaj düşük kalitelidir
         _satir(
             2, "43", None if geri is None else round(geri, 1), "ton CH4",
             "Geri kazanım: sayaç verisi yok" if geri is None else "Santral sayacından türetilen yakılan metan",
@@ -69,6 +71,8 @@ def draft_row(site_id: str) -> dict:
         # Çok gaz yakıldıysa net salım düşüktür; bu yüzden uçlar yer değiştirir.
         toplam["ch4_t_yil_alt"] = round(_ch4_toplam(atik["ton"], yakilan.high), 1)
         toplam["ch4_t_yil_ust"] = round(_ch4_toplam(atik["ton"], yakilan.low), 1)
+        for uc in ("alt", "ust"):
+            toplam[f"co2e_t_yil_{uc}"] = round(toplam[f"ch4_t_yil_{uc}"] * gwp, 1)
 
     uyarilar = [atik["uyari"], "İlk YİDEP döngüsünün baz yılı 2025'tir; 2025 tonajı gelince satır yenilenir."]
     if geri is None:
@@ -80,6 +84,9 @@ def draft_row(site_id: str) -> dict:
         )
     else:
         uyarilar.append("Bacada yakılan gaz sayaçta görünmez; geri kazanım bu yüzden alt sınırdır.")
+        uyarilar.append(
+            f"Bu satır saatte yaklaşık {tr(ch4 / HOURS_PER_YEAR)} t metana karşılık gelir; uydu medyanı "
+            f"({tr(median(saha['uydu_kg_saat']) / 1000)} t) bunun üstündedir. Yöntemler farklıdır; saha ölçümü gerekir.")
         uyarilar.append("Çöp gazı elektriği bu satırda değil, 'Enerji_Uretimi' sayfasında raporlanır.")
 
     if saha.get("uydu_kg_saat"):

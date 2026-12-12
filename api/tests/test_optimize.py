@@ -105,6 +105,22 @@ def test_unpriced_interventions_never_enter_the_plan():
         assert kod in r.reason
 
 
+def test_plan_says_it_depends_on_the_central_assumptions():
+    r = plan(25e6)
+    assert "motor verimi %30 ya da %41,3 veya kaçak saatte 4,0 ya da 6,0 ton" in r.reason
+    assert r.items[0].code == "M2" and "bantlara göre 0–28 ha" in r.items[0].quantity
+    sure = r.totals["payback_ptf_years"]
+    assert sure.low < sure.value < sure.high
+
+
+def test_item_that_loses_money_is_explained():
+    """Bütçe büyüyünce nakit azalabilir: amaç en çok metandır. Okuyana bu söylenir."""
+    kucuk, buyuk = plan(25e6), plan(60e6)
+    assert buyuk.totals["captured_t_h"].value > kucuk.totals["captured_t_h"].value
+    assert buyuk.totals["cash_ptf_tl"].value < kucuk.totals["cash_ptf_tl"].value
+    assert "M1 paketi piyasa fiyatıyla kendini ödemez" in buyuk.reason and "kendini ödemez" not in kucuk.reason
+
+
 def test_endpoint():
     app = FastAPI()
     app.include_router(router, prefix="/api")

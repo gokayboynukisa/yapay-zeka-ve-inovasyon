@@ -7,12 +7,40 @@ from statistics import median
 
 from .card import CARD, ENGINE_AVAILABILITY, HOURS_PER_YEAR, bounds, constant, tr
 from .config import DATA
-from .contracts import Num, Plume, SiteDetail, SiteSummary, Witness, YearPoint
+from .contracts import IsEmriTipi, Num, Plume, SiteDetail, SiteSummary, TanikDurum, Witness, YearPoint
 from .loss import methane_burned_t
 
 METHANE_RATE = "t CH4/saat"
 METHANE_YEAR = "t CH4/yıl"
 CLIMATE_TRACE_ASSET = "https://api.climatetrace.org/v6/assets/{}"
+
+EN_AZ_TANIK = 2          # yakalama iş emri için konuşması gereken tanık sayısı
+EN_COK_MODEL_FARKI = 2   # varsayım: yöntemler bundan fazla kat ayrışıyorsa modele güvenilmez
+
+
+def sayac_durumu(uretim: dict[str, float]) -> TanikDurum:
+    return "ok" if uretim else "eksik"
+
+
+def uydu_durumu(tuyler: list[Plume]) -> TanikDurum:
+    """Görüntüde tüy olup debisi açıklanmamışsa tanık konuşmuş ama rakam vermemiştir."""
+    if any(t.emission_kg_h is not None for t in tuyler):
+        return "ok"
+    return "dusuk_guven" if tuyler else "eksik"
+
+
+def model_durumu(degerler: list[Num]) -> TanikDurum:
+    """Sahaya özel tahminler birbirini tutuyorsa ok. Uyduyla ayrışması kusur değil, bulgudur."""
+    if not degerler:
+        return "eksik"
+    alt = min(d.value if d.low is None else d.low for d in degerler)
+    ust = max(d.value if d.high is None else d.high for d in degerler)
+    return "ok" if ust <= EN_COK_MODEL_FARKI * alt else "dusuk_guven"
+
+
+def is_emri_tipi(witnesses: list[Witness]) -> IsEmriTipi:
+    """Sistemin temel kuralı: ikiden az tanık konuşuyorsa para hesabı yapılmaz, ölçüm istenir."""
+    return "yakalama" if sum(w.status == "ok" for w in witnesses) >= EN_AZ_TANIK else "olcum"
 
 
 @lru_cache
@@ -96,7 +124,7 @@ def _seymen_witnesses(reconciliation: dict[str, Num], plumes: list[Plume]) -> li
 
     return [
         Witness(
-            key="sayac", title="Tesis sayacı", status="ok", value=captured,
+            key="sayac", title="Tesis sayacı", status=sayac_durumu(gross), value=captured,
             statement=f"2025'te {tr(gross['2025'], 0)} MWh brüt elektrik üretildi; bu, motorlara saatte "
                       f"{tr(captured.low)}–{tr(captured.high)} ton metan girdiği anlamına gelir.",
             details=[
@@ -112,7 +140,7 @@ def _seymen_witnesses(reconciliation: dict[str, Num], plumes: list[Plume]) -> li
             source_url=sources["ibb"]["url"], as_of="2025",
         ),
         Witness(
-            key="uydu", title="Uydu tüyleri", status="ok", value=satellite,
+            key="uydu", title="Uydu tüyleri", status=uydu_durumu(plumes), value=satellite,
             statement=f"Carbon Mapper {observed} gözlem gününün {detected} tanesinde tüy gördü; {len(readings)} nicel "
                       f"ölçümün medyanı saatte {tr(satellite.value)} ton. Bunlar anlık ölçümdür, yıllık envanter değildir.",
             details=[
@@ -124,7 +152,7 @@ def _seymen_witnesses(reconciliation: dict[str, Num], plumes: list[Plume]) -> li
             source_url=sources["carbon_mapper"]["url"], as_of=max(p.date for p in plumes),
         ),
         Witness(
-            key="model", title="Emisyon modeli", status="ok", value=model,
+            key="model", title="Emisyon modeli", status=model_durumu([model]), value=model,
             statement=f"Climate TRACE saatte {tr(model.value, 2)} ton hesaplıyor; uydu medyanı bunun "
                       f"{tr(model_gap.value)} katı.",
             details=[
@@ -149,11 +177,11 @@ def _seymen() -> SiteDetail:
         summary=_detail_summary("seymen", witnesses),
         witnesses=witnesses,
         reconciliation=reconciliation,
-        verdict=f"Üç tanık da konuşuyor. Sayaç motora giren gazı, uydu havaya çıkan gazı ölçer; ikisi birlikte okununca "
-                f"üretilen gazın kabaca yarısı (%{tr(share.low * 100, 0)}–{tr(share.high * 100, 0)}) enerjiye dönüşüyor. "
+        verdict=f"Üç tanık da konuşuyor. Sayaç motora giren gazı, uydu havaya çıkan gazı ölçer. Uydu medyanı yıl boyunca "
+                f"geçerliyse (varsayım), üretilen gazın kabaca yarısı (%{tr(share.low * 100, 0)}–{tr(share.high * 100, 0)}) enerjiye dönüşüyor. "
                 f"Motorların {tr(reconciliation['idle_mw'].value)} MW'ı boştayken üretim 2023'e göre "
                 f"%{tr(drop * 100, 0)} geriledi: veriler darboğazın motorda değil, gaz toplamada olduğuna işaret ediyor.",
-        work_order_type="yakalama",
+        work_order_type=is_emri_tipi(witnesses),
         plumes=plumes,
         production=[
             YearPoint(year=int(year), gross_mwh=value, net_mwh=card["net_uretim_mwh"].get(year),
@@ -166,7 +194,7 @@ def _seymen() -> SiteDetail:
 
 def _karabuk() -> SiteDetail:
     card = CARD["karabuk"]
-    site = _site_record("karabuk")
+    site = site_record("karabuk")
     sources = _data("meta.json")["kaynaklar"]
     tier1 = card["ipcc_tier1_t_yil"]
     models = [
@@ -180,9 +208,9 @@ def _karabuk() -> SiteDetail:
     ]
     spread = tier1["ust"] / card["climate_trace_t_yil"]
     witnesses = [
-        Witness(key="sayac", title="Tesis sayacı", status="eksik",
+        Witness(key="sayac", title="Tesis sayacı", status=sayac_durumu(card["sayac"] or {}),
                 statement="Sahanın gaz ya da elektrik sayacına ait kamuya açık veri yok."),
-        Witness(key="uydu", title="Uydu tüyleri", status="eksik",
+        Witness(key="uydu", title="Uydu tüyleri", status=uydu_durumu(_plumes("karabuk")),
                 statement=f"Carbon Mapper kataloğunda bu bölge için tüy kaydı yok; bölge yalnızca {card['uydu_goruntuleme']} kez "
                           "görüntülendi. Bu, sahada kaçak olmadığı anlamına gelmez.",
                 details=[
@@ -192,7 +220,7 @@ def _karabuk() -> SiteDetail:
                         confidence="yuksek", source="Carbon Mapper sahne kataloğu"),
                 ],
                 source_url=sources["carbon_mapper"]["url"], as_of=_data("meta.json")["cekim"][:10]),
-        Witness(key="model", title="Emisyon modeli", status="dusuk_guven",
+        Witness(key="model", title="Emisyon modeli", status=model_durumu(models),
                 statement=f"Üç yöntem yılda {tr(models[0].value, 0)}, {tr(models[1].value, 0)} ve "
                           f"{tr(tier1['alt'], 0)}–{tr(tier1['ust'], 0)} ton metan diyor; aralarında {tr(spread, 0)} kata "
                           f"varan fark var. {site['location_note']}",
@@ -204,14 +232,14 @@ def _karabuk() -> SiteDetail:
         reconciliation={},
         verdict="Karabük'te sayaç ve uydu tanığı yok, modeller de birbirini tutmuyor. Bu veriyle TL ya da tCO2e açığı "
                 "hesaplanmaz; doğru ilk adım ölçüm iş emridir.",
-        work_order_type="olcum",
+        work_order_type=is_emri_tipi(witnesses),
     )
 
 
 DETAILS = {"seymen": _seymen, "karabuk": _karabuk}
 
 
-def _site_record(site_id: str) -> dict:
+def site_record(site_id: str) -> dict:
     return next(site for site in _data("sites.json")["sites"] if site["id"] == site_id)
 
 
@@ -221,7 +249,7 @@ def _summary(record: dict, witness_count: int, has_detail: bool) -> SiteSummary:
 
 
 def _detail_summary(site_id: str, witnesses: list[Witness]) -> SiteSummary:
-    return _summary(_site_record(site_id), sum(w.status == "ok" for w in witnesses), has_detail=True)
+    return _summary(site_record(site_id), sum(w.status == "ok" for w in witnesses), has_detail=True)
 
 
 def list_sites() -> list[SiteSummary]:
