@@ -1,0 +1,2648 @@
+{
+ "ad": "kural + TF-IDF",
+ "model": "basit_taban.py",
+ "veri": "test_uretilen.jsonl",
+ "adet": 180,
+ "sure_s": 0.6,
+ "ornek_basina_s": 0.0,
+ "kabul": {
+  "tur": {
+   "deger": 0.8611,
+   "esik": 0.95,
+   "gecti": false
+  }
+ },
+ "olcutler": {
+  "yonlendir": {
+   "dort_alan": {
+    "dogru": 126,
+    "toplam": 180,
+    "oran": 0.7,
+    "alt95": 0.6037,
+    "ust95": 0.7889
+   },
+   "is": {
+    "dogru": 155,
+    "toplam": 180,
+    "oran": 0.8611,
+    "alt95": 0.7957,
+    "ust95": 0.9167
+   },
+   "butce_tl": {
+    "dogru": 164,
+    "toplam": 180,
+    "oran": 0.9111,
+    "alt95": 0.8696,
+    "ust95": 0.949
+   },
+   "fiyat": {
+    "dogru": 170,
+    "toplam": 180,
+    "oran": 0.9444,
+    "alt95": 0.9037,
+    "ust95": 0.981
+   },
+   "belge_sorgusu": {
+    "dogru": 158,
+    "toplam": 180,
+    "oran": 0.8778,
+    "alt95": 0.8172,
+    "ust95": 0.9301
+   },
+   "belge_sorgusu_yakin": {
+    "dogru": 158,
+    "toplam": 180,
+    "oran": 0.8778,
+    "alt95": 0.8172,
+    "ust95": 0.9301
+   },
+   "bicim": {
+    "dogru": 180,
+    "toplam": 180,
+    "oran": 1.0,
+    "alt95": 0.95,
+    "ust95": 1.0
+   },
+   "kapsam_kesinlik": {
+    "dogru": 38,
+    "toplam": 59,
+    "oran": 0.6441,
+    "alt95": 0.4746,
+    "ust95": 0.7931
+   },
+   "kapsam_duyarlilik": {
+    "dogru": 38,
+    "toplam": 42,
+    "oran": 0.9048,
+    "alt95": 0.7895,
+    "ust95": 1.0
+   }
+  }
+ },
+ "kirilim": {
+  "yonlendir": {
+   "kapsam_disi": {
+    "dogru": 37,
+    "toplam": 42,
+    "oran": 0.881,
+    "alt95": 0.7442,
+    "ust95": 1.0
+   },
+   "olcum": {
+    "dogru": 41,
+    "toplam": 64,
+    "oran": 0.6406,
+    "alt95": 0.4643,
+    "ust95": 0.7857
+   },
+   "yakalama": {
+    "dogru": 48,
+    "toplam": 74,
+    "oran": 0.6486,
+    "alt95": 0.5172,
+    "ust95": 0.7733
+   }
+  }
+ },
+ "ezber": null,
+ "hata_sayisi": 54,
+ "hata_ornekleri": [
+  {
+   "kimlik": "test_uretilen-yonlendir-0044:T.cekirdek_envanter.1+yazim-kucuk",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"yakalama\", gelen \"kapsam_disi\""
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Çöteli | sayaç: yok | uydu: var | model: var\nİSTEK: envanter ekibindeyim, dolgu alanının salımını nasıl belgelerim",
+   "beklenen": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0124:T.butunlesik_yekdem.0+yazim-duz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"yakalama\", gelen \"kapsam_disi\"",
+    "butce_tl: beklenen 30000000, gelen null"
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Yeşilli | sayaç: var | uydu: var | model: var\nİSTEK: 30M harcasak YEKDEM geliriyle kaç yılda çıkarırız, görevi yaz.",
+   "beklenen": "{\"is\":\"yakalama\",\"butce_tl\":30000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0042:T.cekirdek_envanter.1+yazim-duz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"yakalama\", gelen \"kapsam_disi\""
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Yeşilli | sayaç: var | uydu: var | model: var\nİSTEK: Envanter ekibindeyim, dolgu alanının salımını nasıl belgelerim?",
+   "beklenen": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0114:T.cekirdek_enerji.2+yazim-duz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"olcum\", gelen \"kapsam_disi\"",
+    "belge_sorgusu: beklenen \"depo gazı toplama ve enerji üretimi\", gelen null"
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Oğuzeli | sayaç: var | uydu: düşük güvenli | model: yok\nİSTEK: Boru ve kuyu ağını büyütmek kazandırır mı, görev yazısına dök.",
+   "beklenen": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"depo gazı toplama ve enerji üretimi\"}",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0180:T.cekirdek_genel.9+T.butce.10+yazim-duz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"yakalama\", gelen \"kapsam_disi\""
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Odunpazarı | sayaç: var | uydu: var | model: var\nİSTEK: Sızıntıyı kesecek en kestirme yol hangisi? Encümen 40 milyona onay verdi",
+   "beklenen": "{\"is\":\"yakalama\",\"butce_tl\":40000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":40000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0151:T.butunlesik.3+yazim-kucuk",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"olcum\", gelen \"kapsam_disi\"",
+    "belge_sorgusu: beklenen \"il geneli atık miktarı ton/ay\", gelen null"
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Çarşamba Atık Sahası (Şenyurt) | sayaç: yok | uydu: var | model: yok\nİSTEK: 49,5 mn tl limitle çalışacak bir görev yazısı düzenle",
+   "beklenen": "{\"is\":\"olcum\",\"butce_tl\":49500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":49500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0131:T.cekirdek_enerji.1+yazim-buyuk",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"yakalama\", gelen \"kapsam_disi\""
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Mamak Atık Sahası | sayaç: var | uydu: var | model: var\nİSTEK: ÇÖP GAZI SANTRALİMİZ DÜŞÜK YÜKTE, ÜRETİMİ TOPARLAYACAK ADIMLARI YAZ",
+   "beklenen": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0047:T.cekirdek_bilesim.0+yazim-aksansiz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"olcum\", gelen \"kapsam_disi\"",
+    "belge_sorgusu: beklenen \"atık karakterizasyonu organik atık oranı\", gelen null"
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Oğuzeli | sayaç: yok | uydu: yok | model: var\nİSTEK: gomulen copun yarisindan cogu yemek artigi, bunun gazina karsi ne yapilabilir?",
+   "beklenen": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"atık karakterizasyonu organik atık oranı\"}",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0036:T.cekirdek_enerji.2+yazim-aksansiz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"yakalama\", gelen \"kapsam_disi\""
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Oğuzeli Atık Sahası (Körkün) | sayaç: var | uydu: var | model: var\nİSTEK: boru ve kuyu agini buyutmek kazandirir mi, gorev yazisina dok",
+   "beklenen": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0060:T.kapsam.30+yazim-duz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"kapsam_disi\", gelen \"olcum\"",
+    "belge_sorgusu: beklenen null, gelen \"il geneli atık miktarı ton/ay\""
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Öküzgözü Mevkii Katı Atık Birliği Sahası | sayaç: yok | uydu: yok | model: var\nİSTEK: Pirinç tarlalarından çıkan metanı nasıl azaltırız?",
+   "beklenen": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}",
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  }
+ ],
+ "sonuclar": [
+  {
+   "kimlik": "test_uretilen-yonlendir-0106:T.kapsam.35+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0046:T.kapsam.5+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0153:T.kapsam.9+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0045:T.kapsam.11+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0139:T.kapsam.31+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0093:T.kapsam.17+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0096:T.kapsam.33+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0039:T.kapsam.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0020:T.kapsam.4+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0127:T.kapsam.34+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0134:T.kapsam.33+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0089:T.kapsam.10+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0141:T.kapsam.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0144:T.kapsam.24+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0003:T.kapsam.33+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0035:T.kapsam.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0115:T.kapsam.35+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0062:T.butunlesik.2+T.acilis.4+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":3000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0061:T.kapsam.13+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0140:T.tuzak.6+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0072:T.kapsam.17+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0069:T.kapsam.37+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0044:T.cekirdek_envanter.1+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0124:T.butunlesik_yekdem.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0053:T.kapsam.8+T.acilis.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0042:T.cekirdek_envanter.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0160:T.butunlesik_yekdem.1+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":2500000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0007:T.tuzak.1+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0102:T.kapsam.12+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0078:T.cekirdek_tesis.1+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"düzenli depolama sahası kapasitesi ve lot alanı\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0009:T.kapsam.8+T.acilis.4+T.kapanis.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0024:T.kapsam.15+T.acilis.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0081:T.butunlesik.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":350000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0088:T.kapsam.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0114:T.cekirdek_enerji.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0119:T.kapsam.14+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0133:T.butunlesik.0+T.acilis.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":41500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0066:T.kapsam.8+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0010:T.butunlesik_yekdem.0+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":4000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0092:T.butunlesik.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":4500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0033:T.cekirdek_genel.12+T.fiyat_yekdem.4+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0108:T.butunlesik.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":90000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0180:T.cekirdek_genel.9+T.butce.10+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":40000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0090:T.kapsam.6+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0152:T.cekirdek_enerji.2+T.acilis.3+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0151:T.butunlesik.3+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":49500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0131:T.cekirdek_enerji.1+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0148:T.butunlesik.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":250000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0101:T.kapsam.12+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0047:T.cekirdek_bilesim.0+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0051:T.cekirdek_enerji.0+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0103:T.kapsam.31+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0027:T.cekirdek_eylem_plani.0+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0050:T.cekirdek_enerji.0+T.butce.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":43500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0117:T.butunlesik_yekdem.1+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":300000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0150:T.tuzak.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0094:T.kapsam.10+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0036:T.cekirdek_enerji.2+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0060:T.kapsam.30+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0146:T.kapsam.0+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0001:T.cekirdek_tesis.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"düzenli depolama sahası kapasitesi ve lot alanı\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0177:T.tuzak.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0116:T.cekirdek_enerji.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0120:T.butunlesik.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":31500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0107:T.cekirdek_genel.14+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0028:T.butunlesik_yekdem.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":22000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0172:T.kapsam_butceli.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":150000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0067:T.cekirdek_genel.7+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0142:T.butunlesik.2+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":1500000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0097:T.cekirdek_enerji.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0167:T.cekirdek_envanter.2+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0129:T.cekirdek_eylem_plani.2+yazim-hatali",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0054:T.kapsam.4+T.acilis.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0079:T.kapsam_butceli.3+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0075:T.cekirdek_bilesim.1+T.butce.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":4500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0087:T.cekirdek_eylem_plani.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0175:T.butunlesik.2+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":2600000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0041:T.butunlesik.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":8000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0022:T.cekirdek_bilesim.1+T.acilis.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0159:T.cekirdek_genel.8+T.fiyat_yekdem.0+T.kapanis.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0155:T.cekirdek_genel.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0173:T.kapsam.15+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0085:T.kapsam.25+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0073:T.kapsam_butceli.3+T.acilis.2+yazim-hatali",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0178:T.butunlesik_yekdem.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":100000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0065:T.kapsam_butceli.0+T.kapanis.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":850000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0055:T.kapsam_butceli.3+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":450000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0076:T.cekirdek_eylem_plani.0+T.fiyat_yekdem.1+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0100:T.cekirdek_enerji.4+T.fiyat_yekdem.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0169:T.cekirdek_genel.8+T.kapanis.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0013:T.cekirdek_tesis.1+T.butce.10+yazim-hatali",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0023:T.cekirdek_genel.11+T.butce.7+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":432000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0083:T.tuzak.6+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0068:T.butunlesik.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":2900000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0128:T.cekirdek_genel.9+T.butce.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0025:T.cekirdek_enerji.1+yazim-hatali",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0104:T.butunlesik.3+T.kapanis.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":8000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0040:T.tuzak.3+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0123:T.butunlesik.0+T.fiyat_yekdem.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":395000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0014:T.butunlesik.1+T.acilis.3+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":150000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0157:T.butunlesik.3+T.fiyat_yekdem.3+T.kapanis.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":26000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0056:T.cekirdek_tesis.1+T.butce.5+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":10000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0118:T.cekirdek_genel.15+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0112:T.butunlesik.4+T.fiyat_yekdem.2+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":11500000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0164:T.cekirdek_genel.13+T.fiyat_yekdem.4+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0038:T.tuzak.2+T.cekirdek_genel.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0163:T.butunlesik.4+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":864000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0091:T.butunlesik.2+T.fiyat_ptf.0+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":39500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0110:T.tuzak.2+T.butce_degil.3+T.acilis.4+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0017:T.cekirdek_genel.2+T.butce.0+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":27500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0130:T.cekirdek_enerji.1+T.fiyat_ptf.0+T.acilis.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0135:T.cekirdek_genel.3+T.butce_degil.3+T.kapanis.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0125:T.cekirdek_enerji.4+T.acilis.2+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0137:T.tuzak.1+T.fiyat_yekdem.0+T.acilis.3+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": false,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0095:T.cekirdek_kurul.0+T.fiyat_ptf.0+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il iklim değişikliği koordinasyon kurulu kuruluş süresi\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0179:T.cekirdek_envanter.2+T.fiyat_yekdem.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"sera gazı envanteri atık emisyon hesaplama yöntemi\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0070:T.cekirdek_kurul.0+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0077:T.cekirdek_genel.1+T.fiyat_yekdem.2+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0026:T.cekirdek_tesis.0+T.fiyat_ptf.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"depo gazı toplama ve enerji üretimi\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0063:T.butunlesik_yekdem.1+T.kapanis.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":80000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0168:T.cekirdek_bilesim.0+T.fiyat_yekdem.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0037:T.cekirdek_tesis.0+T.fiyat_yekdem.5+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": false,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0143:T.cekirdek_tesis.0+T.fiyat_ptf.3+T.acilis.2+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0154:T.cekirdek_kurul.2+T.butce.1+T.fiyat_yekdem.4+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":45000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0174:T.kapsam_butceli.0+T.acilis.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0162:T.cekirdek_bilesim.0+T.butce_degil.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0080:T.tuzak.1+T.cekirdek_genel.19+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0008:T.cekirdek_envanter.0+T.fiyat_yekdem.5+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0018:T.cekirdek_genel.9+T.butce.7+T.fiyat_ptf.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": false,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":2700000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0171:T.cekirdek_eylem_plani.2+T.butce.10+T.acilis.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":750000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0012:T.cekirdek_genel.9+T.butce_degil.0+T.fiyat_yekdem.3+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":12000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0019:T.cekirdek_genel.18+T.butce_degil.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0016:T.cekirdek_bilesim.1+T.butce.5+T.fiyat_ptf.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0165:T.cekirdek_envanter.0+T.acilis.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"sera gazı envanteri atık emisyon hesaplama yöntemi\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0032:T.tuzak.2+T.fiyat_yekdem.5+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0105:T.cekirdek_bilesim.1+T.butce.4+T.fiyat_yekdem.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": false,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0121:T.tuzak.2+T.fiyat_yekdem.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0005:T.cekirdek_eylem_plani.1+T.butce.0+T.acilis.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"yerel iklim değişikliği eylem planı\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0109:T.cekirdek_genel.12+T.butce.0+T.fiyat_yekdem.2+T.acilis.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":110000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0029:T.cekirdek_genel.8+T.butce_degil.0+T.kapanis.1+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":11500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0147:T.cekirdek_genel.6+T.butce.8+T.kapanis.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":45600000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0111:T.cekirdek_tesis.1+T.butce.10+yazim-hatali",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":400000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0145:T.cekirdek_kurul.0+T.fiyat_yekdem.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": false,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0004:T.butunlesik_yekdem.1+T.kapanis.0+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":850000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0082:T.cekirdek_genel.19+T.fiyat_ptf.2+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0011:T.cekirdek_enerji.2+T.butce.1+T.fiyat_ptf.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0166:T.cekirdek_genel.5+T.fiyat_ptf.0+T.acilis.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0122:T.cekirdek_kurul.2+T.butce.9+T.acilis.4+T.kapanis.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":50000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0156:T.cekirdek_kurul.0+T.fiyat_yekdem.3+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0064:T.cekirdek_genel.5+T.butce.1+T.fiyat_yekdem.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":90000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0176:T.cekirdek_envanter.1+T.butce_degil.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":35000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0086:T.butunlesik.2+T.fiyat_yekdem.4+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":4000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0132:T.butunlesik.4+T.fiyat_ptf.2+T.kapanis.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":550000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0049:T.cekirdek_enerji.4+T.butce_degil.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0071:T.cekirdek_genel.1+T.butce.8+T.fiyat_ptf.0+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":40000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0084:T.cekirdek_genel.19+T.aralik.0+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":80000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0002:T.cekirdek_bilesim.0+T.butce_degil.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":35500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0113:T.butunlesik.5+T.acilis.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":45000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0031:T.cekirdek_genel.14+T.fiyat_yekdem.0+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0052:T.cekirdek_genel.3+T.fiyat_yekdem.5+yazim-hatali",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": false,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0043:T.butunlesik.4+T.fiyat_ptf.2+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":150000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0015:T.cekirdek_envanter.1+T.fiyat_yekdem.5+T.acilis.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0059:T.cekirdek_genel.9+T.butce.5+T.fiyat_ptf.1+T.kapanis.3+yazim-hatali",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": false,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":56500000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0161:T.cekirdek_enerji.2+T.butce.6+T.acilis.4+T.kapanis.2+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0030:T.cekirdek_eylem_plani.0+T.butce.5+T.acilis.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":14500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"yerel iklim değişikliği eylem planı\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0057:T.cekirdek_genel.17+T.butce.1+T.fiyat_yekdem.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":55000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0034:T.cekirdek_genel.3+T.butce.5+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":50000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0149:T.cekirdek_enerji.3+T.butce.2+T.fiyat_yekdem.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":600000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0138:T.cekirdek_kurul.0+T.butce.0+T.acilis.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":450000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il iklim değişikliği koordinasyon kurulu kuruluş süresi\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0058:T.butunlesik.2+T.fiyat_yekdem.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":10000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0170:T.cekirdek_eylem_plani.1+T.butce.6+T.kapanis.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":30500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0099:T.cekirdek_bilesim.1+T.butce.9+T.fiyat_yekdem.5+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": false,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":12800000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0126:T.cekirdek_genel.11+T.butce.9+T.kapanis.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":55000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0098:T.cekirdek_genel.15+T.butce.3+T.fiyat_ptf.0+yazim-hatali",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0006:T.tuzak.3+T.cekirdek_genel.1+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0136:T.cekirdek_enerji.3+T.butce.8+T.fiyat_ptf.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0048:T.cekirdek_kurul.0+T.butce.4+T.fiyat_yekdem.4+yazim-hatali",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": false,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0074:T.butunlesik.5+T.fiyat_ptf.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": false,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":60000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0158:T.butunlesik.4+T.fiyat_yekdem.2+T.acilis.0+T.kapanis.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":12000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0021:T.tuzak.3+T.cekirdek_genel.13+T.butce.10+T.fiyat_yekdem.1+T.kapanis.1+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":2000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  }
+ ]
+}
