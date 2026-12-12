@@ -146,22 +146,32 @@ def _adi_geciyor(ad: str, istem: str) -> bool:
     return re.search(rf"\b{re.escape(sade(ad))}{HAL_EKI}\b", sade(istem)) is not None
 
 
+def konu_gecmiyor(istem: str) -> bool:
+    """İstekte ne sahayla ilgili bir söz ne de bütçe var."""
+    return not KONU.search(istem) and butce_sayisi(istem) is None
+
+
 def istemi_denetle(istem: str, saha_id: str) -> None:
     """Kural planının yanıtlayamayacağı isteği baştan geri çevirir."""
+    if not baska_saha_denetle(istem, saha_id) and konu_gecmiyor(istem):
+        raise KosuHatasi("İstek çöp sahası metanıyla ilgili görünmüyor; iş emri yazılmadı.")
+
+
+def baska_saha_denetle(istem: str, saha_id: str) -> bool:
+    """Seçili saha istekte adıyla geçiyorsa True döner; yalnız başka bir sahanın adı geçiyorsa isteği geri çevirir."""
     from .. import evidence
     sahalar = evidence.list_sites()
     secili = next(s for s in sahalar if s.id == saha_id)
     secili_ad = secili.name.split()[0]
     if _adi_geciyor(secili_ad, istem):
-        return
+        return True
     sekmeli = {ad for s in sahalar if s.has_detail for ad in (s.name.split()[0], s.province)}
     baska_adlar = {s.name.split()[0] for s in sahalar} | set(ILLER)
     for ad in sorted(baska_adlar - GUN_ADI - {secili.province}):
         if _adi_geciyor(ad, istem):
             yol = f"{ad} için üstteki sekmeyi açın." if ad in sekmeli else f"{ad} için ayrıntılı kanıt yok."
             raise KosuHatasi(f"Bu ekran {secili_ad} içindir; {yol}")
-    if not KONU.search(istem) and butce_sayisi(istem) is None:
-        raise KosuHatasi("İstek çöp sahası metanıyla ilgili görünmüyor; iş emri yazılmadı.")
+    return False
 
 
 async def kural_kosusu(kosu: Kosu) -> None:

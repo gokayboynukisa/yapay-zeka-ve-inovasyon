@@ -19,6 +19,7 @@ from . import cumle_denetimi
 from .araclar import VARSAYILAN_BUTCE_TL, istem_butcesi
 from .kanit_listesi import TANIK_DURUMU, Kanit, doldur, kanit_listesi, kisa_saha, yer_tutucular
 from .kosu import Kosu, KosuHatasi
+from .kural import baska_saha_denetle, konu_gecmiyor
 from .sayilar import _oku, tr_para, yaziyla_yazilmis
 
 LLM_URL = os.getenv("LLM_URL", "http://127.0.0.1:8080/v1")
@@ -271,7 +272,9 @@ async def _yonlendir(kosu: Kosu, istemci: httpx.AsyncClient, kanit: dict) -> Kar
 def _tip_sec(kosu: Kosu, karar: Karar, kanit: dict) -> str:
     """İş emri tipini tanık sayısı belirler; modelin önerisi farklıysa kod düzeltir ve bunu gösterir."""
     tip = "olcum" if kanit["tanik_ozeti"]["ok"] < 2 else kanit["work_order_type"]
-    if karar.is_ != tip:
+    if karar.is_ == "kapsam_disi":
+        kosu.yay("progress", text=f"Model isteği konu dışı buldu; istekte sahayla ilgili söz ya da bütçe geçtiği için kod sürdürdü: {IS_ADI[tip]}.")
+    elif karar.is_ != tip:
         kosu.yay("progress", text=f"Model {IS_ADI[karar.is_]} önerdi; konuşan tanık sayısı {kanit['tanik_ozeti']['ok']} "
                                   f"olduğu için kod bunu {IS_ADI[tip]} olarak düzeltti.")
     else:
@@ -320,9 +323,10 @@ async def yerel_kosu(kosu: Kosu, istemci: httpx.AsyncClient | None = None) -> No
         async with istemci_olustur() as yeni:
             return await yerel_kosu(kosu, yeni)
 
+    baska_saha_denetle(kosu.istem, kosu.saha_id)
     kanit = await _arac(kosu, "saha_kaniti")
     karar = await _yonlendir(kosu, istemci, kanit)
-    if karar.is_ == "kapsam_disi":
+    if karar.is_ == "kapsam_disi" and konu_gecmiyor(kosu.istem):  # ilgili isteği geri çevirmemek için ikisi de aynı şeyi söylemeli
         kosu.yay("progress", text=KAPSAM_DISI, kapsam_disi=True)
         return
     tip = _tip_sec(kosu, karar, kanit)
