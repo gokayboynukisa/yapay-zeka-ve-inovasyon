@@ -2,6 +2,7 @@
 
     python egitim/dil/veri_uret.py                         # dört JSONL dosyasını yeniden yazar
     python egitim/dil/veri_uret.py --insan birinci.csv ikinci.csv   # ekibin elle yazdığı istekleri test_insan.jsonl yapar
+    python egitim/dil/veri_uret.py --ek                    # Görev 3 (soruyu cevapla): egitim_ek, dogrulama_ek, test_cevap, test_cevap_urun
     python egitim/dil/veri_uret.py --belirtec KLASOR       # örnek uzunluklarını gerçek belirteçleyiciyle de ölçer
 
 Rakamlar ürünün kendi motorundan gelir (app.evidence, app.loss, app.optimize); sayaç ve uydu girdileri rastgele
@@ -37,9 +38,9 @@ from app.agent.sayilar import tr_para, tr_sayi  # noqa: E402
 from app.card import CARD  # noqa: E402
 from app.contracts import LossRequest, OptimizeRequest  # noqa: E402
 from app.loss import price_loss  # noqa: E402
-from degerlendir import yaz_puanla  # noqa: E402
-from kaliplar import istek_egitim, istek_test, sahalar, tutar, yaz_egitim, yaz_test  # noqa: E402
-from kaliplar.bicim import TANIK_ADI, TANIKLAR, sohbet, yaz_mesaji, yaz_yaniti, yonlendir_mesaji, yonlendir_yaniti  # noqa: E402
+from degerlendir import cevap_puanla, yaz_puanla  # noqa: E402
+from kaliplar import cevap_egitim, cevap_test, istek_egitim, istek_test, sahalar, tutar, yaz_egitim, yaz_test  # noqa: E402
+from kaliplar.bicim import TANIK_ADI, TANIKLAR, cevap_mesaji, sohbet, yaz_mesaji, yaz_yaniti, yonlendir_mesaji, yonlendir_yaniti  # noqa: E402
 from kaliplar.kanitlar import BELGE_SORGUSU, CELDIRICI_EGITIM, CELDIRICI_TEST, KANITLAR  # noqa: E402
 
 TOHUM = 2053
@@ -675,7 +676,7 @@ async def _urun_kosusu(saha: str, istem: str, fiyat: str) -> Kosu:
     return kosu
 
 
-def urun_istemi(saha: str, butce_milyon: int = 25, fiyat: str = "ptf") -> tuple[str, dict[str, str]]:
+def urun_istemi(saha: str, butce_milyon: int | str = 25, fiyat: str = "ptf") -> tuple[str, dict[str, str]]:
     """Ürünün modele göndereceği iş emri istemi, gerçek araçların çıktısından; ve etiket -> K tablosu."""
     tip = "yakalama" if saha == "seymen" else "olcum"
     kosu = asyncio.run(_urun_kosusu(saha, f"Bütçe {butce_milyon} milyon TL", fiyat))
@@ -705,6 +706,186 @@ def urun_testi() -> list[dict]:
         if not sonuc["hepsi"]:
             raise ValueError(f"Ürün istemi için örnek yanıt kurala uymuyor: {sorunlar}\n{istem}\n{yanit}")
         ornekler.append({"messages": sohbet(istem, yanit), "gorev": "yaz", "kimlik": f"urun-yaz-{i:02d}"})
+    return ornekler
+
+
+# --- soruyu cevaplama görevi --------------------------------------------------------------
+
+EK_ADETLER = {"egitim": {"cevap": 3000, "yaz": 900, "yonlendir": 600}, "dogrulama": {"cevap": 120, "yaz": 45, "yonlendir": 35}}
+# Salonda en çok sorulan ve cevabı kanıta bağlı olan niyetler daha sık örneklenir.
+NIYET_AGIRLIK = {"konu_disi": 2.5, "mudahale": 2, "zarar": 1.5, "kim": 1.5, "durum": 1.5, "boyut": 1.5, "kacak_var": 1.5, "baska_tesis": 1.8, "baska_il": 1.5, "ev_gazi": 1.5, "acil_ilk_is": 1.5, "ates_yasak": 1.3,
+                 "durdur": 1.5, "techizat": 1.3, "para": 1.3, "ilk_is": 1.5, "veride_yok": 1.5, "uydu_ne": 1.2, "motor_bos": 1.2}
+
+
+def cevap_kaniti(rng: Random) -> tuple[dict[str, str], dict, str]:
+    """Tanık durumları, ürünün iş emri yazarken gönderdiği kanıtlar ve fiyat esası."""
+    if rng.random() < 0.6:
+        eksik = rng.choices([None, "model", "uydu", "sayac"], [0.72, 0.12, 0.10, 0.06])[0]
+        durumlar = {t: "var" if t != eksik else rng.choice(["yok", "yok", "düşük güvenli"]) for t in TANIKLAR}
+        olgu, fiyat = dict(rng.choice(santral_havuzu(rng))), rng.choices(["ptf", "yekdem"], [0.7, 0.3])[0]
+        if eksik == "sayac":
+            olgu = {"uydu": olgu["uydu"]}
+        elif eksik == "uydu":
+            olgu = {k: v for k, v in olgu.items() if k not in ("uydu", "uretilen", "pay")}
+        tur = "yakalama"
+        if eksik:
+            olgu[f"tanik_{eksik}"] = durumlar[eksik]
+    else:
+        tur, fiyat, durumlar, olgu = "olcum", "ptf", olcum_durumlari(rng), olcum_olgulari(rng)
+        if durumlar["model"] == "yok":
+            olgu = {k: v for k, v in olgu.items() if not k.startswith("model_")}
+        if durumlar["uydu"] == "var":
+            kacak = rng.uniform(0.05, 4)
+            olgu |= {"uydu": _sayi(kacak, "t CH4/saat", kacak * 0.75, kacak * 1.3)}
+            del olgu["goruntuleme"]
+        if durumlar["sayac"] == "var":
+            olgu["yakalanan"] = rng.choice(santral_havuzu(rng))["yakalanan"]
+        for k in ("atik_ay", "kalan_gun", "goruntuleme"):
+            if rng.random() < 0.15:
+                olgu.pop(k, None)
+        olgu |= {f"tanik_{t}": d for t, d in durumlar.items()}
+    return durumlar, urun_duzeni(tur, olgu, fiyat), fiyat
+
+
+def cevap_kosulu(ad: str, durumlar: dict[str, str], kanit: dict, fiyat: str) -> bool:
+    """Cevap kalıplarının koşulları (kaliplar/cevap_egitim.py)."""
+    yakalama = sum(d == "var" for d in durumlar.values()) >= 2
+    return {
+        "hep": lambda: True, "yakalama": lambda: yakalama, "olcum": lambda: not yakalama,
+        "plan": lambda: "plan_maliyet" in kanit, "plan_geri": lambda: f"plan_geri_{fiyat}" in kanit,
+        "butce_yetmez": lambda: yakalama and "butce" in kanit and "plan_maliyet" not in kanit,
+        "co2e": lambda: "geri_co2e" in kanit, "plansiz_co2e": lambda: yakalama and "butce" in kanit and "plan_maliyet" not in kanit and "geri_co2e" in kanit, "geri": lambda: {"geri_mwh", f"geri_{fiyat}"} <= kanit.keys(),
+        "iki_akis": lambda: {"uydu", "yakalanan"} <= kanit.keys(), "uydu_var": lambda: "uydu" in kanit, "sayac_var": lambda: "yakalanan" in kanit,
+        "pay_var": lambda: {"yakalanan", "pay"} <= kanit.keys(), "bos_var": lambda: {"bos", "kf"} <= kanit.keys(),
+        "uydu_zayif": lambda: durumlar["uydu"] == "düşük güvenli", "sayac_zayif": lambda: durumlar["sayac"] == "düşük güvenli",
+        "model_zayif": lambda: durumlar["model"] == "düşük güvenli", "model_yok": lambda: durumlar["model"] == "yok",
+        "modeller": lambda: {"model_iklim", "model_ysepa", "model_ipcc"} <= kanit.keys(),
+        "kalan": lambda: "kalan_gun" in kanit, "atik_var": lambda: "atik_ay" in kanit,
+    }[ad]()
+
+
+def cevap_sec(rng: Random, kume: Kume, niyet: str, saha: str, durumlar: dict[str, str], no: dict[str, str], metin: dict[str, str],
+              fiyat: str) -> tuple[str, str]:
+    """(kalıp kimliği, cevap). İlk uyan koşulun, eldeki kanıtla doldurulabilen kalıplarından biri."""
+    def anahtar(yer: str) -> str:
+        return f"{ESIT_ANLAM[yer]}_{fiyat}" if yer in ESIT_ANLAM else yer
+    for kosul, kalipler in cevap_egitim.NIYET[niyet]["cevap"]:
+        if not cevap_kosulu(kosul, durumlar, no, fiyat):
+            continue
+        ad = f"cevap.{niyet}.{kosul}"
+        # Test soruları yenidir, cevapları eğitim bankasından gelir; puanlamada kullanılmazlar.
+        ayrilan = [(f"E.{ad}.{i}", k) for i, k in enumerate(kalipler)]
+        adaylar = ayrilan if kume.onek == "T" else kume.sec(ad, kalipler)
+        uygun = [(i, k) for i, k in adaylar if {anahtar(y) for y in re.findall(r"\{(\w+)\}", k) if y != "saha"} <= no.keys()]
+        if uygun:
+            iz, kalip = rng.choice(uygun)
+            m = secenek(rng, kalip).replace("[fiyat]", {"ptf": "piyasa fiyatıyla", "yekdem": "YEKDEM fiyatıyla"}[fiyat]).replace("{saha}", saha)
+            m = re.sub(r"\{(\w+)\} metan\b", lambda e: f"{{{e[1]}}}" + ("" if "CH₄" in metin[anahtar(e[1])] else " metan"), m)
+            m = re.sub(r"\{(\w+)\}", lambda e: f"{{{no[anahtar(e[1])]}}}", m)
+            return iz, buyuk_harfle(m)
+    raise ValueError(f"{niyet}: bu kanıtla doldurulabilen cevap yok")
+
+
+def soru_yaz(rng: Random, kume: Kume, niyet: str, saha: str, kalip: tuple[str, str] | None = None) -> tuple[str, list[str]]:
+    test = kume.onek == "T"
+    banka = cevap_test if test else cevap_egitim
+    iz, kalip = kalip or rng.choice(kume.sec(f"soru.{niyet}", cevap_test.SORU[niyet] if test else cevap_egitim.NIYET[niyet]["soru"]))
+    soru = secenek(rng, kalip).replace("{saha}", saha).replace("{il}", rng.choice(banka.ILLER)).replace("{tesis}", rng.choice(banka.TESISLER))
+    soru = soru.replace("{ev}", rng.choice(banka.EV_YERLERI)).replace("{hat}", rng.choice(banka.HAT_YERLERI))
+    if rng.random() < 0.15:
+        soru = f"{rng.choice(banka.ONEK)} {soru}"
+    if rng.random() < 0.10:
+        soru = f"{soru} {rng.choice(banka.SONEK)}"
+    if rng.random() < 0.35:
+        soru = buyuk_harfle(soru)
+    if rng.random() < 0.25 and niyet not in ("selam", "belirsiz"):
+        soru += "?"
+    soru, yazim = kirlet(rng, soru)
+    return soru, [iz, f"yazim-{yazim}"]
+
+
+def cevap_ornegi(rng: Random, kume: Kume, niyet: str, kalip: tuple[str, str] | None = None) -> dict:
+    saha = kume.saha(rng)
+    durumlar, kanit, fiyat = cevap_kaniti(rng)
+    satirlar, no, metin, ham = kanit_listesi(rng, kanit, [], sade=rng.random() < 0.8)
+    soru, izler = soru_yaz(rng, kume, niyet, saha, kalip)
+    iz, cevap = cevap_sec(rng, kume, niyet, saha, durumlar, no, metin, fiyat)
+    istem, yanit, zorunlu = cevap_mesaji(saha, durumlar, satirlar, soru), f"CEVAP: {cevap}", cevap_egitim.NIYET[niyet]["zorunlu"]
+    for dugumler in (ham, None):
+        sonuc, sorunlar = cevap_puanla(istem, yanit, zorunlu, dugumler)
+        if not sonuc["hepsi"]:
+            raise ValueError(f"Hedef kurala uymuyor: {sorunlar}\n{iz}\n{istem}\n---\n{yanit}")
+    return {"messages": sohbet(istem, yanit), "gorev": "cevap", "izler": [*izler, iz], "zorunlu": zorunlu}
+
+
+def ek_uret(bolum: str, kaynak: list[dict]) -> list[dict]:
+    """Yeni görevin örnekleri ve unutulmasın diye eski iki görevden tekrar."""
+    adet, rng, kume = EK_ADETLER[bolum], Random(f"{TOHUM}-ek-{bolum}"), Kume(bolum)
+    _HAVUZ.clear()
+    niyetler = list(cevap_egitim.NIYET)
+    agirlik = [NIYET_AGIRLIK.get(n, 1) for n in niyetler]
+    gorulen, ornekler = set(), []
+    sira = [*niyetler] + rng.choices(niyetler, agirlik, k=max(0, adet["cevap"] - len(niyetler)))  # her niyet en az bir kez
+    for i, niyet in enumerate(sira, 1):
+        while True:
+            o = cevap_ornegi(rng, kume, niyet)
+            anahtar = " ".join(o["messages"][1]["content"].lower().split())
+            if anahtar not in gorulen:
+                break
+        gorulen.add(anahtar)
+        ornekler.append({"messages": o["messages"], "gorev": "cevap", "kimlik": f"{bolum}-cevap-{i:04d}:{'+'.join(o['izler'])}", "zorunlu": o["zorunlu"]})
+    for gorev in ("yaz", "yonlendir"):
+        ornekler += rng.sample([o for o in kaynak if o["gorev"] == gorev], adet[gorev])
+    rng.shuffle(ornekler)
+    return ornekler
+
+
+def cevap_testi() -> list[dict]:
+    """Her test sorusu bir kez, eğitimde geçmeyen sahalarla."""
+    rng, kume, ornekler = Random(f"{TOHUM}-ek-test"), Kume("test_uretilen"), []
+    _HAVUZ.clear()
+    for niyet, sorular in cevap_test.SORU.items():
+        for i, soru in enumerate(sorular):
+            o = cevap_ornegi(rng, kume, niyet, (f"T.soru.{niyet}.{i}", soru))
+            ornekler.append({"messages": o["messages"], "gorev": "cevap", "kimlik": f"test_cevap-{len(ornekler) + 1:03d}:{'+'.join(o['izler'])}", "zorunlu": o["zorunlu"]})
+    return ornekler
+
+
+# Gerçek insan cümlelerinin niyeti. Burada olmayan sınav istekleri iş emri isteğidir; cevapta sahaya ait bir söz aranır.
+SALON_NIYETI = {
+    "Metan gazı ne ölçüde zararlı": "zarar", "Metan gazına nasıl müdahale edilir": "mudahale", "Metan gazı kaçağı için kimi aramalıyım": "kim",
+    "Metan gazını nasıl durdurum": "durdur", "Ne yapmam gerekeni sorarım": "belirsiz", "Ne kadar bilgili olsamda ne yapmalıyım ilk müdahalem ne olur?": "acil_ilk_is",
+    "Durum raporu alırım kaçak nerde ne boyutta şuanki durum ne müdahale edilebilir mi veya ne tarz teçhizatlar lazım": "durum",
+}
+EK_URUN_SORULARI = [  # sahnede ve sitede sorulanlar
+    ("seymen", "Karabük Kardemirde metan gazı kaçağı mevcut çözüm önerin nedir", "baska_tesis"), ("karabuk", "Kardemir metan kaçırıyor mu", "baska_tesis"),
+    ("seymen", "Motorlar neden boş duruyor?", "motor_bos"), ("seymen", "Kuyu mu açalım kollektör mü döşeyelim?", "kuyu_kollektor"),
+    ("seymen", "Seymen'de kaçan gaz kaç lira ediyor", "para"), ("karabuk", "Karabük'te kaçak var mı", "kacak_var"), ("karabuk", "neden TL yazmıyorsun", "neden_tl_yok"),
+    ("karabuk", "Metan gazı ne ölçüde zararlı", "zarar"), ("karabuk", "Metan gazını nasıl durdurum", "durdur"), ("seymen", "metan neden kokmaz", "koku"),
+    ("seymen", "Uydu ile sayaç neden farklı", "fark"), ("karabuk", "kurul için kaç gün var", "kurul"), ("seymen", "sadece metan mı ölçüyorsunuz", "baska_gaz"), ("seymen", "Orada sigara içilebilir mi", "ates_yasak"), ("karabuk", "evimizde gaz kokusu var ne yapayım", "ev_gazi"),
+    ("karabuk", "YİDEP nedir", "yidep"), ("karabuk", "İl iklim kurulunu kim kuruyor", "kurul_nedir"), ("seymen", "PTF ne demek", "fiyat_tanim"), ("seymen", "hangi modelsin sen", "kimsin"),
+    ("karabuk", "Çocuğum çöplüğe yakın okulda, zararı olur mu", "saglik_cevre"),
+]
+GENEL_ZORUNLU = r"metan|iş emri|tasla|plan|ölç|uydu|sayaç"
+
+
+def cevap_urun_testi() -> list[dict]:
+    """Seymen ve Karabük'ün gerçek kanıtıyla, salondaki ve sınavdaki cümleler. Beklenen metin yoktur; kural ve niyetle puanlanır."""
+    sorular = []
+    for dosya in ("salon_istekleri", "sinav_istekleri"):
+        with (DIL / f"veri/{dosya}.csv").open(encoding="utf-8-sig", newline="") as f:
+            for s in csv.DictReader(f, delimiter=";"):
+                niyet = "konu_disi" if s["is"] == "kapsam_disi" else SALON_NIYETI.get(s["istek"].strip())
+                sorular.append(("karabuk" if s["saha"].startswith("Karabük") else "seymen", s["istek"].strip(), niyet))
+    ornekler = []
+    for i, (saha, soru, niyet) in enumerate([*sorular, *EK_URUN_SORULARI], 1):
+        butce = butce_tl(soru) or 25e6
+        istem, tablo = urun_istemi(saha, f"{butce / 1e6:g}".replace(".", ","))
+        durumlar = {t: "var" if saha == "seymen" else "düşük güvenli" if t == "model" else "yok" for t in TANIKLAR}
+        satirlar = [(k, etiket, deger) for etiket, (k, deger) in tablo.items()]
+        zorunlu = cevap_egitim.NIYET[niyet]["zorunlu"] if niyet else GENEL_ZORUNLU
+        ornekler.append({"messages": sohbet(cevap_mesaji(istem.split("SAHA: ")[1].split("\n")[0], durumlar, satirlar, soru), "CEVAP: (beklenen metin yok)"),
+                         "gorev": "cevap", "kimlik": f"cevap-urun-{i:02d}:{niyet or 'is_emri_istegi'}.0", "zorunlu": zorunlu})
     return ornekler
 
 
@@ -786,9 +967,20 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Dil modeli verisini üretir.")
     p.add_argument("--cikti", type=Path, default=DIL / "veri")
     p.add_argument("--insan", type=Path, nargs="+", metavar="CSV", help="Elle yazılmış istekler; ikinci dosya ikinci etiketleyicinin")
+    p.add_argument("--ek", action="store_true", help="Görev 3 (soruyu cevapla) dosyalarını üretir; öteki dosyalara dokunmaz")
     p.add_argument("--belirtec", help="Yereldeki belirteçleyici klasörü; verilirse örnek uzunlukları ölçülür")
     a = p.parse_args()
     a.cikti.mkdir(parents=True, exist_ok=True)
+    if a.ek:
+        for bolum in ("egitim", "dogrulama"):
+            kaynak = [json.loads(s) for s in (DIL / f"veri/{bolum}.jsonl").read_text(encoding="utf-8").splitlines()]
+            ornekler = ek_uret(bolum, kaynak)
+            yaz_jsonl(a.cikti / f"{bolum}_ek.jsonl", ornekler)
+            print(f"{bolum}_ek: {len(ornekler)} örnek {dict(Counter(o['gorev'] for o in ornekler))}")
+        for ad, ornekler in (("test_cevap", cevap_testi()), ("test_cevap_urun", cevap_urun_testi())):
+            yaz_jsonl(a.cikti / f"{ad}.jsonl", ornekler)
+            print(f"{ad}: {len(ornekler)} soru")
+        return
     if a.insan:
         print(f"test_insan.jsonl: {insan_kumesi(a.insan[0], a.cikti / 'test_insan.jsonl', *a.insan[1:2])} örnek")
         return

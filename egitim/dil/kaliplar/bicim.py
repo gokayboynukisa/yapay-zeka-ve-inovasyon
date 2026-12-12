@@ -26,6 +26,13 @@ def yaz_mesaji(tur: str, saha: str, kanitlar: list[tuple[str, str, str]]) -> str
     return f"GÖREV: iş emri yaz\nTÜR: {tur}\nSAHA: {saha}\nKANITLAR:\n{satirlar}"
 
 
+def cevap_mesaji(saha: str, durumlar: dict[str, str], kanitlar: list[tuple[str, str, str]], soru: str) -> str:
+    """Görev 3. Kanıt satırları iş emri yazma görevindekilerle aynıdır; soru tek satıra indirilir."""
+    tanik = " | ".join(f"{TANIK_ADI[t]}: {durumlar[t]}" for t in TANIKLAR)
+    satirlar = "\n".join(f"{k} | {etiket} | {deger}" for k, etiket, deger in kanitlar)
+    return f"GÖREV: soruyu cevapla\nSAHA: {saha} | {tanik}\nKANITLAR:\n{satirlar}\nSORU: {' '.join(soru.split())}"
+
+
 def yaz_yaniti(baslik: str, ozet: str, gerekceler: list[str]) -> str:
     return "\n".join([f"BAŞLIK: {baslik}", f"ÖZET: {ozet}", *(f"GEREKÇE: {g}" for g in gerekceler)])
 

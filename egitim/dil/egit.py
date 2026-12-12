@@ -4,6 +4,7 @@
     python egit.py --duman      3 dakikadan kısa deneme
     python egit.py              asıl eğitim; yarıda kalırsa aynı komut kaldığı yerden sürdürür
     python egit.py --saat 4     en çok 4 saatte bitecek kadar adım
+    python egit.py --ek         Görev 3 (soruyu cevapla): bitmiş adaptörden sürdürür, çıktı cikti/egitim_ek
 """
 from __future__ import annotations
 
@@ -43,6 +44,7 @@ AYAR = {
     "ogrenme_hizi": 2e-4, "isinma_orani": 0.05, "agirlik_sonumu": 0.01,
     "etkin_yigin": 16, "en_cok_tur": 3, "turda_olcum": 4, "sabir": 3, "tohum": 2053,
 }
+EK_AYAR = {"ogrenme_hizi": 1e-4, "en_cok_tur": 2}  # var olan adaptörden sürerken eski görevler unutulmasın diye daha küçük adım
 HEDEF_KATMANLAR = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
 
@@ -150,7 +152,7 @@ def belirtecle(mesajlar: list[dict], belirtecleyici) -> dict:
 
 def veri_oku(yol: Path, belirtecleyici, sinir: int | None = None) -> tuple[list[dict], list[dict]]:
     if not yol.exists():
-        dur(f"{yol} yok. Veri dosyaları egitim/dil/veri klasöründe egitim.jsonl ve dogrulama.jsonl adıyla durmalı.")
+        dur(f"{yol} yok. Veri dosyaları egitim/dil/veri klasöründe durmalı.")
     satirlar = [json.loads(s) for s in yol.read_text(encoding="utf-8").splitlines() if s.strip()]
     if sinir:
         satirlar = random.Random(AYAR["tohum"]).sample(satirlar, min(sinir, len(satirlar)))
@@ -159,7 +161,7 @@ def veri_oku(yol: Path, belirtecleyici, sinir: int | None = None) -> tuple[list[
         kimlik, m = s.get("kimlik", f"satır {n}"), s["messages"]
         if [x["role"] for x in m] != ["system", "user", "assistant"]:
             dur(f"{yol.name} / {kimlik}: mesaj sırası system, user, assistant olmalı.")
-        if m[1]["content"].startswith("GÖREV: iş emri yaz") and re.search(r"\d", re.sub(r"\{K\d+\}", "", m[2]["content"])):
+        if m[1]["content"].startswith(("GÖREV: iş emri yaz", "GÖREV: soruyu cevapla")) and re.search(r"\d", re.sub(r"\{K\d+\}", "", m[2]["content"])):
             dur(f"{yol.name} / {kimlik}: yanıtta rakam var. Sözleşmeye göre model yalnızca {{K1}} gibi yer tutucu yazar.")
         ornek = belirtecle(m, belirtecleyici)
         if len(ornek["input_ids"]) <= EN_UZUN:
@@ -198,9 +200,10 @@ def yigin_yap(ornekler: list[dict]) -> dict:
 
 # ---------- model ----------
 
-def modeli_yukle(yol: Path, cihaz: str):
+def modeli_yukle(yol: Path, cihaz: str, adaptor: Path | None = None):
+    """adaptor verilirse yeni LoRA kurulmaz, daha önce eğitilmiş olan sürdürülür."""
     import torch
-    from peft import LoraConfig, get_peft_model
+    from peft import LoraConfig, PeftModel, get_peft_model
     from transformers import AutoModelForCausalLM, BitsAndBytesConfig
 
     tip = torch.bfloat16 if cihaz == "cuda" else torch.float32
@@ -213,9 +216,13 @@ def modeli_yukle(yol: Path, cihaz: str):
     # peft'in hazırlık işlevi gömme katmanını 32 bite çıkarıp yaklaşık 0,8 GB VRAM harcar; burada bf16 kalır.
     model.requires_grad_(False)
     model.activation_checkpointing_enable({"use_reentrant": False})
-    model = get_peft_model(model, LoraConfig(
-        task_type="CAUSAL_LM", r=AYAR["lora_r"], lora_alpha=AYAR["lora_alpha"],
-        lora_dropout=AYAR["lora_dropout"], target_modules=HEDEF_KATMANLAR))
+    if adaptor:
+        model = PeftModel.from_pretrained(model, str(adaptor), is_trainable=True)
+        bilgi(f"Önceki adaptörden sürüyor: {adaptor}")
+    else:
+        model = get_peft_model(model, LoraConfig(
+            task_type="CAUSAL_LM", r=AYAR["lora_r"], lora_alpha=AYAR["lora_alpha"],
+            lora_dropout=AYAR["lora_dropout"], target_modules=HEDEF_KATMANLAR))
     egitilen = sum(p.numel() for p in model.parameters() if p.requires_grad)
     bilgi(f"Model yüklendi (4 bit). Eğitilen LoRA parametresi: {egitilen / 1e6:.1f} milyon")
     return model
@@ -303,13 +310,16 @@ def ornek_uret(uret, ham: list[dict]) -> None:
         print(f"\n--- {gorev} ---\nBEKLENEN:\n{s['messages'][2]['content']}\nÜRETİLEN:\n{uret([s['messages'][:2]])[0]}", flush=True)
 
 
+GOREV_ADI = {"yonlendir": "yönlendirme", "yaz": "iş emri", "cevap": "soru cevabı"}
+
+
 def nokta_sec(model, klasor: Path, kayiplar: dict[int, float], ham: list[dict], egitim: list[dict], uret, adet: int) -> list[dict]:
     """Doğrulama kaybı ezberleyen modelde de düşebilir. Kalan kontrol noktaları bu yüzden metin ürettirilerek, degerlendir.py'nin
     ana ölçütleriyle karşılaştırılır; en iyisinin ağırlıkları modele yüklenir. Eşitlikte kaybı düşük olan seçilir."""
     from peft import load_peft_weights, set_peft_model_state_dict
 
     import degerlendir
-    ornekler = [s for g in ("yonlendir", "yaz") for s in [x for x in ham if x["gorev"] == g][:adet]]
+    ornekler = [s for g in degerlendir.ANA for s in [x for x in ham if x["gorev"] == g][:adet]]
     sonuclar = []
     for nokta in sorted(klasor.glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1])):
         adim = int(nokta.name.split("-")[1])
@@ -319,10 +329,10 @@ def nokta_sec(model, klasor: Path, kayiplar: dict[int, float], ham: list[dict], 
         r = degerlendir.degerlendir(ornekler, uret, 8, egitim=egitim)
         oran = {g: r["olcutler"][g][degerlendir.ANA[g]]["oran"] for g in r["olcutler"]}
         sonuclar.append({"nokta": nokta.name, **oran, "dogrulama_kaybi": round(kayiplar[adim], 4), "ezber": r["ezber"]["oran"]})
-        bilgi(f"{nokta.name}: yönlendirme %{100 * oran['yonlendir']:.0f} · iş emri %{100 * oran['yaz']:.0f} · kayıp {kayiplar[adim]:.4f} "
+        bilgi(f"{nokta.name}: " + " · ".join(f"{GOREV_ADI[g]} %{100 * o:.0f}" for g, o in oran.items()) + f" · kayıp {kayiplar[adim]:.4f} "
               f"· eğitimdekiyle aynı cümle %{100 * (r['ezber']['oran'] or 0):.0f}")
     if sonuclar:
-        en_iyi = max(sonuclar, key=lambda s: (s["yonlendir"] + s["yaz"], -s["dogrulama_kaybi"]))
+        en_iyi = max(sonuclar, key=lambda s: (round(sum(s.get(g, 0) for g in GOREV_ADI), 4), -s["dogrulama_kaybi"]))  # bütün görevlerin toplamı
         en_iyi["secildi"] = True
         set_peft_model_state_dict(model, load_peft_weights(str(klasor / en_iyi["nokta"])))
         bilgi(f"Seçilen: {en_iyi['nokta']} ({len(ornekler)} doğrulama örneği)")
@@ -413,9 +423,11 @@ def secenekler() -> argparse.Namespace:
     p.add_argument("--duman", action="store_true", help="3 dakikadan kısa deneme")
     p.add_argument("--sifirdan", action="store_true", help="önceki çıktıyı yedeğe alıp baştan başla")
     p.add_argument("--zorla", action="store_true", help="pil ve VRAM uyarılarını geç")
-    p.add_argument("--tur", type=float, default=AYAR["en_cok_tur"], help="en çok tur sayısı")
+    p.add_argument("--ek", action="store_true", help="Görev 3'ü var olan adaptörün üstüne öğret (egitim_ek.jsonl, dogrulama_ek.jsonl)")
+    p.add_argument("--adaptor", type=Path, help="--ek ile: sürdürülecek adaptör; varsayılan cikti/egitim/adaptor")
+    p.add_argument("--tur", type=float, help=f"en çok tur sayısı; varsayılan {AYAR['en_cok_tur']}, --ek ile {EK_AYAR['en_cok_tur']}")
     p.add_argument("--saat", type=float, help="eğitimi bu süreye sığdır; adım sayısı baştaki ölçüme göre azaltılır")
-    p.add_argument("--ogrenme-hizi", type=float, default=AYAR["ogrenme_hizi"])
+    p.add_argument("--ogrenme-hizi", type=float)
     p.add_argument("--taban", default=TABAN, help="model klasörü ya da Hugging Face adı")
     p.add_argument("--veri", type=Path, default=KOK / "veri")
     p.add_argument("--cikti", type=Path, default=KOK / "cikti")
@@ -432,15 +444,21 @@ def main() -> None:
         bilgi("Ortam hazır.")
         return
     taban = taban_klasoru(a.taban)
-    AYAR.update(ogrenme_hizi=a.ogrenme_hizi, en_cok_tur=a.tur)
+    if a.ek:
+        AYAR.update(EK_AYAR)
+    AYAR.update({k: v for k, v in (("ogrenme_hizi", a.ogrenme_hizi), ("en_cok_tur", a.tur)) if v is not None})
+    sonek = "_ek" if a.ek else ""
+    adaptor = (a.adaptor or a.cikti / "egitim" / "adaptor") if a.ek else None
+    if adaptor and not (adaptor / "adapter_model.safetensors").exists():
+        dur(f"{adaptor} içinde bitmiş bir eğitim yok. Önce ilk eğitim bitmeli (BASLAT.ps1).")
 
     a.cikti.mkdir(parents=True, exist_ok=True)
     (a.cikti / ".gitignore").write_text("*\n")
-    klasor = a.cikti / ("duman" if a.duman else "egitim")
+    klasor = a.cikti / (("duman" if a.duman else "egitim") + sonek)
     if a.duman and klasor.exists():
         shutil.rmtree(klasor)
     elif a.sifirdan and klasor.exists():
-        klasor.rename(klasor.with_name(f"egitim_eski_{time.strftime('%d%m_%H%M%S')}"))
+        klasor.rename(klasor.with_name(f"{klasor.name}_eski_{time.strftime('%d%m_%H%M%S')}"))
     klasor.mkdir(exist_ok=True)
 
     from transformers import EarlyStoppingCallback, TrainingArguments, set_seed
@@ -448,23 +466,25 @@ def main() -> None:
     tlog.set_verbosity_error()
     set_seed(AYAR["tohum"])
     belirtecleyici = belirtecleyici_yukle(taban)
-    ham_egitim, egitim = veri_oku(a.veri / "egitim.jsonl", belirtecleyici, 64 if a.duman else None)
-    ham_dogrulama, dogrulama = veri_oku(a.veri / "dogrulama.jsonl", belirtecleyici, 16 if a.duman else 400)
+    ham_egitim, egitim = veri_oku(a.veri / f"egitim{sonek}.jsonl", belirtecleyici, 64 if a.duman else None)
+    ham_dogrulama, dogrulama = veri_oku(a.veri / f"dogrulama{sonek}.jsonl", belirtecleyici, 16 if a.duman else 400)
     maskeyi_goster(dogrulama[0], belirtecleyici)
 
     # Veri ya da ayar değiştiyse eski kontrol noktasından devam etmek sonucu bozar.
-    kunye = {**AYAR, "taban": a.taban, "veri_sha256": hashlib.sha256((a.veri / "egitim.jsonl").read_bytes()).hexdigest()}
+    kunye = {**AYAR, "taban": a.taban, "veri_sha256": hashlib.sha256((a.veri / f"egitim{sonek}.jsonl").read_bytes()).hexdigest()}
+    if adaptor:
+        kunye["baslangic_adaptoru_sha256"] = hashlib.sha256((adaptor / "adapter_model.safetensors").read_bytes()).hexdigest()
     kunye_yolu = klasor / "ayarlar.json"
     devam = son_kontrol_noktasi(klasor)
     eski = json.loads(kunye_yolu.read_text(encoding="utf-8")) if devam and kunye_yolu.exists() else {}
     if eski and any(eski.get(k) != v for k, v in kunye.items()):
-        dur("Veri ya da ayarlar önceki eğitimden farklı. Baştan başlamak için: python egit.py --sifirdan")
+        dur(f"Veri ya da ayarlar önceki eğitimden farklı. Baştan başlamak için: python egit.py{' --ek' if a.ek else ''} --sifirdan")
     if (klasor / "ozet.json").exists():
-        bilgi("Bu eğitim zaten bitmiş. Sıradaki komut: python birlestir.py   (yeniden eğitmek için --sifirdan)")
+        bilgi("Bu eğitim zaten bitmiş. Sıradaki komut: python birlestir.py" + (" --ek" if a.ek else "") + "   (yeniden eğitmek için --sifirdan)")
         return
 
     uykuyu_engelle()
-    model = modeli_yukle(taban, cihaz)
+    model = modeli_yukle(taban, cihaz, adaptor)
     mikro, ornek_sn = yigin_boyunu_sec(model, egitim, cihaz)
     biriktir = AYAR["etkin_yigin"] // mikro
     tur_adimi = math.ceil(len(egitim) / AYAR["etkin_yigin"])
@@ -476,6 +496,8 @@ def main() -> None:
         toplam, olcum = eski["adim"], eski["olcum"]
     elif a.saat and not a.duman:
         toplam = min(toplam, max(2 * olcum, int(a.saat * 60 / adim_dakika * 0.9)))
+    if not eski and not a.duman:
+        toplam = max(2 * olcum, toplam // olcum * olcum)  # son adım da ölçülsün; ölçülmeyen kontrol noktası seçilemez
     dakika = toplam * adim_dakika
     kunye_yolu.write_text(json.dumps({**kunye, "adim": toplam, "olcum": olcum}, ensure_ascii=False, indent=2), encoding="utf-8")
     bilgi(f"Yığın {mikro} x {biriktir} = {AYAR['etkin_yigin']} · {toplam} adım · her {olcum} adımda ölçüm ve kayıt")

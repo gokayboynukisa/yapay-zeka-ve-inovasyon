@@ -64,6 +64,28 @@ Yanıt:
 - Ölçüm iş emrinde TL'den söz edilmez; eksik tanık açıkça söylenir.
 - Uydu değeri yıllık envanter diye sunulmaz; kurum suçlanmaz.
 
+## Görev 3: soruyu cevapla
+
+İlk modelin bilmediği, ikinci eğitimle (`SifirKacak-4B-v2`) öğretilen görev. Kullanıcı mesajı:
+
+    GÖREV: soruyu cevapla
+    SAHA: Seymen | sayaç: var | uydu: var | model: var
+    KANITLAR:
+    K1 | uydu ölçümlerinin medyanı | 5,1 t CH₄/saat
+    SORU: kaçak ne kadar
+
+Kanıt satırları, aynı koşuda iş emri yazılırken gönderilenlerin tamamıdır. Yanıt tek satırdır:
+
+    CEVAP: Uydu ölçümlerine göre havaya {K1} kaçıyor.
+
+- En çok 3 cümle ve 60 sözcük; önce soruya doğrudan cevap verir.
+- Rakam yazılmaz, değer yalnızca `{K1}` ile verilir ve yer tutucuya ek gelmez. Acil durumda numara yerine "acil çağrı hattı" denir.
+- "yok" ya da "düşük güvenli" tanık sağlam gösterilmez; ölçüm sahasında para tutarı yazılmaz; veride olmayan bilgi için "elimdeki veride yok" denir.
+- Çöp sahası olmayan yer, başka il ve konu dışı soru kibarca geri çevrilir ve ne sorulabileceği söylenir.
+
+Ölçüt: biçim, rakam yok, geçerli K, kanıtla çelişmeme, doğrulayıcı ve sorunun niyetine uygun söz (`zorunlu` deseni); **altısı birden**.
+Test: `test_cevap.jsonl` (256 soru, eğitimde geçmeyen söyleyiş ve sahalar) ve `test_cevap_urun.jsonl` (Seymen ve Karabük'ün gerçek kanıtıyla salon ve sınav cümleleri; yalnızca kurallarla puanlanır).
+
 ## Ölçütler (ince ayar öncesi ve sonrası, aynı test kümesi)
 
 Yönlendirme: dört alanın tamamı doğru (%), alan bazında doğruluk.

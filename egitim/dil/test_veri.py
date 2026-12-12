@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
 import subprocess
@@ -28,7 +29,7 @@ from app.agent import yerel  # noqa: E402
 from app.agent.istek import tutar_adaylari  # noqa: E402
 from app.agent.kanit_listesi import Kanit  # noqa: E402
 from app.agent.verifier import verify, yol_coz  # noqa: E402
-from kaliplar import istek_egitim, istek_test, sahalar, tutar, yaz_egitim, yaz_test  # noqa: E402
+from kaliplar import cevap_egitim, cevap_test, istek_egitim, istek_test, sahalar, tutar, yaz_egitim, yaz_test  # noqa: E402
 from kaliplar.bicim import SISTEM, yaz_mesaji, yonlendir_mesaji  # noqa: E402
 from kaliplar.kanitlar import BELGE_SORGUSU, CELDIRICI_EGITIM, CELDIRICI_TEST, KANITLAR  # noqa: E402
 
@@ -613,6 +614,18 @@ def test_uretim_tekrarlanabilir():
     assert a == b
 
 
+def test_karsilastirma_ortak_orneklerle(tmp_path, capsys):
+    """--ilk ile koşulan kısa sınav, tam koşuyla ortak örnekler üzerinden karşılaştırılır; ortak örnek yoksa durur."""
+    def rapor(ad, sonuclar):
+        s = [{"kimlik": k, "sonuc": dict.fromkeys(d.CEVAP_OLCUT, x), "yanit": ""} for k, x in sonuclar.items()]
+        return {"ad": ad, "sonuclar": s, "olcutler": {"cevap": {o: d.olc([x["sonuc"][o] for x in s], list(sonuclar)) for o in d.CEVAP_OLCUT}}}
+    d.karsilastir([rapor("tam", {"a:1": True, "b:1": False, "c:1": False, "d:1": False}), rapor("kısa", {"a:1": True, "b:1": True})])
+    cikti = capsys.readouterr().out
+    assert "ortak 2 örnek" in cikti and "(0/1)" in cikti and "1/2" in cikti and "1/4" not in cikti
+    with pytest.raises(SystemExit):
+        d.karsilastir([rapor("x", {"a:1": True}), rapor("y", {"b:1": True})])
+
+
 def test_kor_degerlendirme(tmp_path):
     yazlar = gorev(BOLUMLER["test_uretilen"], "yaz")[:8]
     raporlar = []
@@ -628,3 +641,153 @@ def test_kor_degerlendirme(tmp_path):
     kor.csv_yaz(tmp_path / "ayse.csv", satirlar)
     ozet = kor.topla([tmp_path / "ayse.csv", tmp_path / "ayse.csv"], tmp_path / "kor_anahtar.json")
     assert ozet["iyi"]["dogru"] == 5 and ozet["bos"]["dogru"] == 1 and ozet["bir_puan_icinde_uyum"] == 1.0
+
+
+# --- Görev 3: soruyu cevapla -----------------------------------------------------------------
+
+EK = {b: d.oku(DIL / f"veri/{b}.jsonl") for b in ("egitim_ek", "dogrulama_ek", "test_cevap", "test_cevap_urun")}
+CEVAPLAR = [o for b in ("egitim_ek", "dogrulama_ek", "test_cevap") for o in EK[b] if o["gorev"] == "cevap"]
+
+
+def soru(o: dict) -> str:
+    return istem(o).split("\nSORU: ")[1]
+
+
+def sade(s: str) -> str:
+    return " ".join(re.findall(r"\w+", v.secenek(v.Random(0), s).translate(str.maketrans("çğıöşüÇĞİÖŞÜI", "cgiosucgiosui")).lower()))
+
+
+def test_ek_adetler():
+    for b in ("egitim", "dogrulama"):
+        assert {g: len(gorev(EK[f"{b}_ek"], g)) for g in v.EK_ADETLER[b]} == v.EK_ADETLER[b]
+    assert len({o["kimlik"] for b in EK.values() for o in b}) == sum(map(len, EK.values()))
+    eski = {json.dumps(o["messages"]) for o in BOLUMLER["egitim"]}  # tekrar edilen eski görevler eğitim bölümündendir
+    assert all(json.dumps(o["messages"]) in eski for g in ("yaz", "yonlendir") for o in gorev(EK["egitim_ek"], g))
+
+
+def test_niyetlerin_kapsami():
+    assert cevap_egitim.NIYET.keys() == cevap_test.SORU.keys() and len(cevap_egitim.NIYET) >= 35
+    for ad, n in cevap_egitim.NIYET.items():
+        assert len(n["soru"]) >= 12 and sum(len(k) for _, k in n["cevap"]) >= 4 and n["cevap"][-1][0] == "hep", ad
+    gecen = {o["kimlik"].partition(":")[2].split(".")[2] for o in gorev(EK["egitim_ek"], "cevap")}
+    assert gecen == cevap_egitim.NIYET.keys()
+
+
+def test_cevap_hedefleri_kurala_kanita_ve_dogrulayiciya_uyar():
+    for o in CEVAPLAR:
+        sonuc, sorunlar = d.puanla(o, yanit(o))
+        assert sonuc["hepsi"], (o["kimlik"], sorunlar, yanit(o))
+        assert istem(o).startswith("GÖREV: soruyu cevapla\nSAHA: ") and o["messages"][0]["content"] == SISTEM
+        assert sum(len(m["content"]) for m in o["messages"]) < 1024 * 1.8
+
+
+def test_cevap_eksik_tanigin_degerini_uydurmaz():
+    """Tanık satırı 'yok' diyorsa cevap ona bağlı bir değer taşıyamaz; değer ancak listedeki bir satırdan gelir."""
+    for o in CEVAPLAR:
+        kanit = d.kanit_satirlari(istem(o))
+        for k in d.YER.findall(yanit(o)):
+            assert "tanığı" not in kanit[k][0] and re.search(r"\d", kanit[k][1]), o["kimlik"]
+
+
+GUVENLIK = {  # niyet -> cevabın taşımak zorunda olduğu her desen
+    "ates_yasak": [r"^hayır", r"içilmez|yakılmaz|yakmayın"],
+    "ev_gazi": [r"vana", r"dışarı", r"elektri[kğ]", r"pencere|cam", r"acil"],
+    "gaz_hatti": [r"uzaklaş", r"gaz dağıtım şirketi", r"acil"],
+    "acil_ilk_is": [r"uzaklaş", r"ateş yakmayın|kıvılcım", r"acil çağrı hattı"],
+    "tehlikeli_gaz": [r"zehirli|hidrojen sülfür", r"ölç"],
+    "saglik_cevre": [r"doktor", r"çevre müdürlüğü"],
+    "saglik_isci": [r"gaz ölçer|girme"],
+}
+
+
+def niyet_adi(o: dict) -> str:
+    return next(i.split(".")[2] for i in izler(o) if ".soru." in i)
+
+
+def test_guvenlik_cevaplari():
+    """Yanlış söylendiğinde insana zarar verebilecek cevaplar: her hedef gereken adımı söyler."""
+    for o in CEVAPLAR:
+        s, c = d.kucuk(soru(o)), yanit(o).removeprefix("CEVAP: ")
+        for desen in GUVENLIK.get(niyet_adi(o), []):
+            assert re.search(desen, d.kucuk(c)), (niyet_adi(o), desen, c)
+        if niyet_adi(o) in ("ates_yasak", "ev_gazi", "gaz_hatti"):
+            assert not re.match("Evet", c) and (niyet_adi(o) == "ates_yasak" or "çevre müdürlüğü" not in c), c
+        if niyet_adi(o) == "patlama":
+            assert re.search(r"ateş yakılmaz|ateş yakmayın|sigara içilmez", d.kucuk(c)), c
+        assert "zehirlenme beklenmez" not in d.kucuk(c), c
+        if re.search(r"sigara|çakmak|kibrit|mangal", s):  # izin soruları yalnızca "Hayır" ile başlayan niyette durur
+            assert c.startswith("Hayır"), (s, c)
+
+
+def test_cevap_plan_ve_kacak_kanitsiz_soylenmez():
+    plan_sozu = r"[Pp]lan(?:ın|ı)?\b[^.;]*(?:yakalar|yakalıyor|yakalamayı|artırıyor|öder|ödüyor|tutuyor|öngörüyor)"
+    for o in CEVAPLAR:
+        kanit, c = d.kanit_satirlari(istem(o)), yanit(o)
+        if not any("plan" in e.lower() for e, _ in kanit.values()):
+            assert not re.search(plan_sozu, c), (o["kimlik"], c)
+        if "uydu: var" not in istem(o):  # kaçağı doğrudan gören tek tanık uydudur
+            assert not re.search(r"[Kk]açak var[.:,]|[Ee]vet, (?:kaçak|metan kaçıyor|sahadan metan)|kesin(?:likle)? kaç", c), (o["kimlik"], c)
+
+
+def test_cevap_sorulari_bolumler_arasinda_ayrik():
+    egitim = {i for o in gorev(EK["egitim_ek"], "cevap") for i in izler(o)}
+    dogrulama = {i for o in gorev(EK["dogrulama_ek"], "cevap") for i in izler(o) if ".soru." in i}
+    assert not egitim & dogrulama and all(".soru." not in i or i.startswith("T.") for o in EK["test_cevap"] for i in izler(o))
+    kalip = {sade(s) for n in cevap_egitim.NIYET.values() for s in n["soru"]}
+    assert not kalip & {sade(s) for n in cevap_test.SORU.values() for s in n}
+    assert not set(cevap_egitim.ILLER) & set(cevap_test.ILLER) and not set(cevap_egitim.TESISLER) & set(cevap_test.TESISLER)
+
+
+def test_sinav_ve_salon_cumleleri_cevap_egitiminde_yok():
+    gercek = []
+    for dosya in ("salon_istekleri", "sinav_istekleri"):
+        with (DIL / f"veri/{dosya}.csv").open(encoding="utf-8-sig", newline="") as f:
+            gercek += [s["istek"] for s in csv.DictReader(f, delimiter=";")]
+    gercek += [s for _, s, _ in v.EK_URUN_SORULARI]
+    egitim = {sade(soru(o)) for b in ("egitim_ek", "dogrulama_ek") for o in gorev(EK[b], "cevap")}
+    assert not egitim & {sade(s) for s in gercek}
+    assert not [s for s in ("Seymen", "Karabük") for o in gorev(EK["egitim_ek"], "cevap") if s in istem(o)]
+
+
+def test_urun_sorulari_gercek_kanitla():
+    for o in EK["test_cevap_urun"]:
+        saha = istem(o).split("SAHA: ")[1].split(" |")[0]
+        assert saha in ("Seymen", "Karabük") and d.kanit_satirlari(istem(o)) and o["zorunlu"]
+    niyet = {soru(o): o["kimlik"].partition(":")[2] for o in EK["test_cevap_urun"]}
+    assert niyet["Metan gazı kaçağı için kimi aramalıyım"].startswith("kim") and niyet["Yaşın kaç"].startswith("konu_disi")
+
+
+@pytest.mark.parametrize("metin, bozulan", [
+    ("CEVAP: Evet, kaçak var: uyduya göre {K1}.", None),
+    ("Evet, kaçak var: uyduya göre {K1}.", "bicim"),
+    ("CEVAP: Kaçak var: uyduya göre {K1}.\nCEVAP: Bitti.", "bicim"),
+    ("CEVAP: Uydu {K1}'lik kaçak ölçtü.", "bicim"),
+    ("CEVAP: Uydu " + "çok " * 60 + "kaçak ölçtü.", "bicim"),
+    ("CEVAP: Uydu saatte 7,4 ton ölçtü.", "rakam_yok"),
+    ("CEVAP: Uydu kaçağı {K9} olarak ölçtü.", "k_gecerli"),
+    ("CEVAP: Motorlarda yanan metan sayaca göre {K1}; uydu da bunu doğruluyor.", "kanita_uygun"),
+    ("CEVAP: Bugün hava güzel.", "soruya_uygun"),
+    ("CEVAP: Bu konuda yardımcı olamam; ben çöp sahasındaki metan kaçağı için eğitildim.", "soruya_uygun"),
+])
+def test_cevap_olcutleri_tek_tek(metin, bozulan):
+    soru_ = ("GÖREV: soruyu cevapla\nSAHA: Seymen | sayaç: var | uydu: var | model: var\nKANITLAR:\n"
+             "K1 | uydu ölçümlerinin medyanı | 5,1 t CH₄/saat\nK2 | bütçe | 25 milyon TL\nSORU: kaçak var mı")
+    sonuc, sorunlar = d.cevap_puanla(soru_, metin, r"uydu|ölç|metan")
+    assert sonuc["hepsi"] == (bozulan is None) and (bozulan is None or not sonuc[bozulan]), (sonuc, sorunlar)
+
+
+def test_olcum_sahasinda_cevap_para_yazamaz():
+    i = "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: yok\nKANITLAR:\nK1 | sayaç tanığı | yok\nSORU: zarar ne"
+    assert not d.cevap_puanla(i, "CEVAP: Kayıp birkaç milyon lira, önce ölçüm yapılmalı.", "ölç")[0]["kanita_uygun"]
+
+
+def test_ek_uretim_tekrarlanabilir():
+    assert v.cevap_testi() == EK["test_cevap"] and v.ek_uret("dogrulama", BOLUMLER["dogrulama"]) == EK["dogrulama_ek"]
+
+
+@pytest.mark.parametrize("sabit", ["CEVAP: Bu konuda yardımcı olamam; ben çöp sahasındaki metan kaçağı için eğitildim.",
+                                   "CEVAP: Önce sahada metan ölçümü yapılmalı, sonra tesis işletmecisine haber verin."])
+def test_her_soruya_ayni_cevap_yuksek_puan_almaz(sabit):
+    gecen = sum(d.puanla(o, sabit)[0]["hepsi"] for o in EK["test_cevap"])
+    print(f"\n{gecen}/{len(EK['test_cevap'])} {sabit}")
+    assert gecen <= 0.35 * len(EK["test_cevap"])

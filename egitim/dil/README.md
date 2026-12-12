@@ -26,6 +26,17 @@ Biçim ve kurallar [SOZLESME.md](SOZLESME.md) dosyasındadır. Bu klasör, dil m
 - En az dört kalıbı olan her gruptan en az bir kalıp doğrulamaya ayrılır ve eğitimde hiç geçmez. Küçük gruplarda ya da kanıt uymadığında doğrulama, eğitim kalıbını kullanır: doğrulama cümlelerinin yaklaşık %7'si eğitimdekiyle aynıdır. Test kümesinin kalıpları ve sahaları tümüyle ayrıdır.
 - İsteklerin yarısı bozulmuştur: küçük harf, Türkçe karaktersiz, yazım hatalı ya da büyük harfli.
 
+## İkinci eğitim: soruyu cevaplama
+
+Salondaki insanlar iş emri istemek yerine soru sordu ("metan zararlı mı", "kimi aramalıyım"); ilk model yalnızca iş emri yazabiliyordu. `kaliplar/cevap_egitim.py` içinde 63 niyet için elle yazılmış yaklaşık 950 soru ve 370 cevap kalıbı vardır (ateş yasağı, evde gaz kokusu ve acil durum ayrı niyettir); cevap, o sahanın kanıtına uyan kalıplardan seçilir. `veri_uret.py --ek` bunlardan 3.000 örnek kurar, eski iki görevden 1.500 örnek ekler. `BASLAT2.ps1` ilk adaptörün üstüne eğitir. Salon ve sınav cümlelerinin hiçbiri bu eğitime girmez; `test_veri.py` bunu denetler.
+
+```bash
+.venv/bin/python egitim/dil/veri_uret.py --ek
+.venv/bin/python egitim/dil/paketle.py ek_egitim.zip --ek
+```
+
+Puan, cevapta niyete uygun bir sözün geçtiğini denetler; cevabın yararlı olduğunu kanıtlamaz. **Bu model henüz eğitilmedi, sonuç yok.**
+
 ## Sözleşmede yazmayan etiket kararları
 
 | Durum | Etiket |
