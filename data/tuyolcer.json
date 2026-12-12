@@ -1,0 +1,825 @@
+{
+ "limits": [
+  "Sağlayıcıyla aynı raster ve aynı rüzgâr kullanılır: açık kodla yeniden hesaptır, bağımsız ölçüm değildir.",
+  "Hata oranları sağlayıcının yayımladığı değere göredir; gerçek salıma göre hata daha büyüktür.",
+  "Asıl sınama kendi bölütlediğimiz tüylerdir; maskesi hazır tüylerde yalnızca aritmetik doğrulanır.",
+  "Anlık debidir, yıllık envanter değildir. Değeri gizli tüyler için sayı üretilmez."
+ ],
+ "units": {
+  "mdape": "%",
+  "within30": "%",
+  "q_kg_h": "kg CH4/saat"
+ },
+ "models": [
+  {
+   "name": "Model 0",
+   "desc": "Yayımlanmış fizik, kalibrasyonsuz",
+   "mdape": 5.9,
+   "mdape_ci95": [
+    3.7,
+    7.8
+   ],
+   "within30": 90.3,
+   "spearman": 0.987,
+   "n": 113
+  },
+  {
+   "name": "Model A",
+   "desc": "Fizik × tek katsayı",
+   "mdape": 5.7,
+   "mdape_ci95": [
+    4.8,
+    6.7
+   ],
+   "within30": 92.9,
+   "spearman": 0.986,
+   "n": 113
+  },
+  {
+   "name": "Model B",
+   "desc": "Ridge: log IME, log L, log U10, cihaz",
+   "mdape": 7.4,
+   "mdape_ci95": [
+    6.2,
+    8.6
+   ],
+   "within30": 93.8,
+   "spearman": 0.987,
+   "n": 113
+  }
+ ],
+ "models_own_mask": [
+  {
+   "name": "Model 0",
+   "desc": "Yayımlanmış fizik, kalibrasyonsuz",
+   "mdape": 8.7,
+   "mdape_ci95": [
+    6.7,
+    11.9
+   ],
+   "within30": 81.4,
+   "spearman": 0.961,
+   "n": 59
+  },
+  {
+   "name": "Model A",
+   "desc": "Fizik × tek katsayı",
+   "mdape": 7.3,
+   "mdape_ci95": [
+    5.5,
+    9.6
+   ],
+   "within30": 86.4,
+   "spearman": 0.96,
+   "n": 59
+  },
+  {
+   "name": "Model B",
+   "desc": "Ridge: log IME, log L, log U10, cihaz",
+   "mdape": 8.6,
+   "mdape_ci95": [
+    6.2,
+    13.4
+   ],
+   "within30": 88.1,
+   "spearman": 0.964,
+   "n": 59
+  }
+ ],
+ "models_provider_mask": [
+  {
+   "name": "Model 0",
+   "desc": "Yayımlanmış fizik, kalibrasyonsuz",
+   "mdape": 2.5,
+   "mdape_ci95": [
+    1.6,
+    5.4
+   ],
+   "within30": 100.0,
+   "spearman": 0.998,
+   "n": 54
+  },
+  {
+   "name": "Model A",
+   "desc": "Fizik × tek katsayı",
+   "mdape": 3.5,
+   "mdape_ci95": [
+    2.1,
+    5.5
+   ],
+   "within30": 100.0,
+   "spearman": 0.998,
+   "n": 54
+  },
+  {
+   "name": "Model B",
+   "desc": "Ridge: log IME, log L, log U10, cihaz",
+   "mdape": 6.7,
+   "mdape_ci95": [
+    4.1,
+    7.8
+   ],
+   "within30": 100.0,
+   "spearman": 0.997,
+   "n": 54
+  }
+ ],
+ "external_test": [
+  {
+   "name": "Model 0",
+   "desc": "Yayımlanmış fizik, kalibrasyonsuz",
+   "mdape": 2.9,
+   "mdape_ci95": [
+    2.0,
+    4.4
+   ],
+   "within30": 100.0,
+   "spearman": 0.994,
+   "n": 43
+  },
+  {
+   "name": "Model A",
+   "desc": "Fizik × tek katsayı",
+   "mdape": 3.0,
+   "mdape_ci95": [
+    1.9,
+    5.2
+   ],
+   "within30": 100.0,
+   "spearman": 0.994,
+   "n": 43
+  },
+  {
+   "name": "Model B",
+   "desc": "Ridge: log IME, log L, log U10, cihaz",
+   "mdape": 2.8,
+   "mdape_ci95": [
+    1.7,
+    3.6
+   ],
+   "within30": 100.0,
+   "spearman": 0.996,
+   "n": 43
+  }
+ ],
+ "segmentation": {
+  "method": "medyan + k·σ (MAD) eşiği, 8 komşulu bağlı bileşen, kökene en fazla 8 piksel",
+  "k": 1.0,
+  "k_by_fold": [
+   1.0,
+   1.0,
+   0.75,
+   1.0,
+   1.0
+  ],
+  "n_own_mask": 59,
+  "n_no_mask": 2,
+  "test": "yarı sentetik: maskesi bilinen gerçek tüy + başka sahnenin gerçek arka planı",
+  "n_plumes": 49,
+  "n_backgrounds": 42,
+  "n_trials": 1114,
+  "iou_median": 0.86,
+  "iou_q1": 0.57,
+  "iou_q3": 0.92,
+  "precision_median": 0.9,
+  "recall_median": 1.0
+ },
+ "plumes": {
+  "tan20261108t102056c74s4001-A": {
+   "q_kg_h": 5107,
+   "low": 2296,
+   "high": 7629,
+   "provider_kg_h": 4802,
+   "date": "2026-11-08",
+   "mask": "tuyolcer"
+  },
+  "tan20260426t101019c46s4001-A": {
+   "q_kg_h": 5179,
+   "low": 1763,
+   "high": 8310,
+   "provider_kg_h": 5451,
+   "date": "2026-04-26",
+   "mask": "tuyolcer"
+  },
+  "tan20260215t100049c41s4001-A": {
+   "q_kg_h": 6412,
+   "low": 4260,
+   "high": 8254,
+   "provider_kg_h": 4919,
+   "date": "2026-02-15",
+   "mask": "tuyolcer"
+  },
+  "tan20251125t095222c15s4001-E": {
+   "q_kg_h": 11935,
+   "low": 6595,
+   "high": 17129,
+   "provider_kg_h": 11969,
+   "date": "2025-11-25",
+   "mask": "saglayici"
+  },
+  "emi20240816t104126p07026-A": {
+   "q_kg_h": 3936,
+   "low": 2826,
+   "high": 5084,
+   "provider_kg_h": 4024,
+   "date": "2024-08-16",
+   "mask": "saglayici"
+  },
+  "emi20240611t064013p05016-A": {
+   "q_kg_h": 5037,
+   "low": 2149,
+   "high": 7877,
+   "provider_kg_h": 5299,
+   "date": "2024-06-11",
+   "mask": "saglayici"
+  }
+ },
+ "band": {
+  "model": "Model A",
+  "interval": "5-95",
+  "draws": 4000,
+  "coverage_pct": 100.0
+ },
+ "scatter": [
+  {
+   "provider": 710,
+   "own": 770,
+   "own_mask": true
+  },
+  {
+   "provider": 4802,
+   "own": 5107,
+   "own_mask": true
+  },
+  {
+   "provider": 327,
+   "own": 317,
+   "own_mask": true
+  },
+  {
+   "provider": 86,
+   "own": 80,
+   "own_mask": true
+  },
+  {
+   "provider": 1140,
+   "own": 1185,
+   "own_mask": true
+  },
+  {
+   "provider": 459,
+   "own": 425,
+   "own_mask": true
+  },
+  {
+   "provider": 387,
+   "own": 362,
+   "own_mask": true
+  },
+  {
+   "provider": 299,
+   "own": 514,
+   "own_mask": true
+  },
+  {
+   "provider": 751,
+   "own": 788,
+   "own_mask": true
+  },
+  {
+   "provider": 1623,
+   "own": 1906,
+   "own_mask": true
+  },
+  {
+   "provider": 656,
+   "own": 692,
+   "own_mask": true
+  },
+  {
+   "provider": 543,
+   "own": 583,
+   "own_mask": true
+  },
+  {
+   "provider": 274,
+   "own": 318,
+   "own_mask": true
+  },
+  {
+   "provider": 1683,
+   "own": 1730,
+   "own_mask": true
+  },
+  {
+   "provider": 2857,
+   "own": 3612,
+   "own_mask": true
+  },
+  {
+   "provider": 916,
+   "own": 1121,
+   "own_mask": true
+  },
+  {
+   "provider": 3223,
+   "own": 3458,
+   "own_mask": true
+  },
+  {
+   "provider": 702,
+   "own": 744,
+   "own_mask": true
+  },
+  {
+   "provider": 258,
+   "own": 264,
+   "own_mask": true
+  },
+  {
+   "provider": 453,
+   "own": 504,
+   "own_mask": true
+  },
+  {
+   "provider": 419,
+   "own": 416,
+   "own_mask": true
+  },
+  {
+   "provider": 526,
+   "own": 542,
+   "own_mask": true
+  },
+  {
+   "provider": 882,
+   "own": 1111,
+   "own_mask": true
+  },
+  {
+   "provider": 499,
+   "own": 514,
+   "own_mask": true
+  },
+  {
+   "provider": 758,
+   "own": 722,
+   "own_mask": true
+  },
+  {
+   "provider": 1233,
+   "own": 1323,
+   "own_mask": true
+  },
+  {
+   "provider": 471,
+   "own": 584,
+   "own_mask": true
+  },
+  {
+   "provider": 294,
+   "own": 297,
+   "own_mask": true
+  },
+  {
+   "provider": 533,
+   "own": 566,
+   "own_mask": true
+  },
+  {
+   "provider": 5451,
+   "own": 5179,
+   "own_mask": true
+  },
+  {
+   "provider": 477,
+   "own": 691,
+   "own_mask": true
+  },
+  {
+   "provider": 1634,
+   "own": 1544,
+   "own_mask": true
+  },
+  {
+   "provider": 525,
+   "own": 547,
+   "own_mask": true
+  },
+  {
+   "provider": 280,
+   "own": 368,
+   "own_mask": true
+  },
+  {
+   "provider": 1476,
+   "own": 1508,
+   "own_mask": true
+  },
+  {
+   "provider": 182,
+   "own": 219,
+   "own_mask": true
+  },
+  {
+   "provider": 1890,
+   "own": 2083,
+   "own_mask": true
+  },
+  {
+   "provider": 272,
+   "own": 316,
+   "own_mask": true
+  },
+  {
+   "provider": 2135,
+   "own": 2738,
+   "own_mask": true
+  },
+  {
+   "provider": 293,
+   "own": 295,
+   "own_mask": true
+  },
+  {
+   "provider": 406,
+   "own": 392,
+   "own_mask": true
+  },
+  {
+   "provider": 4919,
+   "own": 6412,
+   "own_mask": true
+  },
+  {
+   "provider": 345,
+   "own": 813,
+   "own_mask": true
+  },
+  {
+   "provider": 1619,
+   "own": 1486,
+   "own_mask": true
+  },
+  {
+   "provider": 471,
+   "own": 482,
+   "own_mask": true
+  },
+  {
+   "provider": 431,
+   "own": 442,
+   "own_mask": true
+  },
+  {
+   "provider": 102,
+   "own": 107,
+   "own_mask": true
+  },
+  {
+   "provider": 5265,
+   "own": 5621,
+   "own_mask": true
+  },
+  {
+   "provider": 580,
+   "own": 663,
+   "own_mask": true
+  },
+  {
+   "provider": 406,
+   "own": 398,
+   "own_mask": false
+  },
+  {
+   "provider": 954,
+   "own": 953,
+   "own_mask": false
+  },
+  {
+   "provider": 531,
+   "own": 536,
+   "own_mask": false
+  },
+  {
+   "provider": 3173,
+   "own": 2989,
+   "own_mask": false
+  },
+  {
+   "provider": 1096,
+   "own": 1021,
+   "own_mask": false
+  },
+  {
+   "provider": 2719,
+   "own": 2683,
+   "own_mask": false
+  },
+  {
+   "provider": 11969,
+   "own": 11935,
+   "own_mask": false
+  },
+  {
+   "provider": 356,
+   "own": 368,
+   "own_mask": false
+  },
+  {
+   "provider": 265,
+   "own": 251,
+   "own_mask": false
+  },
+  {
+   "provider": 278,
+   "own": 251,
+   "own_mask": false
+  },
+  {
+   "provider": 1503,
+   "own": 1496,
+   "own_mask": false
+  },
+  {
+   "provider": 1361,
+   "own": 1293,
+   "own_mask": false
+  },
+  {
+   "provider": 1203,
+   "own": 979,
+   "own_mask": false
+  },
+  {
+   "provider": 654,
+   "own": 648,
+   "own_mask": false
+  },
+  {
+   "provider": 5994,
+   "own": 5870,
+   "own_mask": false
+  },
+  {
+   "provider": 317,
+   "own": 341,
+   "own_mask": false
+  },
+  {
+   "provider": 137,
+   "own": 141,
+   "own_mask": false
+  },
+  {
+   "provider": 1636,
+   "own": 1826,
+   "own_mask": false
+  },
+  {
+   "provider": 1172,
+   "own": 1159,
+   "own_mask": false
+  },
+  {
+   "provider": 916,
+   "own": 968,
+   "own_mask": false
+  },
+  {
+   "provider": 4420,
+   "own": 4373,
+   "own_mask": false
+  },
+  {
+   "provider": 1300,
+   "own": 1189,
+   "own_mask": false
+  },
+  {
+   "provider": 2441,
+   "own": 2601,
+   "own_mask": false
+  },
+  {
+   "provider": 392,
+   "own": 351,
+   "own_mask": false
+  },
+  {
+   "provider": 899,
+   "own": 851,
+   "own_mask": false
+  },
+  {
+   "provider": 2166,
+   "own": 2362,
+   "own_mask": true
+  },
+  {
+   "provider": 1962,
+   "own": 1866,
+   "own_mask": true
+  },
+  {
+   "provider": 6725,
+   "own": 6610,
+   "own_mask": false
+  },
+  {
+   "provider": 1985,
+   "own": 2109,
+   "own_mask": false
+  },
+  {
+   "provider": 2761,
+   "own": 2701,
+   "own_mask": false
+  },
+  {
+   "provider": 668,
+   "own": 646,
+   "own_mask": false
+  },
+  {
+   "provider": 1759,
+   "own": 1879,
+   "own_mask": false
+  },
+  {
+   "provider": 4116,
+   "own": 4181,
+   "own_mask": false
+  },
+  {
+   "provider": 1673,
+   "own": 1644,
+   "own_mask": false
+  },
+  {
+   "provider": 721,
+   "own": 760,
+   "own_mask": false
+  },
+  {
+   "provider": 1898,
+   "own": 1843,
+   "own_mask": false
+  },
+  {
+   "provider": 3590,
+   "own": 3489,
+   "own_mask": false
+  },
+  {
+   "provider": 2453,
+   "own": 2213,
+   "own_mask": true
+  },
+  {
+   "provider": 2287,
+   "own": 2259,
+   "own_mask": false
+  },
+  {
+   "provider": 512,
+   "own": 492,
+   "own_mask": false
+  },
+  {
+   "provider": 569,
+   "own": 533,
+   "own_mask": false
+  },
+  {
+   "provider": 2760,
+   "own": 2734,
+   "own_mask": false
+  },
+  {
+   "provider": 432,
+   "own": 386,
+   "own_mask": false
+  },
+  {
+   "provider": 759,
+   "own": 803,
+   "own_mask": false
+  },
+  {
+   "provider": 1276,
+   "own": 1250,
+   "own_mask": false
+  },
+  {
+   "provider": 2915,
+   "own": 2795,
+   "own_mask": false
+  },
+  {
+   "provider": 1780,
+   "own": 1749,
+   "own_mask": false
+  },
+  {
+   "provider": 1069,
+   "own": 1003,
+   "own_mask": false
+  },
+  {
+   "provider": 701,
+   "own": 769,
+   "own_mask": true
+  },
+  {
+   "provider": 630,
+   "own": 581,
+   "own_mask": true
+  },
+  {
+   "provider": 5148,
+   "own": 4785,
+   "own_mask": false
+  },
+  {
+   "provider": 4024,
+   "own": 3936,
+   "own_mask": false
+  },
+  {
+   "provider": 3396,
+   "own": 3032,
+   "own_mask": false
+  },
+  {
+   "provider": 4481,
+   "own": 4327,
+   "own_mask": false
+  },
+  {
+   "provider": 965,
+   "own": 932,
+   "own_mask": false
+  },
+  {
+   "provider": 3165,
+   "own": 3053,
+   "own_mask": false
+  },
+  {
+   "provider": 5299,
+   "own": 5037,
+   "own_mask": false
+  },
+  {
+   "provider": 615,
+   "own": 822,
+   "own_mask": true
+  },
+  {
+   "provider": 609,
+   "own": 491,
+   "own_mask": true
+  },
+  {
+   "provider": 569,
+   "own": 536,
+   "own_mask": true
+  },
+  {
+   "provider": 5401,
+   "own": 4899,
+   "own_mask": false
+  },
+  {
+   "provider": 1950,
+   "own": 1931,
+   "own_mask": false
+  }
+ ],
+ "calibration": {
+  "coefficient": 0.972,
+  "by_fold": [
+   0.967,
+   0.979,
+   0.966,
+   0.967,
+   0.977
+  ],
+  "ridge_exponents": {
+   "IME": 0.97,
+   "L": -0.98,
+   "U10": 1.05
+  }
+ },
+ "dataset": {
+  "n": 113,
+  "sites": 23,
+  "date": "2026-12-12",
+  "external_n": 43,
+  "external_sites": 9,
+  "external_own_mask": 7,
+  "hidden_not_estimated": 37,
+  "source": "Data by Carbon Mapper®"
+ }
+}
