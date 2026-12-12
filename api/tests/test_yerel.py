@@ -35,6 +35,10 @@ class SahteLlama:
             def log_message(self, *_):
                 pass
 
+            def do_GET(self):  # "model açık mı" sorusu
+                self.send_response(200)
+                self.end_headers()
+
             def do_POST(self):
                 dis.yol = self.path
                 dis.basliklar.append(dict(self.headers))
@@ -386,8 +390,157 @@ def test_bozuk_yazilmis_metin_kullanilmaz(monkeypatch):
     istem = "Seymen için 25 milyon TL bütçeyle iş emri yaz"
     kos(SahteLlama(yakalama_metni()), istem=istem)
     monkeypatch.setattr(onbellek, "metinler", {a: m.replace("GEREKÇE", "Gerekçe") for a, m in onbellek.metinler.items()})
-    kosu = kos(SahteLlama(yakalama_metni()), istem=istem)
-    assert kosu.mod == "yerel" and kosu.is_emri and "GEREKÇE" in next(iter(onbellek.metinler.values()))
+    kosu = kos(SahteLlama(500), istem=istem)
+    assert kosu.mod == "kural" and "bugünkü denetimden geçmedi" in veri(kosu, "fallback")[0]["reason"]
+
+
+# --- canlı bağlantı -----------------------------------------------------------------------------------------------
+
+ACIK_ISTEM = "Seymen için 25 milyon TL bütçeyle iş emri yaz"
+
+
+@pytest.fixture
+def urun(monkeypatch):
+    """Ürünün kendi yolu: istemci verilmez, adres ayardan okunur. LLM_URL boşsa model yok sayılır."""
+    monkeypatch.setattr(yerel, "_durum", (float("-inf"), False))
+    monkeypatch.setattr(yerel, "_canli", 0)
+
+    def _calistir(llama, istem=ACIK_ISTEM, saha="seymen", **alanlar):
+        monkeypatch.setattr(yerel, "LLM_URL", llama.adres if llama else "")
+
+        async def _kos():
+            kosu = Kosu(istem, saha, "yerel")
+            for ad, deger in alanlar.items():
+                setattr(kosu, ad, deger)
+            await yurut.yurut(kosu)
+            return kosu
+        return asyncio.run(_kos())
+    return _calistir
+
+
+def test_model_bagliysa_hazir_metin_varken_de_canli_yazar(urun):
+    llama = SahteLlama(yakalama_metni(), yakalama_metni())
+    ilk, ikinci = urun(llama), urun(llama)
+    assert len(llama.istekler) == 2 and ilk.is_emri and ikinci.is_emri and "daha önce yazdı" not in metinler(ikinci)
+
+
+@pytest.mark.parametrize("alanlar, canli, neden", [
+    ({}, yerel.EN_COK_CANLI, "başka koşularla meşgul"), ({"model_izinli": False}, 0, "Canlı yazım sınırı doldu")])
+def test_mesgul_ya_da_siniri_dolmus_modelde_hazir_metin(urun, monkeypatch, alanlar, canli, neden):
+    llama = SahteLlama(yakalama_metni())
+    urun(llama)
+    monkeypatch.setattr(yerel, "_canli", canli)
+    kosu = urun(llama, **alanlar)
+    assert len(llama.istekler) == 1 and kosu.mod == "yerel" and kosu.is_emri and not veri(kosu, "fallback")
+    assert neden in metinler(kosu) and "daha önce yazdı" in metinler(kosu)
+
+
+def test_sunum_anahtari_mesgul_modelde_siraya_girer(urun, monkeypatch):
+    monkeypatch.setattr(yerel, "_canli", yerel.EN_COK_CANLI)
+    llama = SahteLlama(yakalama_metni())
+    assert urun(llama, oncelikli=True).is_emri and len(llama.istekler) == 1
+
+
+def test_kapali_modelde_bekletilmez(urun, monkeypatch):
+    llama = SahteLlama(yakalama_metni())
+    urun(llama)
+    llama.http.shutdown()
+    llama.http.server_close()
+    monkeypatch.setattr(yerel, "_durum", (float("-inf"), False))
+    basla = time.monotonic()
+    kosu = urun(llama)
+    assert time.monotonic() - basla < 1.5 and kosu.mod == "yerel" and kosu.is_emri and "şu an bağlı değil" in metinler(kosu)
+
+
+def test_yanit_vermeyen_model_bir_saniyede_kapali_sayilir(monkeypatch):
+    """Tünel kopunca soket açık kalabilir: bağlantı kurulur ama yanıt gelmez."""
+    import socket
+    with socket.create_server(("127.0.0.1", 0)) as sessiz:
+        monkeypatch.setattr(yerel, "LLM_URL", f"http://127.0.0.1:{sessiz.getsockname()[1]}/v1")
+        monkeypatch.setattr(yerel, "_durum", (float("-inf"), False))
+        basla = time.monotonic()
+        assert asyncio.run(yerel.model_acik()) is False and time.monotonic() - basla < 1.5
+        assert asyncio.run(yerel.model_acik()) is False and time.monotonic() - basla < 1.5  # ikinci soru beklemez
+
+
+def test_yazarken_kopan_modelin_yerine_hazir_metin(urun):
+    urun(SahteLlama(yakalama_metni()))
+    kosu = urun(SahteLlama(500))
+    assert kosu.mod == "yerel" and kosu.is_emri and "HTTP 500" in metinler(kosu) and "daha önce yazdı" in metinler(kosu)
+
+
+def test_unix_soketiyle_baglanir(monkeypatch, tmp_path):
+    import socketserver
+    import tempfile
+
+    class Isleyici(BaseHTTPRequestHandler):
+        def log_message(self, *_):
+            pass
+
+        def address_string(self):
+            return ""
+
+        def do_GET(self):
+            self.send_response(200 if self.path == "/v1/models" else 404)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+    with tempfile.TemporaryDirectory(dir="/tmp") as klasor, \
+            socketserver.ThreadingUnixStreamServer(f"{klasor}/llm.sock", Isleyici) as sunucu:
+        threading.Thread(target=sunucu.serve_forever, args=(0.02,), daemon=True).start()
+        monkeypatch.setattr(yerel, "LLM_SOKET", f"{klasor}/llm.sock")
+        monkeypatch.setattr(yerel, "LLM_URL", "http://model/v1")
+        monkeypatch.setattr(yerel, "_durum", (float("-inf"), False))
+        assert asyncio.run(yerel.model_acik())
+        sunucu.shutdown()
+
+
+# --- görev 3: soruyu cevapla ----------------------------------------------------------------------------------------
+
+@pytest.fixture
+def cevapli(monkeypatch):
+    monkeypatch.setattr(yerel, "CEVAP_GOREVI", True)
+
+
+def test_cevap_gorevi_kapaliyken_soru_sorulmaz():
+    llama = SahteLlama(yakalama_metni())
+    assert not veri(kos(llama, istem="Metan gazına nasıl müdahale edilir?"), "answer") and len(llama.istekler) == 1
+
+
+def test_soru_is_emrinden_once_cevaplanir(cevapli):
+    bos = _numara("seymen", "yakalama", "boştaki")
+    llama = SahteLlama(f"CEVAP: Önce gaz toplama hattı genişletilir. Motorların {bos} gücü gazsızlıktan boş bekliyor.", yakalama_metni())
+    kosu = kos(llama, istem="Metan gazına\nnasıl müdahale edilir?")
+    [cevap] = [d["answer"] for d in veri(kosu, "answer")]
+    assert "19,0 MW" in cevap["text"] and cevap["refs"][0]["json_path"] == "reconciliation.idle_mw"
+    tipler = [o.type for o in kosu.olaylar]
+    assert kosu.is_emri and tipler.index("answer") < tipler.index("work_order")
+    soru = llama.kullanici(0).splitlines()
+    assert soru[0] == "GÖREV: soruyu cevapla" and soru[1] == "SAHA: Seymen | sayaç: var | uydu: var | model: var" and soru[2] == "KANITLAR:"
+    assert soru[3].startswith("K1 | ") and soru[-1] == "SORU: Metan gazına nasıl müdahale edilir?"
+    assert llama.istekler[0]["grammar"].startswith('root ::= "CEVAP: " metin')
+
+
+@pytest.mark.parametrize("bozuk", [
+    "CEVAP: Saatte 7 ton kaçıyor.", "CEVAP: Değer {K99}.", "Müdahale edilmeli.", "CEVAP: Bir. İki cümle. Üç cümle. Dört cümle oldu.",
+    "CEVAP: Uydu verisi yok, bu yüzden bilinmiyor.", 500])
+def test_denetimden_gecmeyen_cevap_gosterilmez_is_emri_surer(cevapli, bozuk):
+    kosu = kos(SahteLlama(bozuk, yakalama_metni()), istem="Metan gazına nasıl müdahale edilir?")
+    assert not veri(kosu, "answer") and kosu.mod == "yerel" and kosu.is_emri and not veri(kosu, "fallback")
+
+
+@pytest.mark.parametrize("istem", [
+    "Karabük Kardemirde metan kaçağı mevcut, çözüm önerin nedir?", "Karabük için iş emri yaz", "Yarın hava nasıl olacak?"])
+def test_geri_cevrilen_istegi_de_model_cevaplar(cevapli, istem):
+    llama = SahteLlama("CEVAP: Ben yalnızca seçili çöp sahasının metanıyla ilgileniyorum; sorduğunuz konu bunun dışında kalıyor.")
+    kosu = kos(llama, istem=istem)
+    [hata] = veri(kosu, "error")
+    assert hata["modelden"] and hata["kapsam_disi"] and "çöp sahasının metanıyla" in hata["message"] and kosu.is_emri is None
+    assert "KANITLAR:" in llama.kullanici(0) and araclar(kosu) == ["saha_kaniti"]
+
+
+def test_geri_cevirme_cevabi_bozuksa_kodun_metni(cevapli):
+    kosu = kos(SahteLlama("CEVAP: 112'yi arayın."), istem="Karabük Kardemirde metan kaçağı mevcut")
+    assert veri(kosu, "error") == [{"message": istek.baska_tesis("Karabük Kardemirde metan kaçağı mevcut"), "kapsam_disi": True}]
 
 
 def test_izinsiz_kosu_model_sunucusuna_istek_gondermez(monkeypatch):

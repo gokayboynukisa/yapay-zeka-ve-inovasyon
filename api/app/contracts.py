@@ -175,7 +175,7 @@ class AgentRunCreated(BaseModel):
 
 class AgentEvent(BaseModel):
     """SSE 'data' alanı. type: run_started | progress | tool_call | tool_result |
-    validator | work_order | fallback | done | error"""
+    validator | answer | work_order | fallback | done | error"""
     id: int
     type: str
     t: float = Field(description="Koşu başından saniye")

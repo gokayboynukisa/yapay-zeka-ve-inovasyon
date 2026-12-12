@@ -31,6 +31,10 @@ class BosPlan(KosuHatasi):
 class KapsamDisi(KosuHatasi):
     """İstek konu dışı ya da başka sahayla ilgili. Yedek moda geçilmez; açıklama kullanıcıya gösterilir."""
 
+    def __init__(self, metin: str, modelden: bool = False):
+        super().__init__(metin)
+        self.modelden = modelden  # açıklamayı kendi modelimiz mi yazdı
+
 
 class Kosu:
     def __init__(self, istem: str, saha_id: str, mod: str):
@@ -41,7 +45,10 @@ class Kosu:
         self.is_emri: WorkOrder | None = None
         self.ret_sayisi = 0
         self.konu_ici = False  # isteğin konuyla ilgili olduğu kesinleşti mi
-        self.model_izinli = True  # bu koşu yerel model sunucusuna istek gönderebilir mi
+        self.model_izinli = True  # bu koşu yerel modele canlı yazdırabilir mi
+        self.oncelikli = False  # sunum anahtarıyla başlatıldı: model meşgulse sıraya girer, ziyaretçi gibi hazır metne düşmez
+        self.once_hazir = False  # kanıtın hazır metni varsa modele yeniden yazdırma (scripts/metin_yazdir.py)
+        self.hazir_nedeni = ""  # canlı yazım neden kullanılamadı
         self.bitti = False
         self._cagri = 0
         self._basla = time.monotonic()

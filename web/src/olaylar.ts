@@ -2,7 +2,7 @@
 import { duz } from "./bicim";
 import type { AgentEvent, AgentEventType, Num, WorkOrder } from "./contracts";
 
-const TURLER: AgentEventType[] = ["run_started", "progress", "tool_call", "tool_result", "validator", "work_order", "fallback", "done", "error"];
+const TURLER: AgentEventType[] = ["run_started", "progress", "tool_call", "tool_result", "validator", "answer", "work_order", "fallback", "done", "error"];
 
 /** Sunucu adlandırılmış (event: tool_call) ya da adsız SSE gönderebilir; ikisi de dinlenir. */
 export function olaylariDinle(url: string, olay: (e: AgentEvent) => void, koptu: () => void): () => void {
@@ -132,6 +132,8 @@ export function izeEkle(iz: IzSatiri[], e: AgentEvent): IzSatiri[] {
       if (d.ok) return [...iz, satir({ tur: "denetim", baslik: n === null ? "Doğrulayıcı onayladı" : `Doğrulayıcı onayladı: ${n} rakam denetlendi` })];
       return [...iz, satir({ tur: "ret", baslik: "Doğrulayıcı geri çevirdi", ayrinti: sorunlar.map((s) => `${s.number}: ${s.problem}`).join(" · ") })];
     }
+    case "answer":
+      return [...iz, satir({ baslik: "Model soruyu cevapladı", ayrinti: metin(d.answer?.text) })];
     case "fallback":
       return [...iz, satir({ tur: "uyari", baslik: "Yedek moda geçildi", ayrinti: metin(d.reason ?? d.message ?? d.neden) })];
     case "error":

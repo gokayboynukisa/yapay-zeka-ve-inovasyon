@@ -16,6 +16,14 @@ describe("izeEkle", () => {
     expect(s[0]).toMatchObject({ bitti: true, ayrinti: "sorgu: metan", sonuc: "Çevre Durum Raporu, s. 33" });
     expect(s[1].bitti).toBe(false);
   });
+  it("modelin soruya cevabını ve konu dışı açıklamayı hata gibi göstermez", () => {
+    const s = iz(
+      olay(1, "answer", { answer: { text: "Önce gaz toplama hattı genişletilir.", refs: [] } }),
+      olay(2, "error", { message: "Orası çöp sahası değil.", kapsam_disi: true }),
+    );
+    expect(s[0]).toMatchObject({ tur: "not", ayrinti: "Önce gaz toplama hattı genişletilir." });
+    expect(s[1]).toMatchObject({ tur: "not", baslik: "Cevap verildi" });
+  });
   it("başarısız aracı ve doğrulayıcı reddini gerekçesiyle gösterir", () => {
     const s = iz(
       olay(1, "tool_call", { tool_call_id: "t1", name: "mudahale_sec", input: {} }),

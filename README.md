@@ -104,7 +104,7 @@ Yazma barajını (%90) geçti, tür barajını (%95) geçemedi. Bu yüzden iş e
 | Salondaki insanlardan toplanan 13 cümle ([ayrıntı](egitim/dil/sonuclar/sinav_salon.md)) | 6/6 | 6/6 | ortanca 8 sn |
 | Claude'un da girdiği 20 istem | 15/15 | 4/4 | 8–9 sn |
 
-**Sitede neden anında çıkıyor?** Model aynı kanıta hep aynı metni yazar. Sunucuda ekran kartı olmadığı için olası bütçelerin metinlerini modele önceden yazdırdık ([`metin_yazdir.py`](scripts/metin_yazdir.py)). Koşu sırasında kanıtı araçlar yeniden hesaplar, rakamları kod yerleştirir, doğrulayıcı yeniden denetler; arayüz metnin daha önce yazıldığını söyler. Kanıtı listede olmayan istekte sıradaki mod çalışır. Yukarıdaki süreler modelin canlı yazma süreleridir.
+**Model sitede nasıl çalışıyor?** Sunucuda ekran kartı yok; model bir Apple M4'te çalışır ve siteye SSH tüneliyle bağlanır ([ayrıntı](deploy/llm/README.md)). Bağlıyken metni o anda yazar. Bağlı değilse ya da meşgulse, aynı kanıta daha önce yazdığı metin kullanılır ([`metin_yazdir.py`](scripts/metin_yazdir.py)): kanıtı araçlar yeniden hesaplar, rakamları kod yerleştirir, doğrulayıcı yeniden denetler. Arayüz hangisi olduğunu her koşuda yazar. Yukarıdaki süreler canlı yazma süreleridir.
 
 Beş istekte bütçe hiçbir işe yetmedi; yazacak plan olmadığı için durumu kural planı açıklar. Salondaki bir belirsiz cümleyi ("ne yapmam gerektiğini sorarım") kod yanlışlıkla geri çevirdi. Bu kümelerdeki konu dışı isteklerin hepsini modele sorulmadan kod geri çevirir; o sütun modelin değil ürünün başarısıdır. Kümeler küçüktür; 40 isteğin yarısını bir yapay zekâ asistanı yazdı ve konu dışı kuralı bu kümelere bakılarak düzeltildi, yani sayılar bağımsız bir sınav sonucu değildir.
 
@@ -122,7 +122,7 @@ docker compose up -d --build
 open http://localhost:8000    # ya da tarayıcıda bu adresi açın
 ```
 
-API anahtarı **gerekmez**: anahtar yoksa ajan, modelimizin bu kanıt için önceden yazdığı metni kullanır (model o anda çalışmaz). Hazır metin yoksa aynı istemin [`replays/`](replays/README.md) kaydını oynatır; o da yoksa aynı araçları dil modeli olmadan sabit sırayla çağırır (kural modu). Arayüz hangi modda olduğunu her zaman gösterir (kendi modelimiz, canlı, kayıttan, kural tabanlı). Kendi modelimizi canlı çalıştırmak için [`deploy/llm`](deploy/llm/README.md); yedek Claude için `.env` dosyasına `ANTHROPIC_API_KEY` yazılır. İkisi de `DEMO_KEY` ister.
+API anahtarı **gerekmez**: model bağlı değilse ajan, modelimizin bu kanıt için önceden yazdığı metni kullanır. Hazır metin yoksa aynı istemin [`replays/`](replays/README.md) kaydını oynatır; o da yoksa aynı araçları dil modeli olmadan sabit sırayla çağırır (kural modu). Arayüz hangi modda olduğunu her zaman gösterir (kendi modelimiz, canlı, kayıttan, kural tabanlı). Kendi modelimizi canlı çalıştırmak için [`deploy/llm`](deploy/llm/README.md); yedek Claude için `.env` dosyasına `ANTHROPIC_API_KEY` yazılır. Claude yedeği ayrıca `DEMO_KEY` ister.
 
 Docker'sız (Python 3.12+ ve Node 22): `make kur`, ardından `make calistir`. API belgesi: `http://localhost:8000/api/docs`.
 

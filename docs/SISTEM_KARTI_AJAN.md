@@ -56,7 +56,7 @@ Reddettikleri:
 
 | Mod | Ne zaman | Arayüzde |
 |---|---|---|
-| `yerel` | Bu kanıt için modelimizin daha önce yazdığı metin var (`data/yazilmis_metinler.json`, herkese açık) ya da `LLM_URL` tanımlı ve `X-Demo-Key` doğru (canlı yazar) | kendi modelimiz |
+| `yerel` | Modelimiz bağlıysa metni o anda yazar; bağlı değilse ya da meşgulse aynı kanıta daha önce yazdığı metin (`data/yazilmis_metinler.json`) yeniden denetlenip kullanılır. Anahtar gerekmez, ekranda hangisi olduğu yazar | kendi modelimiz |
 | `canli` | Yerel model yok ya da yazamadı; sunucuda API anahtarı var ve `X-Demo-Key` doğru | canlı |
 | `kayit` | Aynı istem için gerçek bir dil modeli koşusunun kaydı var | kayıttan |
 | `kural` | Diğer bütün durumlar | dil modeli yok |

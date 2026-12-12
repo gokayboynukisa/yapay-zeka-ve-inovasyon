@@ -38,6 +38,33 @@ Model portu dışarıya açılmaz; `llm` adlı iç ağda yalnızca `api` görür
 | `-c 4096 -np 2` | iki eşzamanlı istek, her biri 2.048 belirteç | en uzun istem yaklaşık 500, yanıt sınırı 450 belirteç |
 | `--reasoning off` | düşünme kapalı | model böyle eğitildi; açık kalırsa istem eğitimdekinden farklı olur. API her istekte `enable_thinking: false` da gönderir |
 
+## Site ve model ayrı makinelerdeyse: tünel
+
+Sunucuda ekran kartı yoksa model, ekran kartlı bir bilgisayarda çalışır ve siteye SSH tüneliyle bağlanır. Tünel sunucuda yalnızca bir unix soketi açar; ağda dinleyen port yoktur ve modelin bilgisayarına dışarıdan girilemez.
+
+Sunucudaki `.env` dosyasına bir kez eklenir:
+
+```
+COMPOSE_FILE=docker-compose.yml:deploy/llm/compose.tunel.yml
+LLM_SOKET_KLASORU=/srv/hackathon/llm
+```
+
+Modelin bilgisayarında (`hack`: SSH ayarındaki sunucu adı):
+
+```bash
+ssh hack 'mkdir -p -m 711 /srv/hackathon/llm && rm -f /srv/hackathon/llm/llm.sock'
+ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=5 -R /srv/hackathon/llm/llm.sock:127.0.0.1:8080 hack &
+ssh hack 'chmod 666 /srv/hackathon/llm/llm.sock'
+curl -s SITE_ADRESI/api/health      # "canli_yerel": true
+```
+
+| Durum | Site ne yapar? |
+|---|---|
+| Model bağlı | Metni model o anda yazar; anahtar gerekmez. Anahtarsız ziyaretçiler toplam dakikada 10 canlı koşu başlatabilir |
+| Aynı anda ikiden çok koşu | Sonraki ziyaretçi, modelin aynı kanıta daha önce yazdığı metni görür; sunum anahtarlı koşu sıraya girer |
+| Tünel ya da model kapalı | En çok 1 saniye beklenir, sonra daha önce yazılmış metin kullanılır; ekranda nedeni yazar |
+| Yazarken koparsa | 15 saniye sessizlikten sonra hazır metne geçilir |
+
 ## Sahnede: M4 ya da RTX 5060
 
 Yedek olarak model sunum yapılan bilgisayarda da çalışır. llama.cpp sürümünü [yayın sayfasından](https://github.com/ggml-org/llama.cpp/releases) indirin (Mac: `macos-arm64`, Windows: `win-cuda` ve yanındaki `cudart` paketi). İki makinede de komut aynıdır:
@@ -77,6 +104,8 @@ Bir koşuda iki çağrı vardır: yönlendirme (yaklaşık 80 belirteç okur, 40
 | Değişken | Varsayılan | Anlamı |
 |---|---|---|
 | `LLM_URL` | boş: yerel model kullanılmaz | Sunucu adresi, ör. `http://127.0.0.1:8080/v1`; compose bunu `http://llm:8080/v1` yapar |
+| `LLM_SOKET` | boş | Adres yerine unix soketi; `compose.tunel.yml` verir |
+| `CEVAP_GOREVI` | `0` | `1` ise model, iş emrinden önce sorunun kendisini de cevaplar (Görev 3). Yalnızca bu görevle eğitilmiş modelde açılır |
 | `YEREL_TIMEOUT_S` | `75` | Yerel koşunun toplam süresi (saniye): yönlendirme, araçlar, en çok iki taslak |
 | `LLM_MODEL` | `SifirKacak-4B` | `--alias` ile aynı ad |
 | `LLM_GRAMER` | `1` | Yanıt biçimini GBNF ile zorlar. llama.cpp dışındaki sunucuda `0` |

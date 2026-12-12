@@ -24,7 +24,9 @@ EN_COK_KARAKTER = 20_000
 EN_COK_REF = 200
 EN_COK_KALEM = 100
 SAATTE_MODEL = 60  # anahtar sızsa bile fatura ve sunucu yükü sınırlı kalır; dolunca koşu kayıt ya da kural moduyla sürer
+DAKIKADA_CANLI = 10  # anahtarsız ziyaretçilerin toplam canlı yazımı; dolunca daha önce yazılmış metinler kullanılır
 _model_zamanlar: deque[float] = deque()
+_ziyaretci_zamanlar: deque[float] = deque()
 _istekler: dict[str, deque[float]] = defaultdict(deque)
 
 
@@ -44,17 +46,20 @@ def _anahtar_dogru(anahtar: str | None) -> bool:
     return bool(DEMO_KEY) and hmac.compare_digest((anahtar or "").encode(), DEMO_KEY.encode())
 
 
-def _model_izinli(anahtar: str | None) -> bool:
-    """Dil modeli sunum anahtarı ister. Son bir saatteki koşu sayısı sınırın altındaysa yeni koşuyu sayar ve izin verir."""
-    if not (HAS_YEREL or HAS_LLM) or not _anahtar_dogru(anahtar):
-        return False
+def _kotada(zamanlar: deque[float], sure_s: float, en_cok: int) -> bool:
+    """Son sure_s saniyedeki koşu sayısı sınırın altındaysa yeni koşuyu sayar ve izin verir."""
     simdi = time.monotonic()
-    while _model_zamanlar and simdi - _model_zamanlar[0] > 3600:
-        _model_zamanlar.popleft()
-    if len(_model_zamanlar) >= SAATTE_MODEL:
+    while zamanlar and simdi - zamanlar[0] > sure_s:
+        zamanlar.popleft()
+    if len(zamanlar) >= en_cok:
         return False
-    _model_zamanlar.append(simdi)
+    zamanlar.append(simdi)
     return True
+
+
+def _model_izinli(anahtar: str | None) -> bool:
+    """Sunum anahtarı: Claude yedeğini açar ve kendi modelimizde öncelik verir."""
+    return (HAS_YEREL or HAS_LLM) and _anahtar_dogru(anahtar) and _kotada(_model_zamanlar, 3600, SAATTE_MODEL)
 
 
 def _kosu(kosu_id: str) -> Kosu:
@@ -81,10 +86,11 @@ async def baslat(istek: AgentRunRequest, request: Request,
     if not _ayrintili_saha_mi(istek.site_id):
         raise HTTPException(404, "Bu saha için ayrıntılı kanıt yok.")
     izin = _model_izinli(x_demo_key)
-    # Modelimizin daha önce yazdığı metinler herkese açıktır; canlı yazdırmak sunum anahtarı ister.
-    mod = mod_sec(istek.prompt, istek.site_id, yerel=bool(onbellek.metinler) or (izin and HAS_YEREL), canli=izin and HAS_LLM)
+    # Kendi modelimiz herkese açıktır: bağlıysa canlı yazar, değilse daha önce yazdığı metin kullanılır.
+    mod = mod_sec(istek.prompt, istek.site_id, yerel=HAS_YEREL or bool(onbellek.metinler), canli=izin and HAS_LLM)
     kosu = Kosu(istek.prompt.strip(), istek.site_id, mod)
-    kosu.model_izinli = izin and HAS_YEREL
+    kosu.oncelikli = izin
+    kosu.model_izinli = HAS_YEREL and (izin or _kotada(_ziyaretci_zamanlar, 60, DAKIKADA_CANLI))
     depo.ekle(kosu)
     gorev = asyncio.create_task(yurut(kosu, canli_yedek=izin and HAS_LLM))
     _gorevler.add(gorev)  # referans tutulmazsa görev yarıda toplanabilir

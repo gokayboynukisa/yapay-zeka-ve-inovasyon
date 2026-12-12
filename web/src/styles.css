@@ -270,6 +270,10 @@ textarea, .anahtar input { width: 100%; padding: 0.7rem 0.8rem; background: #fff
 .denetim-ret ul { margin-top: 0.3rem; font-weight: 500; }
 .kagit { position: relative; padding: clamp(1.1rem, 2.6vw, 2.6rem); background: #fff; border: 1px solid var(--murekkep); box-shadow: 0 10px 24px -14px rgb(22 33 31 / 0.5); }
 .kagit-bos p { max-width: 34rem; text-align: left; }
+.soru-cevabi { margin-bottom: 0.9rem; padding: 0.9rem 1.2rem; background: #fff; border: 2px solid var(--murekkep); }
+.soru-cevabi h3 { margin: 0 0 0.3rem; font: 600 1.15rem var(--dar); color: var(--murekkep-2); }
+.soru-cevabi p { max-width: 42rem; font-size: 1.1rem; }
+.kagit-bos .soru-cevabi { margin: 0; color: var(--murekkep); }
 .kagit-bos { display: grid; place-items: center; min-height: 26rem; background: none; border: 3px dashed var(--murekkep-2); box-shadow: none; color: var(--murekkep-2); font-size: 1.1rem; }
 .kagit-ust { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-bottom: 1rem; border-bottom: 3px double var(--murekkep); }
 .kagit-tur { font-weight: 600; color: var(--murekkep-2); }

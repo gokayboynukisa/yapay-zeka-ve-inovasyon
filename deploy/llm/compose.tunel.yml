@@ -1,0 +1,14 @@
+# Model başka bir bilgisayarda (ör. ekran kartlı Mac) çalışır, site ona SSH tüneliyle ulaşır. Sunucu .env dosyasında:
+#   COMPOSE_FILE=docker-compose.yml:deploy/llm/compose.tunel.yml
+#   LLM_SOKET_KLASORU=/srv/hackathon/llm
+# Tünel bu klasörde llm.sock adlı bir unix soketi açar; ağda hiçbir port açılmaz. Klasör bağlanır, dosya değil:
+# tünel kopup yeniden kurulunca soket yenilenir. Tünel kapalıyken site, modelin daha önce yazdığı metinlerle çalışır.
+services:
+  api:
+    environment:
+      LLM_SOKET: /model/llm.sock
+    volumes:
+      - type: bind
+        source: ${LLM_SOKET_KLASORU:?.env dosyasına tünel soketinin durduğu klasörü yazın}
+        target: /model
+        read_only: true

@@ -51,6 +51,7 @@ def yaz(gguf_sha: str) -> None:
 
 async def kos(saha: str, istem: str, istemci) -> str:
     kosu = Kosu(istem, saha, "yerel")
+    kosu.once_hazir = True
     try:
         await yerel_kosu(kosu, istemci)
         return "yazıldı"

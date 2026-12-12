@@ -1,7 +1,8 @@
 """Yerel, ince ayarlı dil modeliyle koşu. Biçimler: egitim/dil/SOZLESME.md
 
-Model iki küçük iş yapar: isteği yönlendirir ve iş emrinin cümlelerini yazar. Araçları çağırmak, rakamları
-yerine koymak ve kuralları uygulamak kodun işidir. Yanıt düzelmezse KosuHatasi yükselir, koşu yedek moda geçer; konu dışı istekte KapsamDisi yükselir, geçmez.
+Model küçük işler yapar: belirsiz isteği yönlendirir, iş emrinin cümlelerini yazar ve (CEVAP_GOREVI açıksa) soruyu cevaplar. Araçları çağırmak, rakamları
+yerine koymak ve kuralları uygulamak kodun işidir. Model bağlıysa canlı yazar; bağlı değilse ya da meşgulse bu kanıt için
+daha önce yazdığı metin kullanılır (onbellek.py). Yanıt düzelmezse KosuHatasi yükselir, koşu yedek moda geçer; konu dışı istekte KapsamDisi yükselir, geçmez.
 """
 from __future__ import annotations
 
@@ -10,14 +11,16 @@ import json
 import logging
 import os
 import re
-from collections.abc import Callable
+import time
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from typing import Any, Literal
 
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from . import cumle_denetimi, istek, onbellek
-from ..config import LLM_MODEL, LLM_URL
+from ..config import CEVAP_GOREVI, LLM_MODEL, LLM_SOKET, LLM_URL
 from .araclar import VARSAYILAN_BUTCE_TL
 from .kanit_listesi import TANIK_DURUMU, Kanit, doldur, kanit_listesi, kisa_saha, yer_tutucular
 from .kosu import BosPlan, KapsamDisi, Kosu, KosuHatasi
@@ -26,7 +29,11 @@ from .sayilar import tr_para, yaziyla_yazilmis
 LLM_GRAMER = os.getenv("LLM_GRAMER", "1") == "1"  # llama.cpp'ye özgü; başka sunucuda 0 yapılır
 YONLENDIR_S = float(os.getenv("LLM_YONLENDIR_S", "30"))
 YAZ_S = float(os.getenv("LLM_YAZ_S", "75"))
+CEVAP_S = float(os.getenv("LLM_CEVAP_S", "25"))
+SESSIZLIK_S = 15  # model bu kadar süre tek belirteç göndermezse bağlantı kopmuş sayılır
 DENEME = 2
+EN_COK_CANLI = 2  # aynı anda canlı yazılan koşu; llama-server'ın yuva sayısı (-np 2)
+DURUM_S = 5  # modelin açık olup olmadığı bu kadar süre yeniden sorulmaz
 
 SISTEM = ("Sen SIFIR KAÇAK iş emri asistanısın. Yalnızca verilen kanıtları kullanır, rakam yazmaz, "
           "istenen biçimde yanıt verirsin.")
@@ -34,6 +41,7 @@ KAPSAM_DISI = ("Bu istek düzenli depolama sahalarındaki metan kaybıyla ilgili
                "Seçili sahanın kanıtını değerlendirmemi ya da bütçenize göre iş emri taslağı yazmamı isteyebilirsiniz.")
 ETIKETLER = (("BAŞLIK", "Başlık"), ("ÖZET", "Özet"), ("GEREKÇE", "Gerekçe"))  # (yanıttaki, ekrandaki)
 EN_AZ_SATIR, EN_COK_SATIR = 4, 7  # başlık + özet + 2–5 gerekçe
+EN_COK_CUMLE = 3  # sorunun cevabı
 log = logging.getLogger(__name__)
 IS_ADI = {"yakalama": "yakalama iş emri", "olcum": "ölçüm iş emri"}
 
@@ -62,10 +70,10 @@ sorgu ::= "null" | "\"" [^"\\\x00-\x1F]{3,120} "\""
 '''.strip()
 
 
-def yaz_grameri(kanit_sayisi: int) -> str:
+def _metin_grameri(kok: str, kanit_sayisi: int) -> str:
     numaralar = " | ".join(f'"{n}"' for n in range(1, kanit_sayisi + 1))
     return "\n".join([
-        r'root ::= "BAŞLIK: " harf+ "\nÖZET: " metin ("\nGEREKÇE: " metin){2,5}',
+        f"root ::= {kok}",
         r'metin ::= harf+ ("{K" no "}" ayrac harf*)*',  # yer tutucudan sonra ek gelemez
         r'harf ::= [ -/:-z|~ -ɏ‐-…₂₄]',  # Latin harfleri ve noktalama; 0-9 ve {} yok
         r'ayrac ::= [ .,;:)]',
@@ -73,12 +81,29 @@ def yaz_grameri(kanit_sayisi: int) -> str:
     ])
 
 
+def yaz_grameri(kanit_sayisi: int) -> str:
+    return _metin_grameri(r'"BAŞLIK: " harf+ "\nÖZET: " metin ("\nGEREKÇE: " metin){2,5}', kanit_sayisi)
+
+
+def cevap_grameri(kanit_sayisi: int) -> str:
+    return _metin_grameri('"CEVAP: " metin', kanit_sayisi)
+
+
 # --- modele giden mesajlar -------------------------------------------------------------------------------
 
-def yonlendir_mesaji(kanit: dict, istem: str) -> str:
+def _saha_satiri(kanit: dict) -> str:
     durum = {w["key"]: TANIK_DURUMU[w["status"]] for w in kanit["witnesses"]}
-    return (f"GÖREV: yönlendir\nSAHA: {kisa_saha(kanit['saha'])} | sayaç: {durum['sayac']} | uydu: {durum['uydu']} | "
-            f"model: {durum['model']}\nİSTEK: {' '.join(istem.split())}")
+    return f"SAHA: {kisa_saha(kanit['saha'])} | sayaç: {durum['sayac']} | uydu: {durum['uydu']} | model: {durum['model']}"
+
+
+def yonlendir_mesaji(kanit: dict, istem: str) -> str:
+    return f"GÖREV: yönlendir\n{_saha_satiri(kanit)}\nİSTEK: {' '.join(istem.split())}"
+
+
+def cevap_mesaji(kanit: dict, istem: str, kanitlar: list[Kanit]) -> str:
+    """Görev 3. Konu dışı istekte araçlar çalışmaz; liste o zaman yalnızca saha kanıtının satırlarıdır."""
+    return "\n".join(["GÖREV: soruyu cevapla", _saha_satiri(kanit), "KANITLAR:", *(k.satir for k in kanitlar),
+                      f"SORU: {' '.join(istem.split())}"])
 
 
 def yaz_mesaji(tip: str, saha: str, kanitlar: list[Kanit]) -> str:
@@ -94,6 +119,41 @@ def karar_coz(yanit: str) -> Karar:
     except ValidationError as e:
         alanlar = ", ".join(sorted({str(h["loc"][0]) for h in e.errors() if h["loc"]}))
         raise YanitHatasi(f"JSON sözleşmeye uymuyor ({alanlar or 'okunamadı'})") from None
+
+
+def metni_denetle(metin: str, tip: str, kanit: cumle_denetimi.Kanit, baslik: bool = False) -> None:
+    """Rakam, yer tutucu ve kanıtla çelişki denetimi; ilk sorunda YanitHatasi. kanit: {"K1": (etiket, değer)}"""
+    numaralar = yer_tutucular(metin)
+    duz = re.sub(r"\{K\d+\}", "", metin)
+    if not duz.strip(" .,"):
+        raise YanitHatasi("boş satır var")
+    if re.search(r"\d", duz):
+        raise YanitHatasi("metinde rakam var; rakam yerine yer tutucu yazılır")
+    if re.search(r"[{}]", duz) or (baslik and numaralar):
+        raise YanitHatasi("yer tutucu yanlış yerde ya da bozuk")
+    if yok := {n for n in numaralar if f"K{n}" not in kanit}:
+        raise YanitHatasi(f"K{min(yok)} kanıt listesinde yok")
+    if re.search(r"\}['’\w]", metin):
+        raise YanitHatasi("yer tutucuya ek getirilmiş")
+    if yazi := yaziyla_yazilmis(duz):
+        raise YanitHatasi(f"miktar yazıyla yazılmış: {yazi[0]}")
+    if tip == "olcum" and re.search(cumle_denetimi.PARA, metin):
+        raise YanitHatasi("ölçüm iş emrinde para tutarından söz edilmez")
+    for cumle in cumle_denetimi.cumleler(metin):
+        if sorunlar := cumle_denetimi.cumle_sorunlari(cumle, kanit) + cumle_denetimi.anlam_sorunlari(cumle, kanit):
+            raise YanitHatasi(sorunlar[0])
+
+
+def cevap_coz(yanit: str, tip: str, kanitlar: list[Kanit]) -> dict:
+    """Görev 3 yanıtı: tek satır "CEVAP: ...", en çok üç cümle. {'text', 'refs'} döner."""
+    yanit = yanit.strip()
+    if not yanit.startswith("CEVAP: ") or "\n" in yanit:
+        raise YanitHatasi("yanıt tek satırlık 'CEVAP: ' biçiminde değil")
+    metin = yanit.removeprefix("CEVAP: ").strip()
+    if len(cumle_denetimi.cumleler(metin)) > EN_COK_CUMLE:
+        raise YanitHatasi("cevap üç cümleyi geçiyor")
+    metni_denetle(metin, tip, {f"K{k.no}": (k.etiket, k.deger) for k in kanitlar})
+    return doldur(metin, kanitlar)
 
 
 class Taslak:
@@ -113,31 +173,10 @@ class Taslak:
         if not ham.startswith(f"{etiket}: "):
             raise YanitHatasi(f"{no + 1}. satır '{etiket}: ' ile başlamıyor")
         metin = ham.removeprefix(f"{etiket}: ").strip()
-        self._denetle(metin, baslik=no == 0)
+        metni_denetle(metin, self.tip, self.kanit, baslik=no == 0)
         self.ham.append(metin)
         self.satirlar.append(doldur(metin, self.kanitlar))
         return f"{ekranda}: {self.satirlar[-1]['text']}"
-
-    def _denetle(self, metin: str, baslik: bool) -> None:
-        numaralar = yer_tutucular(metin)
-        duz = re.sub(r"\{K\d+\}", "", metin)
-        if not duz.strip(" .,"):
-            raise YanitHatasi("boş satır var")
-        if re.search(r"\d", duz):
-            raise YanitHatasi("metinde rakam var; rakam yerine yer tutucu yazılır")
-        if re.search(r"[{}]", duz) or (baslik and numaralar):
-            raise YanitHatasi("yer tutucu yanlış yerde ya da bozuk")
-        if yok := set(numaralar) - {k.no for k in self.kanitlar}:
-            raise YanitHatasi(f"K{min(yok)} kanıt listesinde yok")
-        if re.search(r"\}['’\w]", metin):
-            raise YanitHatasi("yer tutucuya ek getirilmiş")
-        if yazi := yaziyla_yazilmis(duz):
-            raise YanitHatasi(f"miktar yazıyla yazılmış: {yazi[0]}")
-        if self.tip == "olcum" and re.search(cumle_denetimi.PARA, metin):
-            raise YanitHatasi("ölçüm iş emrinde para tutarından söz edilmez")
-        for cumle in cumle_denetimi.cumleler(metin):
-            if sorunlar := cumle_denetimi.cumle_sorunlari(cumle, self.kanit) + cumle_denetimi.anlam_sorunlari(cumle, self.kanit):
-                raise YanitHatasi(sorunlar[0])
 
     def bitir(self) -> dict[str, Any]:
         """is_emri_gonder aracının girdisi."""
@@ -155,14 +194,53 @@ class Taslak:
 
 def istemci_olustur() -> httpx.AsyncClient:
     # trust_env=False: yerel adres, ortamdaki vekil sunucu ayarına takılmasın
-    return httpx.AsyncClient(base_url=LLM_URL, timeout=httpx.Timeout(None, connect=3), trust_env=False)
+    return httpx.AsyncClient(base_url=LLM_URL, timeout=httpx.Timeout(None, connect=1, read=SESSIZLIK_S), trust_env=False,
+                             transport=httpx.AsyncHTTPTransport(uds=LLM_SOKET) if LLM_SOKET else None)
+
+
+_durum = (float("-inf"), False)  # (ne zaman soruldu, açık mı)
+_canli = 0
+
+
+async def model_acik() -> bool:
+    """Model sunucusu şu an yanıt veriyor mu? En çok 1 saniye beklenir, sonuç DURUM_S saniye hatırlanır."""
+    global _durum
+    if not LLM_URL:
+        return False
+    if time.monotonic() - _durum[0] > DURUM_S:
+        try:
+            async with asyncio.timeout(1), istemci_olustur() as istemci:
+                acik = (await istemci.get("models")).status_code == 200
+        except (TimeoutError, httpx.HTTPError):
+            acik = False
+        _durum = (time.monotonic(), acik)
+    return _durum[1]
+
+
+async def _canli_engeli(kosu: Kosu) -> str:
+    """Bu koşu modele canlı yazdıramıyorsa nedeni, yazdırabiliyorsa boş."""
+    if not await model_acik():
+        return "Modelimiz şu an bağlı değil"
+    if not kosu.model_izinli:
+        return "Canlı yazım sınırı doldu"
+    return "Modelimiz şu an başka koşularla meşgul" if _canli >= EN_COK_CANLI and not kosu.oncelikli else ""
+
+
+@contextmanager
+def _canli_yuva() -> Iterator[None]:
+    global _canli
+    _canli += 1
+    try:
+        yield
+    finally:
+        _canli -= 1
 
 
 async def _sor(istemci: httpx.AsyncClient | None, mesaj: str, *, gramer: str, en_cok: int, sure: float, deneme: int,
                satir: Callable[[str], None] | None = None) -> str:
     """Tek akışlı istek; ikinci denemede istem aynı kalır, yalnızca sıcaklık artar. Tamamlanan her satır geldiği anda 'satir' işlevine verilir."""
     if istemci is None:
-        raise KosuHatasi("Modelimiz bu kanıt için henüz metin yazmadı ve şu an canlı yazamıyor.")
+        raise KosuHatasi("Modelimiz şu an bağlı değil.")
     govde: dict[str, Any] = {
         "model": LLM_MODEL, "stream": True, "max_tokens": en_cok,
         "temperature": 0 if deneme == 0 else 0.5, "seed": deneme,  # aynı yanıtı yinelemesin
@@ -171,6 +249,7 @@ async def _sor(istemci: httpx.AsyncClient | None, mesaj: str, *, gramer: str, en
     }
     if LLM_GRAMER:
         govde["grammar"] = gramer
+    global _durum
     tam, bekleyen, bitis = "", "", None
     try:
         async with asyncio.timeout(sure), istemci.stream("POST", "chat/completions", json=govde) as yanit:
@@ -191,8 +270,10 @@ async def _sor(istemci: httpx.AsyncClient | None, mesaj: str, *, gramer: str, en
                     if biten.strip():
                         satir(biten.strip())
     except (TimeoutError, httpx.TimeoutException):
+        _durum = (time.monotonic(), False)  # sonraki koşular bekletilmez
         raise KosuHatasi("Yerel dil modeli süre sınırında yanıt vermedi.") from None
     except (httpx.HTTPError, ValueError):
+        _durum = (time.monotonic(), False)
         raise KosuHatasi("Yerel dil modeline ulaşılamadı ya da yanıtı okunamadı.") from None
     if bitis == "length":
         raise YanitHatasi("yanıt uzunluk sınırında kesildi")
@@ -262,23 +343,10 @@ async def _teslim(kosu: Kosu, taslak: Taslak) -> str:
     return "; ".join(s["problem"].rstrip(".") for s in cikti.get("sorunlar", [])[:2]) or cikti["hata"].rstrip(".")
 
 
-async def _yaz(kosu: Kosu, istemci: httpx.AsyncClient, tip: str, saha: str) -> None:
-    kanitlar = kanit_listesi(kosu.ciktilar, tip)
-    mesaj, neden = yaz_mesaji(tip, saha, kanitlar), ""
-    if hazir := onbellek.bul(mesaj):
-        kosu.yay("progress", hazir=True, text="Modelimiz bu kanıt için metni daha önce yazdı; rakamlar şimdi yerleştirilip denetleniyor.")
-        taslak = Taslak(tip, kanitlar)
-        try:
-            for satir in hazir.splitlines():
-                kosu.yay("progress", text=taslak.ekle(satir))
-            if not (neden := await _teslim(kosu, taslak)):
-                return
-        except YanitHatasi as e:
-            neden = str(e)
-        log.warning("Yazılmış metin bugünkü denetimden geçmedi: %s", neden)
-        if istemci is None:
-            raise KosuHatasi(f"Modelimizin daha önce yazdığı metin bugünkü denetimden geçmedi: {neden}.")
-    for deneme in range(1 if neden else 0, DENEME):  # reddedilen hazır metin ilk deneme sayılır
+async def _canli_yaz(kosu: Kosu, istemci: httpx.AsyncClient, tip: str, kanitlar: list[Kanit], mesaj: str) -> str:
+    """Modele yazdırır. Kabul edilirse boş, iki deneme de reddedilirse son nedeni döner."""
+    neden = ""
+    for deneme in range(DENEME):
         if neden:
             kosu.yay("progress", text=f"Taslak yeniden yazılıyor: {neden}.")
         taslak = Taslak(tip, kanitlar)
@@ -290,25 +358,80 @@ async def _yaz(kosu: Kosu, istemci: httpx.AsyncClient, tip: str, saha: str) -> N
             neden = str(e)
         if not neden:
             onbellek.ekle(mesaj, "\n".join(s.strip() for s in metin.splitlines() if s.strip()))
-            return
-    raise KosuHatasi(f"Yerel dil modelinin taslağı iki kez reddedildi: {neden}.")
+            return ""
+    return neden
+
+
+async def _yaz(kosu: Kosu, istemci: httpx.AsyncClient | None, tip: str, saha: str) -> None:
+    """Model bağlıysa canlı yazar; değilse ya da yazamazsa aynı kanıta daha önce yazdığı metin yeniden denetlenip kullanılır."""
+    kanitlar = kanit_listesi(kosu.ciktilar, tip)
+    mesaj = yaz_mesaji(tip, saha, kanitlar)
+    hazir, neden = onbellek.bul(mesaj), kosu.hazir_nedeni
+    if istemci and not (hazir and kosu.once_hazir):
+        try:
+            if not (neden := await _canli_yaz(kosu, istemci, tip, kanitlar, mesaj)):
+                return
+            neden = f"Yerel dil modelinin taslağı iki kez reddedildi: {neden}"
+        except KosuHatasi as e:
+            neden = str(e).rstrip(".")
+        if not hazir:
+            raise KosuHatasi(f"{neden}.")
+    if not hazir:
+        raise KosuHatasi(f"{neden or 'Modelimiz şu an canlı yazamıyor'}; bu kanıt için daha önce yazdığı bir metin de yok.")
+    kosu.yay("progress", hazir=True, text=(f"{neden}. " if neden else "") + "Modelimiz bu kanıt için metni daha önce yazdı; "
+             "rakamlar şimdi yerleştirilip denetleniyor.")
+    taslak = Taslak(tip, kanitlar)
+    try:
+        for satir in hazir.splitlines():
+            kosu.yay("progress", text=taslak.ekle(satir))
+        neden = await _teslim(kosu, taslak)
+    except YanitHatasi as e:
+        neden = str(e)
+    if neden:
+        raise KosuHatasi(f"Modelimizin daha önce yazdığı metin bugünkü denetimden geçmedi: {neden}.")
+
+
+async def _cevapla(kosu: Kosu, istemci: httpx.AsyncClient | None, kanit: dict, tip: str) -> dict | None:
+    """Görev 3: sorunun kendisine kısa cevap. Model bağlı değilse ya da cevap denetimden geçmezse None; iş emri bundan etkilenmez."""
+    if not (CEVAP_GOREVI and istemci):
+        return None
+    kanitlar = kanit_listesi(kosu.ciktilar, tip)
+    try:
+        yanit = await _sor(istemci, cevap_mesaji(kanit, kosu.istem, kanitlar), gramer=cevap_grameri(len(kanitlar)),
+                           en_cok=220, sure=CEVAP_S, deneme=0)
+        return cevap_coz(yanit, tip, kanitlar)
+    except (YanitHatasi, KosuHatasi) as e:
+        log.warning("Soruya cevap yazılamadı: %s", e)
+        return None
+
+
+async def _geri_cevir(kosu: Kosu, istemci: httpx.AsyncClient | None, kanit: dict | None, metin: str) -> None:
+    """Konu dışı istek. Açıklamayı model yazar; yazamazsa ya da denetimden geçmezse kodun metni gösterilir."""
+    if CEVAP_GOREVI and istemci:
+        kanit = kanit or await _arac(kosu, "saha_kaniti")
+        if cevap := await _cevapla(kosu, istemci, kanit, _tip(kanit)):
+            raise KapsamDisi(cevap["text"], modelden=True)
+    raise KapsamDisi(metin)
 
 
 async def yerel_kosu(kosu: Kosu, istemci: httpx.AsyncClient | None = None) -> None:
-    """Kanıt -> yönlendirme -> araçlar -> yazım -> doğrulayıcı. Model sunucusu yoksa yalnızca daha önce yazılmış metinlerle çalışır."""
-    if istemci is None and LLM_URL and kosu.model_izinli:
-        async with istemci_olustur() as yeni:
-            return await yerel_kosu(kosu, yeni)
+    """Kanıt -> yönlendirme -> araçlar -> cevap -> yazım -> doğrulayıcı. istemci: testlerin ve betiklerin bağlantısı."""
+    if istemci is None and LLM_URL:
+        if not (engel := await _canli_engeli(kosu)):
+            with _canli_yuva():
+                async with istemci_olustur() as yeni:
+                    return await yerel_kosu(kosu, yeni)
+        kosu.hazir_nedeni = engel
 
     if aciklama := istek.baska_tesis(kosu.istem) or istek.baska_saha(kosu.istem, kosu.saha_id):
-        raise KapsamDisi(aciklama)
+        await _geri_cevir(kosu, istemci, None, aciklama)
     kanit = await _arac(kosu, "saha_kaniti")
     # Model tek başına karar vermez: ilgili isteği geri çevirebiliyor, kısa ve ilgisiz soruyu da kaçırabiliyor.
     if istek.konu(kosu.istem, kosu.saha_id) == "disi":
-        raise KapsamDisi(KAPSAM_DISI)
+        await _geri_cevir(kosu, istemci, kanit, KAPSAM_DISI)
     karar = await _yonlendir(kosu, istemci, kanit)
     if karar.is_ == "kapsam_disi":
-        raise KapsamDisi(KAPSAM_DISI)
+        await _geri_cevir(kosu, istemci, kanit, KAPSAM_DISI)
     kosu.konu_ici = True
     tip = _tip_sec(kosu, karar, kanit)
     if tip == "yakalama":
@@ -319,4 +442,6 @@ async def yerel_kosu(kosu: Kosu, istemci: httpx.AsyncClient | None = None) -> No
     else:
         await _arac(kosu, "olcum_planla")
         await _arac(kosu, "belge_ara", sorgu=karar.belge_sorgusu or f"{kanit['il']} il geneli atık miktarı ton/ay")
+    if cevap := await _cevapla(kosu, istemci, kanit, tip):
+        kosu.yay("answer", answer=cevap)
     await _yaz(kosu, istemci, tip, kanit["saha"])

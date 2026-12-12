@@ -72,12 +72,12 @@ Maliyet kalemleri ve toplamlar modelin metninden alınmaz. Sunucu bunları müda
 
 | Mod | Ne zaman? | Ne yapar? |
 |---|---|---|
-| `yerel` | Modelimizin bu kanıt için daha önce yazdığı metin var ya da `LLM_URL` tanımlı ve `X-Demo-Key` geçerli | Araçları kod sabit sırayla çağırır; metni kendi ince ayarlı modelimiz yazar. Hazır metin yalnızca kanıtın tamamı aynıysa kullanılır ve her koşuda yeniden denetlenir |
+| `yerel` | Modelimiz bağlı (canlı yazar) ya da bu kanıt için daha önce yazdığı metin var | Araçları kod sabit sırayla çağırır; metni kendi ince ayarlı modelimiz yazar. Hazır metin yalnızca kanıtın tamamı aynıysa kullanılır ve her koşuda yeniden denetlenir |
 | `canli` | Yerel model yok ya da yazamadı; API anahtarı ve geçerli başlık var | Claude araçları kendisi seçer |
 | `kayit` | Dil modeli çalışmıyor, uygun kayıt var | Önceki gerçek bir koşuyu oynatır |
 | `kural` | Kayıt da yok | Aynı araçları sabit sırayla çağırır, dil modeli kullanmaz |
 
-Bir dil modeli süre sınırını aşarsa ya da hata verirse aynı sırayla yedeğe geçilir. Arayüz modu her zaman gösterir; kayıt canlı gibi sunulmaz. `X-Demo-Key` şartı, herkese açık adresten dil modeli kredisinin ve sunucu gücünün harcanmasını önler.
+Bir dil modeli süre sınırını aşarsa ya da hata verirse aynı sırayla yedeğe geçilir. Arayüz modu her zaman gösterir; kayıt canlı gibi sunulmaz. Kendi modelimiz herkese açıktır; `X-Demo-Key` şartı yalnızca Claude yedeği içindir ve herkese açık adresten kredi harcanmasını önler.
 
 ## Neden böyle?
 
