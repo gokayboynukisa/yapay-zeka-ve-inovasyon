@@ -152,12 +152,15 @@ def mudahale_sec(saha_id: str, girdi: MudahaleSec, istem: str) -> dict:
     if abs(gereken - girdi.budget_tl) > 1:
         raise AracHatasi(f"{'İstemdeki bütçe' if istenen is not None else 'İstemde bütçe yok; varsayım'} {tr_para(gereken)}. "
                          f"Araç {tr_para(girdi.budget_tl)} ile çağrıldı; budget_tl={gereken:.0f} kullan.")
-    cikti = optimize.optimize(OptimizeRequest(site_id=saha_id, **girdi.model_dump())).model_dump()
+    talep = OptimizeRequest(site_id=saha_id, **girdi.model_dump())
+    plan = optimize.optimize(talep)
     butce = Num(id="girdi.butce", value=girdi.budget_tl, unit="TL", confidence="yuksek",
                 source="İstemdeki bütçe" if istenen is not None else "Varsayım: istemde bütçe yok")
-    return {**cikti, "butce": butce.model_dump(), "butce_varsayim": istenen is None}
+    return {**plan.model_dump(), "notlar": optimize.plan_notlari(talep) if plan.items else [],
+            "butce": butce.model_dump(), "butce_varsayim": istenen is None}
 
 
+_KOORDINAT_ADIMI = "Saha koordinatını işletmeciyle doğrulayın; ölçüm doğru alanda yapılsın."
 _ADIMLAR = {
     "sayac": "Tesis işletmecisinden gaz toplama, yakma bacası ve varsa motor sayaç kayıtlarını isteyin: "
              "debi, metan oranı ve çalışma saati. Kayıt yoksa debi ölçer takılmasını planlayın.",
@@ -169,7 +172,9 @@ _ADIMLAR = {
 
 
 def olcum_planla(saha_id: str, bugun: date | None = None) -> dict:
+    from .. import evidence
     d = _saha(saha_id)
+    konum_belirsiz = "location_note" in evidence.site_record(saha_id)
     eksikler = [w for w in d.witnesses if w.status != "ok"]
     kart = _kart().get(saha_id, {})
     degerler = []
@@ -183,7 +188,7 @@ def olcum_planla(saha_id: str, bugun: date | None = None) -> dict:
                          source=f"IPCC Tier 1 denge yaklaşımı, {ad} uç") for uc, ad in (("alt", "alt"), ("ust", "üst"))]
     cikti: dict[str, Any] = {
         "eksik_taniklar": [{"tanik": w.title, "durum": w.status} for w in eksikler],
-        "adimlar": [_ADIMLAR[w.key] for w in eksikler],
+        "adimlar": [*([_KOORDINAT_ADIMI] if konum_belirsiz else []), *(_ADIMLAR[w.key] for w in eksikler)],
         "model_degerleri": {n.id.removeprefix("model."): n.model_dump() for n in degerler},
         "not": "Modeller birbirinden uzak sonuç veriyor; hiçbiri ölçüm değildir.",
     }

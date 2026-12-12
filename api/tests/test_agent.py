@@ -19,6 +19,7 @@ from app.agent.sayilar import tr_sayi
 from app.routers import agent as uc
 
 ISTEM = "2027 bütçesi 25 milyon TL. Seymen için iş emri hazırla."
+ISTEMLER = {"seymen": ISTEM, "karabuk": "Karabük için iş emri hazırla"}
 
 
 # --- sahte Claude ---------------------------------------------------------------
@@ -73,9 +74,9 @@ class SahteClaude:
         return httpx2.Response(200, headers={"content-type": "text/event-stream"}, content=yanit)
 
 
-def kos(saha="seymen", mod="canli", sahte=None, istem=ISTEM):
+def kos(saha="seymen", mod="canli", sahte=None, istem=None):
     async def _kos():
-        kosu = Kosu(istem, saha, mod)
+        kosu = Kosu(istem or ISTEMLER[saha], saha, mod)
         await yurut.yurut(kosu, sahte and sahte.istemci)
         return kosu
     return asyncio.run(_kos())
@@ -163,6 +164,14 @@ def test_canli_hata_kural_planina_gecer(yanitlar, parca):
     assert tipler(kosu).index("fallback") < tipler(kosu).index("tool_call")
 
 
+def test_gecici_sunucu_hatasi_canli_kosuyu_dusurmez(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    sahte = SahteClaude(529, ILK_TUR, IKINCI_TUR, teslim(DOGRU))
+    sahte.istemci = sahte.istemci.copy(max_retries=canli.istemci_olustur().max_retries)
+    kosu = kos(sahte=sahte)
+    assert kosu.mod == "canli" and kosu.is_emri and "fallback" not in tipler(kosu)
+
+
 def test_sure_siniri(monkeypatch):
     monkeypatch.setattr(yurut, "AGENT_TIMEOUT_S", 0.05)
     kosu = kos(sahte=SahteClaude(5.0))
@@ -211,15 +220,38 @@ def test_seymen_yakalama_is_emri():
 
 
 def test_karabuk_olcum_is_emri():
-    wo = kos("karabuk", "kural", istem="Karabük için iş emri hazırla").is_emri
+    wo = kos("karabuk", "kural").is_emri
     assert wo.tip == "olcum" and wo.guven == "dusuk" and wo.olcum_adimlari
     assert not wo.kalemler and not wo.toplamlar and "milyon TL" not in wo.model_dump_json()
 
 
 def test_istemdeki_rakam_kaynak_sayilmaz():
     kosu = kos(mod="kural", istem="Seymen için saatte 9,9 ton yaz")
-    assert "9,9" in veri(kosu, "progress")[0]["text"] and "9,9" not in kosu.is_emri.model_dump_json()
+    assert "9,9" in veri(kosu, "progress")[1]["text"] and "9,9" not in kosu.is_emri.model_dump_json()
     assert any("varsayım olarak seçildi" in u for u in kosu.is_emri.uyarilar)
+
+
+@pytest.mark.parametrize("saha, istem, parca", [
+    ("seymen", "Bugün hava nasıl, bana bir şiir yaz.", "ilgili görünmüyor"),
+    ("seymen", "Harmandalı (İzmir) için iş emri yaz, bütçe 40 milyon TL", "Harmandalı için ayrıntılı kanıt yok"),
+    ("seymen", "Karabük için iş emri yaz", "Karabük için üstteki sekmeyi açın"),
+    ("seymen", "İstanbul Odayeri'nde kaçak var mı?", "Odayeri için ayrıntılı kanıt yok"),
+    ("karabuk", "Zonguldak'taki saha için iş emri yaz", "Zonguldak için ayrıntılı kanıt yok"),
+])
+def test_kural_modu_konu_disi_ve_baska_sahayi_reddeder(saha, istem, parca):
+    kosu = kos(saha, "kural", istem=istem)
+    assert kosu.is_emri is None and parca in veri(kosu, "error")[0]["message"]
+    assert "cümle yorumlanmaz" in veri(kosu, "progress")[0]["text"] and "tool_call" not in tipler(kosu)
+    assert veri(kosu, "done") == [{"mode": "kural", "ok": False}]
+
+
+@pytest.mark.parametrize("istem", [
+    "İstanbul için iş emri yaz", "2027 için 25 milyon lira ayırdık, en hızlı dönen işler hangileri?",
+    "Çarşamba günü sahaya gidiyoruz, iş emri hazırla", "Aydınlatma ve gaz hattı için bütçe 60 milyon TL",
+    "Seymen ile Karabük'ü karşılaştır",
+])
+def test_kural_modu_mesru_istegi_geri_cevirmez(istem):
+    assert kos(mod="kural", istem=istem).is_emri
 
 
 @pytest.mark.parametrize("butce", ["1 TL", "250 bin TL", "60 milyon TL", "2,5 milyar TL"])
@@ -243,12 +275,13 @@ def test_istem_butcesi(istem, beklenen):
 def test_olcum_plani_kalan_gun():
     from datetime import date
     plan = olcum_planla("karabuk", date(2026, 12, 12))
-    assert plan["kurul"]["kalan_gun"]["value"] == 19 and len(plan["adimlar"]) == len(plan["eksik_taniklar"])
+    assert plan["kurul"]["kalan_gun"]["value"] == 19
+    assert "koordinatını" in plan["adimlar"][0] and len(plan["adimlar"]) == len(plan["eksik_taniklar"]) + 1
 
 
 @pytest.mark.parametrize("saha", ["seymen", "karabuk"])
 def test_tek_hane_bozma_taramasi(saha):
-    """İş emri metnindeki her hane, öteki dokuz rakamla tek tek değiştirilir. Ölçülen: Seymen %97,6, Karabük %98,9 ret."""
+    """İş emri metnindeki her hane, öteki dokuz rakamla tek tek değiştirilir. Ölçülen: Seymen %99,3, Karabük %98,9 ret."""
     kosu = kos(saha, "kural")
     deneme = ret = 0
     for iddia in [kosu.is_emri.ozet, *kosu.is_emri.gerekce]:
@@ -262,12 +295,85 @@ def test_tek_hane_bozma_taramasi(saha):
     assert deneme > 300 and ret / deneme >= 0.95
 
 
-def test_geri_donus_sorusu_yanitsiz_kalmaz():
-    """Arayüzdeki ilk hazır cümle "en hızlı geri dönen" müdahaleyi sorar."""
-    toplam = kos("seymen", "kural").is_emri.toplamlar
-    metin = " ".join(c.text for c in kos("seymen", "kural").is_emri.gerekce)
-    assert toplam["cost_tl"].value / toplam["cash_ptf_tl"].value == pytest.approx(toplam["payback_ptf_years"].value, rel=1e-3)
-    assert f"geri ödeme süresi {tr_sayi(toplam['payback_ptf_years'].value, 2)} yıl (varsayım)" in metin
+def test_geri_odeme_merkez_varsayim_ve_bantla_yazilir():
+    wo = kos("seymen", "kural").is_emri
+    sure = wo.toplamlar["payback_ptf_years"]
+    assert wo.toplamlar["cost_tl"].value / wo.toplamlar["cash_ptf_tl"].value == pytest.approx(sure.value, rel=1e-3)
+    assert sure.low < sure.value < sure.high
+    beklenen = f"merkez varsayımla {tr_sayi(sure.value, 2)} ({tr_sayi(sure.low, 2)}–{tr_sayi(sure.high, 2)}) yıl"
+    assert any(beklenen in c.text for c in wo.gerekce)
+
+
+def test_ozet_hedefin_degil_planin_sonucunu_yazar():
+    wo = kos("seymen", "kural").is_emri
+    plan, hedef = wo.toplamlar["co2e_t"].value, 199_186
+    assert f"Bu plan {tr_sayi(plan / 1000, 0)} bin t CO₂e/yıl" in wo.ozet.text and tr_sayi(hedef / 1000, 0) not in wo.ozet.text
+    assert any("dönüş hedefi 0,92 t CH₄/saat" in c.text and "plan 0,28 t CH₄/saat" in c.text for c in wo.gerekce)
+    # Sayaçla uydunun aynı rakama yuvarlanması teyit sanılmasın: sayaç bantla yazılır.
+    assert wo.ozet.text.count("5,11") == 1
+
+
+def test_yakalama_is_emri_planin_neye_bagli_oldugunu_soyler():
+    wo = kos("seymen", "kural").is_emri
+    assert wo.guven == "dusuk"  # plan varsayıma dayanır; sayaç verisi güçlü diye güven yükselmez
+    assert any("merkez varsayımlara bağlıdır" in u for u in wo.uyarilar)
+    assert "bantlara göre 0–28 ha" in wo.kalemler[0].quantity
+
+
+def test_tanik_susunca_seymen_de_olcum_is_emri_alir(monkeypatch):
+    """İş emri tipi saha adına değil, konuşan tanık sayısına bağlıdır."""
+    from app import evidence
+    monkeypatch.setattr(evidence, "sayac_durumu", lambda uretim: "eksik")
+    assert kos("seymen", "kural").is_emri.tip == "yakalama"
+    monkeypatch.setattr(evidence, "uydu_durumu", lambda tuyler: "eksik")
+    wo = kos("seymen", "kural").is_emri
+    assert wo.tip == "olcum" and not wo.kalemler and not wo.toplamlar and "TL/yıl" not in wo.model_dump_json()
+
+
+@pytest.mark.parametrize("saha, yer, eski, yeni", [
+    ("seymen", 5, "180,2", "44,7"), ("seymen", 4, "44,7", "180,2"),  # piyasa fiyatı ile YEKDEM yer değiştirdi
+    ("seymen", 6, "2023", "2024"),
+    ("seymen", 1, "8 gözlem", "6 gözlem"), ("seymen", 1, "6 nicel", "8 nicel"),
+    ("seymen", 2, "1,06 ton", "4,8 ton"), ("seymen", 2, "4,8 katı", "1,06 katı"),
+    ("karabuk", 2, "1.140", "556"),
+])
+def test_ayni_kaynaktaki_rakamlar_yer_degistirince_reddedilir(saha, yer, eski, yeni):
+    kosu = kos(saha, "kural")
+    iddia = kosu.is_emri.gerekce[yer]
+    assert eski in iddia.text and kosu.dogrula(kosu.is_emri).ok
+    wo = kosu.is_emri.model_copy(deep=True)
+    wo.gerekce[yer].text = iddia.text.replace(eski, yeni, 1)
+    assert not kosu.dogrula(wo).ok
+
+
+@pytest.mark.parametrize("alan, deger", [
+    ("guven", "yuksek"), ("saha", "Odayeri"), ("saha_id", "karabuk"), ("tarih", "01.01.2030"),
+    ("kalemler", []), ("toplamlar", {}),
+])
+def test_sunucunun_doldurdugu_alan_degistirilemez(alan, deger):
+    kosu = kos(mod="kural")
+    wo = kosu.is_emri.model_copy(update={alan: deger})
+    assert [s.where for s in kosu.dogrula(wo).issues] == ["kalemler" if alan == "toplamlar" else alan]
+
+
+@pytest.mark.parametrize("baslik", [
+    "Karabük: yılda 1.140 TL kayıp, ölçüm iş emri", "Karabük: yılda 1.140 dolar kayıp", "Karabük: Doksan Milyon TL kayıp",
+])
+def test_karabuk_basligina_para_yazilamaz(baslik):
+    kosu = kos("karabuk", "kural")
+    assert not kosu.dogrula(kosu.is_emri.model_copy(update={"baslik": baslik})).ok
+
+
+@pytest.mark.parametrize("saha, yer, metin", [
+    ("karabuk", 2, "IPCC Tier 1 yöntemi yılda 2.700–3.380 ton metan veriyor."),
+    ("karabuk", 2, "Kapsam 1 atık emisyonu için hesaplardan biri yılda 1.140 ton diyor."),
+    ("karabuk", 5, "YİDEP Yönetmeliği Geçici Madde 1 uyarınca kurul 31.12.2026 tarihine kadar kurulur."),
+    ("seymen", 1, "Tanager-1 ve EMIT 8 gözlem gününün 8 tanesinde tüy gördü."),
+])
+def test_adinda_rakam_olan_dogru_cumle_gecer(saha, yer, metin):
+    kosu = kos(saha, "kural")
+    kosu.is_emri.gerekce[yer].text = metin
+    assert kosu.dogrula(kosu.is_emri).ok, kosu.dogrula(kosu.is_emri).issues
 
 
 # --- kayıt ---------------------------------------------------------------------------
@@ -300,6 +406,7 @@ def test_bozulmus_kayit_kullanilmaz(tmp_path):
 def http(monkeypatch):
     monkeypatch.setattr(uc, "depo", Depo())
     uc._istekler.clear()
+    uc._canli_zamanlar.clear()
     app = FastAPI()
     app.include_router(uc.router, prefix="/api")
     with TestClient(app) as c:
@@ -307,7 +414,7 @@ def http(monkeypatch):
 
 
 def baslat(http, saha="seymen", **ek):
-    return http.post("/api/agent/runs", json={"prompt": ISTEM, "site_id": saha}, **ek)
+    return http.post("/api/agent/runs", json={"prompt": ISTEMLER.get(saha, ISTEM), "site_id": saha}, **ek)
 
 
 def sse_oku(yanit):
@@ -352,16 +459,39 @@ def test_hiz_siniri(http):
     assert kodlar[:-1] == [201] * uc.DAKIKADA_KOSU and kodlar[-1] == 429
 
 
-def test_sunum_anahtari_hiz_sinirina_takilmaz(http, monkeypatch):
+@pytest.mark.parametrize("llm, mod", [(True, "canli"), (False, "kural")])
+def test_sunum_anahtari_hiz_sinirina_takilmaz(http, monkeypatch, llm, mod):
     async def bos(kosu):
         pass
-    monkeypatch.setattr(uc, "HAS_LLM", True)
+    monkeypatch.setattr(uc, "HAS_LLM", llm)
     monkeypatch.setattr(uc, "DEMO_KEY", "anahtar")
     monkeypatch.setattr(uc, "yurut", bos)
     for _ in range(uc.DAKIKADA_KOSU + 1):
         baslat(http)
     assert baslat(http, headers={"X-Demo-Key": "yanlış".encode()}).status_code == 429
-    assert baslat(http, headers={"X-Demo-Key": "anahtar"}).json()["mode"] == "canli"
+    assert baslat(http, headers={"X-Demo-Key": "anahtar"}).json()["mode"] == mod
+
+
+def test_canli_saatlik_kota_dolunca_kosu_kural_moduyla_surer(http, monkeypatch):
+    async def bos(kosu):
+        pass
+    monkeypatch.setattr(uc, "HAS_LLM", True)
+    monkeypatch.setattr(uc, "DEMO_KEY", "anahtar")
+    monkeypatch.setattr(uc, "yurut", bos)
+    modlar = [baslat(http, headers={"X-Demo-Key": "anahtar"}).json()["mode"] for _ in range(uc.SAATTE_CANLI + 2)]
+    assert modlar == ["canli"] * uc.SAATTE_CANLI + ["kural"] * 2
+
+
+def test_asiri_buyuk_ya_da_bozuk_istek_sunucuyu_yormaz(http):
+    yol = f"/api/agent/runs/{baslat(http).json()['run_id']}"
+    http.get(f"{yol}/events")
+    wo = uc.depo.getir(yol.rsplit("/", 1)[-1]).is_emri.model_dump()
+    assert len(json.dumps(wo).encode()) < 100_000  # deploy/routes.caddy istek gövdesini 256 KB'ta keser
+    sisik = wo | {"ozet": {"text": "Metan.", "refs": wo["ozet"]["refs"] * 200}}
+    assert http.post(f"{yol}/verify", json=sisik).status_code == 413
+    uzun_yol = wo | {"ozet": {"text": "Metan.", "refs": [{"tool_call_id": "t1", "json_path": f"plumes[{'9' * 5000}]"}]}}
+    assert http.post(f"{yol}/verify", json=uzun_yol).json()["ok"] is False
+    assert http.get(f"{yol}/events", headers={"Last-Event-ID": "9" * 5000}).status_code == 200
 
 
 def test_canli_mod_yalnizca_dogru_anahtarla(monkeypatch):

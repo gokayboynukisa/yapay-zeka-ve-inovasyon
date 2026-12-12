@@ -17,7 +17,7 @@ BETALAR = ["server-side-fallback-2026-07-01", "thinking-display-updates-2026-08-
 
 
 def istemci_olustur() -> anthropic.AsyncAnthropic:
-    return anthropic.AsyncAnthropic(max_retries=0)
+    return anthropic.AsyncAnthropic(max_retries=2)  # geçici 429/5xx sahnede koşuyu düşürmesin; toplam süreyi AGENT_TIMEOUT_S sınırlar
 
 
 def istek(mesajlar: list[dict]) -> dict[str, Any]:

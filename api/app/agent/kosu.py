@@ -12,7 +12,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from ..contracts import AgentEvent, Claim, Num, PlanItem, VerifyResult, WorkOrder
+from ..contracts import AgentEvent, Claim, Num, PlanItem, VerifyIssue, VerifyResult, WorkOrder
 from .araclar import ARACLAR, AracHatasi, IsEmriGonder, calistir
 from .verifier import TASLAK, verify, yol_coz
 
@@ -100,18 +100,32 @@ class Kosu:
         return {"kabul": True, "denetlenen_rakam": sonuc.checked}, True
 
     def dogrula(self, is_emri: WorkOrder) -> VerifyResult:
-        return verify(is_emri, self.ciktilar)
+        """Değiştirilmiş iş emrini denetler. Sunucunun doldurduğu alanlar kabul edilen iş emriyle aynı kalmalıdır."""
+        sonuc = verify(is_emri, self.ciktilar)
+        sorunlar = sonuc.issues + (_sunucu_alanlari(is_emri, self.is_emri) if self.is_emri else [])
+        return VerifyResult(ok=not sorunlar, checked=sonuc.checked, issues=sorunlar)
+
+
+def _sunucu_alanlari(yeni: WorkOrder, asil: WorkOrder) -> list[VerifyIssue]:
+    sorunlar = [VerifyIssue(where=alan, number=getattr(yeni, alan),
+                            problem=f"Kabul edilen iş emrinde '{getattr(asil, alan)}' yazıyor.")
+                for alan in ("saha_id", "saha", "guven", "tarih") if getattr(yeni, alan) != getattr(asil, alan)]
+    if [k.code for k in yeni.kalemler] != [k.code for k in asil.kalemler] or yeni.toplamlar.keys() != asil.toplamlar.keys():
+        sorunlar.append(VerifyIssue(where="kalemler", number=str(len(yeni.kalemler)),
+                                    problem="Kalem ya da toplam listesi kabul edilen iş emrinden farklı."))
+    return sorunlar
 
 
 def _son(ciktilar: dict[str, dict], alan: str) -> dict | None:
     return next((c for c in reversed(ciktilar.values()) if alan in c), None)
 
 
-def _guven(tip: str, ozet: Claim, ciktilar: dict[str, dict]) -> str:
-    """Özetin dayandığı en zayıf rakam kadar güven; ölçüm iş emrinde her zaman düşük."""
+def _guven(tip: str, ozet: Claim, plan: dict | None, ciktilar: dict[str, dict]) -> str:
+    """Özetin ve planın dayandığı en zayıf rakam kadar güven; ölçüm iş emrinde her zaman düşük."""
     if tip == "olcum":
         return "dusuk"
-    guvenler = []
+    toplamlar = (plan or {}).get("totals", {})
+    guvenler = [toplamlar[ad]["confidence"] for ad in ("cost_tl", "captured_t_h") if ad in toplamlar]
     for r in ozet.refs:
         dugum, ust = yol_coz(ciktilar.get(r.tool_call_id, {}), r.json_path)
         guvenler += [d["confidence"] for d in (dugum, ust) if isinstance(d, dict) and "confidence" in d]
@@ -131,6 +145,7 @@ def is_emri_kur(saha_id: str, girdi: IsEmriGonder, ciktilar: dict[str, dict]) ->
         kalemler = [PlanItem(**k) for k in plan["items"]]
         toplamlar = {k: Num(**n) for k, n in plan["totals"].items()}
         uyarilar.append("Müdahale maliyetleri ve etkileri varsayımdır; siparişten önce teklif ve pilot ölçüm gerekir.")
+        uyarilar += plan.get("notlar", [])
         if plan.get("butce_varsayim"):
             uyarilar.append("İstemde bütçe yazmıyordu; tutar varsayım olarak seçildi.")
     else:
@@ -144,7 +159,7 @@ def is_emri_kur(saha_id: str, girdi: IsEmriGonder, ciktilar: dict[str, dict]) ->
         tip=girdi.tip, saha_id=saha_id, saha=kanit["saha"], baslik=girdi.baslik, ozet=ozet,
         gerekce=[Claim.model_validate(g.model_dump()) for g in girdi.gerekce],
         kalemler=kalemler, toplamlar=toplamlar, olcum_adimlari=adimlar, uyarilar=uyarilar,
-        guven=_guven(girdi.tip, ozet, ciktilar), durum=TASLAK, tarih=date.today().strftime("%d.%m.%Y"))
+        guven=_guven(girdi.tip, ozet, plan, ciktilar), durum=TASLAK, tarih=date.today().strftime("%d.%m.%Y"))
 
 
 class Depo:
