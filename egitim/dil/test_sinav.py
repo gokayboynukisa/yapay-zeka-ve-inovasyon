@@ -43,6 +43,7 @@ def test_basarisiz_motorun_yerine_kural_plani_gecmez(monkeypatch):
     monkeypatch.setitem(sinav.MOTORLAR, "yerel", bozuk)
     s = kos("yerel", "Seymen için iş emri yaz")
     assert not s.dogru and not s.ilk_denemede and s.hata == "sunucu kapalı"
+    assert not kos("yerel", "Bana makarna tarifi ver", **{"is": "kapsam_disi"}).dogru  # çöken motor isteği geri çevirmiş sayılmaz
 
 
 def test_ozet_paydasi_konu_ici_isteklerin_tamamidir():

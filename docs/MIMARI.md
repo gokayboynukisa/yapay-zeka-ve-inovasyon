@@ -41,7 +41,7 @@ Bir tanığın durumu elle yazılmaz, veriden çıkar (`api/app/evidence.py`). E
 sequenceDiagram
     actor K as Kullanıcı
     participant A as API
-    participant L as Claude
+    participant L as Dil modeli
     participant T as Araçlar
     participant D as Doğrulayıcı
     K->>A: POST /api/agent/runs
@@ -68,21 +68,23 @@ Dil modeli iş emrindeki her cümleyle birlikte kullandığı rakamların adresi
 
 Maliyet kalemleri ve toplamlar modelin metninden alınmaz. Sunucu bunları müdahale seçicinin çıktısından doldurur; doğrulayıcı tabloyu o çıktıyla ayrıca karşılaştırır.
 
-## Üç çalışma modu
+## Dört çalışma modu
 
 | Mod | Ne zaman? | Ne yapar? |
 |---|---|---|
-| `canli` | Sunucuda anahtar var ve istekte geçerli `X-Demo-Key` başlığı var | Claude araçları kendisi seçer |
-| `kayit` | Canlı koşul sağlanmıyor, uygun kayıt var | Önceki gerçek bir koşuyu oynatır |
+| `yerel` | `LLM_URL` tanımlı ve istekte geçerli `X-Demo-Key` başlığı var | Araçları kod sabit sırayla çağırır; isteği okuyan ve metni yazan, kendi ince ayarlı modelimizdir |
+| `canli` | Yerel model yok ya da yazamadı; API anahtarı ve geçerli başlık var | Claude araçları kendisi seçer |
+| `kayit` | Dil modeli çalışmıyor, uygun kayıt var | Önceki gerçek bir koşuyu oynatır |
 | `kural` | Kayıt da yok | Aynı araçları sabit sırayla çağırır, dil modeli kullanmaz |
 
-Canlı koşu süre sınırını aşarsa ya da hata verirse aynı sırayla yedeğe geçilir. Arayüz modu her zaman gösterir; kayıt canlı gibi sunulmaz. `X-Demo-Key` şartı, herkese açık adresten dil modeli kredisinin harcanmasını önler.
+Bir dil modeli süre sınırını aşarsa ya da hata verirse aynı sırayla yedeğe geçilir. Arayüz modu her zaman gösterir; kayıt canlı gibi sunulmaz. `X-Demo-Key` şartı, herkese açık adresten dil modeli kredisinin ve sunucu gücünün harcanmasını önler.
 
 ## Neden böyle?
 
 - **Neden CP-SAT?** Bütçe ve boş motor kapasitesi aynı anda sınırladığında, müdahaleleri birim maliyetine göre sıralamak en iyi kümeyi garanti etmez. Çözücü eniyi sonucu kanıtlar ve bağlayıcı kısıtı bildirir.
 - **Neden BM25?** Derlem küçük, sorgular terim ağırlıklı. Sonuç açıklanabilir ve model indirmeden çalışır.
-- **Neden derin öğrenme yok?** Tüy debisinin fiziği biliniyor ve nicel tüy sayısı az. Fizik modeli ile küçük bir kalibrasyon daha denetlenebilir.
+- **Debiyi neden derin öğrenme hesaplamıyor?** Tüy debisinin fiziği biliniyor ve nicel tüy sayısı az. Fizik modeli ile küçük bir kalibrasyon daha denetlenebilir. İnce ayarlı tüy ağı yalnızca sınırı çizer ve ikinci görüş verir.
+- **Neden kendi dil modelimiz?** API anahtarı tanımlanmazsa belediye verisi dışarı çıkmaz, internet gerekmez, koşu başına ücret yoktur. Küçük model yalnızca dar bir iş için eğitildi; onun dışındaki her kararı kod verir.
 - **Neden tek kapsayıcı, tek işçi?** Koşuların olayları bellekte tutulur. Bu ölçekte kuyruk ya da veritabanı yalnızca arıza noktası ekler.
 
 ## Dağıtım

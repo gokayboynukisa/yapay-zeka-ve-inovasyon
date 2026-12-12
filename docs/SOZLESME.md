@@ -16,7 +16,7 @@ Sabit rakamlar yalnızca `data/rakam_karti.json`'dan okunur; koda rakam gömülm
 | `GET /api/tuyolcer` | model karşılaştırma tablosu + Seymen tüyleri | `routers/tuyolcer.py` |
 | `GET /api/belgeler?q=` | `DocHit[]` | `routers/belgeler.py` |
 | `GET /api/eyidep/{id}` , `.csv` | YSEPA AT1 uyumlu taslak satır | `routers/eyidep.py` |
-| `POST /api/agent/runs` | `AgentRunRequest` → `AgentRunCreated`; `X-Demo-Key` yalnızca canlı LLM için | `routers/agent.py` |
+| `POST /api/agent/runs` | `AgentRunRequest` → `AgentRunCreated`; `X-Demo-Key` yalnızca dil modeli için | `routers/agent.py` |
 | `GET /api/agent/runs/{id}/events` | SSE, her `data` bir `AgentEvent` | `routers/agent.py` |
 | `POST /api/agent/runs/{id}/verify` | `WorkOrder` → `VerifyResult` (jüri rakamı bozunca reddeder) | `routers/agent.py` |
 | `GET /api/agent/runs/{id}/is-emri.pdf` | PDF | `routers/agent.py` |
@@ -49,4 +49,4 @@ def verify(wo: WorkOrder, tool_outputs: dict[str, dict]) -> VerifyResult
 - Araçlar: `saha_kaniti`, `kayip_fiyatla`, `mudahale_sec`, `olcum_planla`, `belge_ara`, `is_emri_gonder`.
 - 2'den az `ok` tanık varsa yakalama iş emri ve TL açığı üretilmez; `tip = "olcum"` olur.
 - Dil modeli rakam hesaplamaz. Metindeki her rakam bir araç çıktısına bağlanır; bağlanmayanı doğrulayıcı reddeder.
-- Modlar: `canli` (Claude), `kayit` (önceki gerçek koşunun tekrarı), `kural` (dil modeli yok; aynı araçlar sabit sırayla). Arayüz modu her zaman gösterir.
+- Modlar, denenme sırasıyla: `yerel` (kendi ince ayarlı modelimiz), `canli` (Claude), `kayit` (önceki gerçek koşunun tekrarı), `kural` (dil modeli yok; aynı araçlar sabit sırayla). Arayüz modu her zaman gösterir.

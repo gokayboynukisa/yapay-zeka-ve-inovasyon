@@ -14,8 +14,7 @@ import sys
 from pathlib import Path
 
 import degerlendir as d
-from app.agent.araclar import istem_butcesi
-from app.agent.yerel import tutar_adaylari
+from app.agent.istek import butce_tl, tutar_adaylari
 from kaliplar.bicim import yonlendir_yaniti
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -56,7 +55,7 @@ def model_kur(egitim: list[dict], dogrulama: list[dict]):
         tanik, istek = ayir(istem)
         is_ = "kapsam_disi" if disi(istek) else "yakalama" if tanik >= 2 else "olcum"
         adaylar = tutar_adaylari(istek)
-        okunan = istem_butcesi(istek)
+        okunan = butce_tl(istek)
         butce = (okunan if okunan in adaylar else max(adaylar)) if adaylar and butceli(istek) else None
         return yonlendir_yaniti(is_, None if butce is None else round(butce), "yekdem" if yekdem(istek) else "ptf",
                                 str(sorgu.predict([istek])[0]) if is_ == "olcum" else None)

@@ -1,29 +1,19 @@
 """Dil modeli olmadan çalışan plan: aynı araçlar sabit sırayla, metin şablondan, doğrulayıcı aynı.
 
-Cümleyi yorumlamaz. Bu yüzden konu dışı ya da başka sahaya ait isteği iş emri yazmadan geri çevirir.
+Cümleyi yorumlamaz, yalnızca istek.py'nin okuduklarını kullanır. Bu yüzden konu dışı ya da başka sahaya ait isteği iş emri yazmadan geri çevirir.
 """
 from __future__ import annotations
 
 import re
 from typing import Literal
 
-from .araclar import VARSAYILAN_BUTCE_TL, butce_sayisi, istem_butcesi
-from .kosu import Kosu, KosuHatasi
-from .sayilar import hane_sec, sade, sayilari_bul, tr_para, tr_sayi
+from . import istek
+from .araclar import VARSAYILAN_BUTCE_TL
+from .kosu import KapsamDisi, Kosu, KosuHatasi
+from .sayilar import hane_sec, sayilari_bul, tr_para, tr_sayi
 from .verifier import yol_coz
 
 DURUM_ADI = {"eksik": "eksik", "dusuk_guven": "düşük güvenli"}
-KONU = re.compile(r"metan|\bgaz|iş emri|bütçe|kaça[kğn]|kay[ıb]|ölç|müdahale|\bsaha|çöp|atık|emisyon|salım|uydu|sayaç"
-                  r"|elektrik|\bton\b", re.IGNORECASE)
-ILLER = """Adana Adıyaman Afyonkarahisar Ağrı Aksaray Amasya Ankara Antalya Ardahan Artvin Aydın Balıkesir Bartın Batman
-Bayburt Bilecik Bingöl Bitlis Bolu Burdur Bursa Çanakkale Çankırı Çorum Denizli Diyarbakır Düzce Edirne Elazığ Erzincan
-Erzurum Eskişehir Gaziantep Giresun Gümüşhane Hakkari Hatay Iğdır Isparta İstanbul İzmir Kahramanmaraş Karabük Karaman
-Kars Kastamonu Kayseri Kırıkkale Kırklareli Kırşehir Kilis Kocaeli Konya Kütahya Malatya Manisa Mardin Mersin Muğla Muş
-Nevşehir Niğde Ordu Osmaniye Rize Sakarya Samsun Siirt Sinop Sivas Şanlıurfa Şırnak Tekirdağ Tokat Trabzon Tunceli Uşak
-Van Yalova Yozgat Zonguldak""".split()
-GUN_ADI = {"Çarşamba"}  # ilçe adı, haftanın günüyle karışır; sahası il adıyla (Samsun) tanınır
-# Yalnız yalın ad ve hâl ekleri: "Aydın'da" eşleşir, "aydınlatma" eşleşmez.
-HAL_EKI = r"(?:['’]\w+|[dt]e(?:n|ki)?|[dt]a(?:n|ki)?|n?[iu]n|y?[eaiu])?"
 
 
 def num_yaz(num: dict, bicim: Literal["merkez", "bant", "ikisi"] = "merkez") -> str:
@@ -71,7 +61,7 @@ async def _zorunlu(kosu: Kosu, ad: str, **girdi) -> tuple[str, dict]:
 
 
 async def _yakalama(kosu: Kosu, kanit_id: str, kanit: dict) -> dict:
-    butce = istem_butcesi(kosu.istem)
+    butce = istek.butce_tl(kosu.istem)
     butce = VARSAYILAN_BUTCE_TL if butce is None else butce
     ptf, kayip = await _zorunlu(kosu, "kayip_fiyatla", scenario="geri_donus_2023", price_basis="ptf")
     yekdem, _ = await _zorunlu(kosu, "kayip_fiyatla", scenario="geri_donus_2023", price_basis="yekdem")
@@ -142,44 +132,16 @@ async def _olcum(kosu: Kosu, kanit_id: str, kanit: dict) -> dict:
             "gerekce": gerekce}
 
 
-def _adi_geciyor(ad: str, istem: str) -> bool:
-    return re.search(rf"\b{re.escape(sade(ad))}{HAL_EKI}\b", sade(istem)) is not None
-
-
-def konu_gecmiyor(istem: str) -> bool:
-    """İstekte ne sahayla ilgili bir söz ne de bütçe var."""
-    return not KONU.search(istem) and butce_sayisi(istem) is None
-
-
-def istemi_denetle(istem: str, saha_id: str) -> None:
-    """Kural planının yanıtlayamayacağı isteği baştan geri çevirir."""
-    if not baska_saha_denetle(istem, saha_id) and konu_gecmiyor(istem):
-        raise KosuHatasi("İstek çöp sahası metanıyla ilgili görünmüyor; iş emri yazılmadı.")
-
-
-def baska_saha_denetle(istem: str, saha_id: str) -> bool:
-    """Seçili saha istekte adıyla geçiyorsa True döner; yalnız başka bir sahanın adı geçiyorsa isteği geri çevirir."""
-    from .. import evidence
-    sahalar = evidence.list_sites()
-    secili = next(s for s in sahalar if s.id == saha_id)
-    secili_ad = secili.name.split()[0]
-    if _adi_geciyor(secili_ad, istem):
-        return True
-    sekmeli = {ad for s in sahalar if s.has_detail for ad in (s.name.split()[0], s.province)}
-    baska_adlar = {s.name.split()[0] for s in sahalar} | set(ILLER)
-    for ad in sorted(baska_adlar - GUN_ADI - {secili.province}):
-        if _adi_geciyor(ad, istem):
-            yol = f"{ad} için üstteki sekmeyi açın." if ad in sekmeli else f"{ad} için ayrıntılı kanıt yok."
-            raise KosuHatasi(f"Bu ekran {secili_ad} içindir; {yol}")
-    return False
-
-
 async def kural_kosusu(kosu: Kosu) -> None:
     """Sabit plan. İstemden yalnızca bütçe okunur."""
     kosu.yay("progress", text="Kural modu: istemden yalnızca bütçe okunur, cümle yorumlanmaz.")
-    istemi_denetle(kosu.istem, kosu.saha_id)
-    butce = butce_sayisi(kosu.istem)
-    yok_sayilan = [s.gorunum for s in sayilari_bul(kosu.istem) if s != butce and not s.yil]
+    if aciklama := istek.baska_saha(kosu.istem, kosu.saha_id):
+        raise KapsamDisi(aciklama)
+    butce = istek.butce(kosu.istem)
+    # Yedek olarak çalışıyorsa isteğin konuyla ilgili olduğuna dil modeli karar vermiştir.
+    if not kosu.konu_ici and not istek.saha_adi_geciyor(kosu.istem, kosu.saha_id) and istek.tumuyle_ilgisiz(kosu.istem):
+        raise KapsamDisi("İstek çöp sahası metanıyla ilgili görünmüyor; iş emri yazılmadı.")
+    yok_sayilan = [s.gorunum for s in sayilari_bul(kosu.istem) if not s.yil and not (butce and butce.bas < s.konum <= butce.son)]
     if yok_sayilan:
         kosu.yay("progress", text=f"İstemdeki {', '.join(yok_sayilan)} kaynak sayılmaz; rakamlar yalnızca araçlardan alınır.")
     kanit_id, kanit = await _zorunlu(kosu, "saha_kaniti")

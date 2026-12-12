@@ -3,7 +3,7 @@
  "model": "basit_taban.py",
  "veri": "test_uretilen.jsonl",
  "adet": 180,
- "sure_s": 0.6,
+ "sure_s": 0.3,
  "ornek_basina_s": 0.0,
  "kabul": {
   "tur": {
@@ -15,11 +15,11 @@
  "olcutler": {
   "yonlendir": {
    "dort_alan": {
-    "dogru": 126,
+    "dogru": 134,
     "toplam": 180,
-    "oran": 0.7,
-    "alt95": 0.6037,
-    "ust95": 0.7889
+    "oran": 0.7444,
+    "alt95": 0.6568,
+    "ust95": 0.8268
    },
    "is": {
     "dogru": 155,
@@ -29,11 +29,11 @@
     "ust95": 0.9167
    },
    "butce_tl": {
-    "dogru": 164,
+    "dogru": 172,
     "toplam": 180,
-    "oran": 0.9111,
-    "alt95": 0.8696,
-    "ust95": 0.949
+    "oran": 0.9556,
+    "alt95": 0.9208,
+    "ust95": 0.9842
    },
    "fiyat": {
     "dogru": 170,
@@ -89,23 +89,23 @@
     "ust95": 1.0
    },
    "olcum": {
-    "dogru": 41,
+    "dogru": 42,
     "toplam": 64,
-    "oran": 0.6406,
-    "alt95": 0.4643,
-    "ust95": 0.7857
+    "oran": 0.6562,
+    "alt95": 0.4815,
+    "ust95": 0.8
    },
    "yakalama": {
-    "dogru": 48,
+    "dogru": 55,
     "toplam": 74,
-    "oran": 0.6486,
-    "alt95": 0.5172,
-    "ust95": 0.7733
+    "oran": 0.7432,
+    "alt95": 0.6364,
+    "ust95": 0.8507
    }
   }
  },
  "ezber": null,
- "hata_sayisi": 54,
+ "hata_sayisi": 46,
  "hata_ornekleri": [
   {
    "kimlik": "test_uretilen-yonlendir-0044:T.cekirdek_envanter.1+yazim-kucuk",
@@ -1997,15 +1997,15 @@
   {
    "kimlik": "test_uretilen-yonlendir-0012:T.cekirdek_genel.9+T.butce_degil.0+T.fiyat_yekdem.3+yazim-aksansiz",
    "sonuc": {
-    "dort_alan": false,
+    "dort_alan": true,
     "is": true,
-    "butce_tl": false,
+    "butce_tl": true,
     "fiyat": true,
     "belge_sorgusu": true,
     "belge_sorgusu_yakin": true,
     "bicim": true
    },
-   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":12000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
   },
   {
    "kimlik": "test_uretilen-yonlendir-0019:T.cekirdek_genel.18+T.butce_degil.4+yazim-duz",
@@ -2114,15 +2114,15 @@
   {
    "kimlik": "test_uretilen-yonlendir-0029:T.cekirdek_genel.8+T.butce_degil.0+T.kapanis.1+yazim-buyuk",
    "sonuc": {
-    "dort_alan": false,
+    "dort_alan": true,
     "is": true,
-    "butce_tl": false,
+    "butce_tl": true,
     "fiyat": true,
     "belge_sorgusu": true,
     "belge_sorgusu_yakin": true,
     "bicim": true
    },
-   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":11500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
   },
   {
    "kimlik": "test_uretilen-yonlendir-0147:T.cekirdek_genel.6+T.butce.8+T.kapanis.2+yazim-duz",
@@ -2218,15 +2218,15 @@
   {
    "kimlik": "test_uretilen-yonlendir-0122:T.cekirdek_kurul.2+T.butce.9+T.acilis.4+T.kapanis.4+yazim-duz",
    "sonuc": {
-    "dort_alan": false,
+    "dort_alan": true,
     "is": true,
-    "butce_tl": false,
+    "butce_tl": true,
     "fiyat": true,
     "belge_sorgusu": true,
     "belge_sorgusu_yakin": true,
     "bicim": true
    },
-   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":50000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":214000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
   },
   {
    "kimlik": "test_uretilen-yonlendir-0156:T.cekirdek_kurul.0+T.fiyat_yekdem.3+yazim-buyuk",
@@ -2257,15 +2257,15 @@
   {
    "kimlik": "test_uretilen-yonlendir-0176:T.cekirdek_envanter.1+T.butce_degil.0+yazim-duz",
    "sonuc": {
-    "dort_alan": false,
+    "dort_alan": true,
     "is": true,
-    "butce_tl": false,
+    "butce_tl": true,
     "fiyat": true,
     "belge_sorgusu": true,
     "belge_sorgusu_yakin": true,
     "bicim": true
    },
-   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":35000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
   },
   {
    "kimlik": "test_uretilen-yonlendir-0086:T.butunlesik.2+T.fiyat_yekdem.4+yazim-hatali",
@@ -2322,28 +2322,28 @@
   {
    "kimlik": "test_uretilen-yonlendir-0084:T.cekirdek_genel.19+T.aralik.0+yazim-aksansiz",
    "sonuc": {
-    "dort_alan": false,
+    "dort_alan": true,
     "is": true,
-    "butce_tl": false,
+    "butce_tl": true,
     "fiyat": true,
     "belge_sorgusu": true,
     "belge_sorgusu_yakin": true,
     "bicim": true
    },
-   "yanit": "{\"is\":\"olcum\",\"butce_tl\":80000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":90000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
   },
   {
    "kimlik": "test_uretilen-yonlendir-0002:T.cekirdek_bilesim.0+T.butce_degil.5+yazim-duz",
    "sonuc": {
-    "dort_alan": false,
+    "dort_alan": true,
     "is": true,
-    "butce_tl": false,
+    "butce_tl": true,
     "fiyat": true,
     "belge_sorgusu": true,
     "belge_sorgusu_yakin": true,
     "bicim": true
    },
-   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":35500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
   },
   {
    "kimlik": "test_uretilen-yonlendir-0113:T.butunlesik.5+T.acilis.1+yazim-duz",
@@ -2465,15 +2465,15 @@
   {
    "kimlik": "test_uretilen-yonlendir-0034:T.cekirdek_genel.3+T.butce.5+yazim-aksansiz",
    "sonuc": {
-    "dort_alan": false,
+    "dort_alan": true,
     "is": true,
-    "butce_tl": false,
+    "butce_tl": true,
     "fiyat": true,
     "belge_sorgusu": true,
     "belge_sorgusu_yakin": true,
     "bicim": true
    },
-   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":50000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":750000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
   },
   {
    "kimlik": "test_uretilen-yonlendir-0149:T.cekirdek_enerji.3+T.butce.2+T.fiyat_yekdem.4+yazim-duz",
@@ -2556,15 +2556,15 @@
   {
    "kimlik": "test_uretilen-yonlendir-0098:T.cekirdek_genel.15+T.butce.3+T.fiyat_ptf.0+yazim-hatali",
    "sonuc": {
-    "dort_alan": false,
+    "dort_alan": true,
     "is": true,
-    "butce_tl": false,
+    "butce_tl": true,
     "fiyat": true,
     "belge_sorgusu": true,
     "belge_sorgusu_yakin": true,
     "bicim": true
    },
-   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":200000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
   },
   {
    "kimlik": "test_uretilen-yonlendir-0006:T.tuzak.3+T.cekirdek_genel.1+yazim-kucuk",

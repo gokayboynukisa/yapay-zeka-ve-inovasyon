@@ -67,7 +67,8 @@ Bu yüzden sistem Karabük için TL açığı **yazmaz**. Onun yerine neyin, nas
 |---|---|---|---|
 | **TüyÖlçer** [`api/tuyolcer`](api/tuyolcer) | Görüntü işleme + **makine öğrenmesi** (kalibre regresyon) | Uydunun metan rasterinden tüyün debisini açık kodla, bantla yeniden hesaplar | Derin öğrenme değildir. Bağımsız ölçüm de değildir: Carbon Mapper'ın rasterini ve rüzgâr verisini kullanır. Uydu tanığı sağlayıcının değeridir; TüyÖlçer onu sınar |
 | **Tüy ağı** [`egitim/goruntu`](egitim/goruntu) | **Derin öğrenme**: ImageNet ön eğitimli ResNet-18 U-Net, **kendi ince ayarımız** (Apple M4) | Uydu görüntüsünde tüyün sınırını bulur; TüyÖlçer'e ikinci görüş verir | Ana ölçüm değildir: Türkiye sınavında ortanca sapması eşik yönteminden yüksek kaldı (%8,4 / %6,2), ama tüyü bulamadığı görüntü yok (0 / 2) |
-| **Ajan** [`api/app/agent`](api/app/agent) | **Büyük dil modeli** (Claude) + araç kullanımı | Araçları çağırır, kanıta göre Türkçe metni yazar | Rakam hesaplamaz. İş emri tipi, bütçe ve tablolar güvenlik için sunucuda kilitlidir; model değiştiremez |
+| **SifirKacak-4B** [`egitim/dil`](egitim/dil) | **Büyük dil modeli**: Qwen3-4B, **kendi ince ayarımız** (QLoRA, RTX 5060 dizüstü, 79 dakika) | Kullanıcının isteğini okur, kanıta göre Türkçe iş emrini yazar. İnternetsiz, dizüstünde çalışır | Rakam yazmaz: yerine yer tutucu koyar, değeri kod doldurur. İş emri tipi, bütçe ve tablolar sunucuda kilitlidir |
+| **Yedek model** [`canli.py`](api/app/agent/canli.py) | Claude API + araç kullanımı | Yerel model yazamazsa aynı araçlarla iş emrini yazar | Aynı doğrulayıcıya tabidir |
 | **Doğrulayıcı** [`verifier.py`](api/app/agent/verifier.py) | Kural tabanlı kod, YZ değil | İş emrindeki her rakamı bir araç çıktısına bağlar; bağlanmayanı reddeder | Yorumu değil, yalnızca rakamları denetler |
 | **BelgeBul** [`belgebul.py`](api/app/belgebul.py) | Klasik bilgi erişimi (BM25), öğrenen model değil | Resmî Türkçe belgelerde sayfa numarasıyla pasaj bulur | Belge özetlemez, yorumlamaz |
 | **Müdahale seçici** [`optimize.py`](api/app/optimize.py) | **Matematiksel optimizasyon** (OR-Tools CP-SAT), YZ modeli değil | Bütçe ve boş motor kapasitesi içinde en çok ek metanı yakalayan müdahale kümesini bulur | En kârlı planı aramaz. Maliyetler etiketli varsayımdır |
@@ -82,11 +83,30 @@ Dil modeli kaynaksız bir rakam yazarsa doğrulayıcı iş emrini geri çevirir.
 |---|---|
 | İş emri metninde tek hanesi bozulan rakamın reddi | Seymen 733/738, Karabük 374/378 |
 | Kural modu, 20 istem (bütçe, YEKDEM, konu dışı, başka saha, sokuşturulmuş rakam): beklenen sonuç | 20/20 |
-| Canlı dil modeli, aynı 20 istem: beklenen sonuç | **20/20** (ilk tur 18/20) |
-| Canlı dil modeli: iş emrini doğrulayıcı ilk denemede kabul etti | 12/16; kalan 4'ü tek düzeltmeyle geçti |
-| Canlı dil modeli: yanıt süresi | iş emri 10–27 sn (bir koşu 63 sn), konu dışı ret 2–4 sn |
+| Claude (yedek), aynı 20 istem: beklenen sonuç | 20/20 (ilk tur 18/20) |
+| Claude: iş emrini doğrulayıcı ilk denemede kabul etti | 12/16; kalan 4'ü tek düzeltmeyle geçti |
+| Claude: yanıt süresi | iş emri 10–27 sn (bir koşu 63 sn), konu dışı ret 2–4 sn |
 
-İlk turda ajan "bana şiir yaz" ve "makarna tarifi ver" isteklerine de iş emri yazdı; nedeni, kodumuzun modeli zorlayan hatırlatmasıydı. Düzelttik ve aynı 20 istemi yeniden koştuk. İstemleri ve kuralları aynı ekip yazdığı için bu sonuç bağımsız bir sınav değildir. Ölçümü yinelemek için: `python scripts/ajan_olc.py` (API anahtarı gerekir).
+**Kendi modelimiz, ince ayardan önce ve sonra.** Eğitimde hiç geçmeyen kalıplar ve sahalarla 400 soru; aynı sorular, aynı puanlama:
+
+| SifirKacak-4B, 12.12.2026 | Ham Qwen3-4B + yönerge | İnce ayardan sonra |
+|---|---|---|
+| İş emri yazma, bütün ölçütler birden (220 soru) | %41,8 | **%97,3** |
+| İsteğin türünü tek başına bilme (180 soru) | %30,0 | %81,1 |
+
+Yazma barajını (%90) geçti, tür barajını (%95) geçemedi. Bu yüzden iş emrinin türünü model değil, konuşan tanık sayısına bakan kod belirler. Konu dışı isteği model ile kod birlikte ayırır ([`istek.py`](api/app/agent/istek.py)).
+
+Ürünün içinde, gerçek araçlarla uçtan uca:
+
+| İstek kümesi | Yazdığı iş emri, ilk denemede kabul | Konu dışını geri çevirme | Süre (Apple M4) |
+|---|---|---|---|
+| Ekibin hazırladığı 40 istek ([ayrıntı](egitim/dil/sonuclar/sinav_yerel.md)) | 26/26 | 10/10 | ortanca 11 sn, en çok 13 sn |
+| Salondaki insanlardan toplanan 13 cümle ([ayrıntı](egitim/dil/sonuclar/sinav_salon.md)) | 6/6 | 6/6 | ortanca 8 sn |
+| Claude'un da girdiği 20 istem | 15/15 | 4/4 | 8–9 sn |
+
+Beş istekte bütçe hiçbir işe yetmedi; model o durum için eğitilmedi, yazımı yedek moda bırakır. Salondaki bir belirsiz cümleyi ("ne yapmam gerektiğini sorarım") yanlışlıkla geri çevirdi. Kümeler küçüktür; 40 isteğin yarısını bir yapay zekâ asistanı yazdı ve konu dışı kuralı bu kümelere bakılarak düzeltildi, yani sayılar bağımsız bir sınav sonucu değildir.
+
+İlk turda Claude "bana şiir yaz" ve "makarna tarifi ver" isteklerine de iş emri yazdı; nedeni, kodumuzun modeli zorlayan hatırlatmasıydı. Düzelttik ve aynı 20 istemi yeniden koştuk. İstemleri ve kuralları aynı ekip yazdığı için bu sonuç bağımsız bir sınav değildir. Ölçümü yinelemek için: `python scripts/ajan_olc.py --mod canli` (API anahtarı gerekir).
 
 > TüyÖlçer metrikleri bu sayfaya elle yazılmaz. Güncel değerler: [`data/tuyolcer.json`](data/tuyolcer.json) · Yöntem, sonuçlar ve bilinen hatalar: [model kartı](docs/MODEL_KARTI_TUYOLCER.md) · BelgeBul'un elle etiketli soruları ve eşikleri: [`test_belgebul.py`](api/tests/test_belgebul.py)
 
@@ -100,7 +120,7 @@ docker compose up -d --build
 open http://localhost:8000    # ya da tarayıcıda bu adresi açın
 ```
 
-API anahtarı **gerekmez**: anahtar yoksa ajan aynı araçları sabit sırayla çağırır (kural modu). Aynı istemin [`replays/`](replays/README.md) klasöründe gerçek bir canlı koşu kaydı varsa onu oynatır; bu sürümde kayıt yoktur. Arayüz hangi modda olduğunu her zaman gösterir (canlı, kayıttan, kural tabanlı). Canlı dil modeli için `.env` dosyasına `ANTHROPIC_API_KEY` ve `DEMO_KEY` yazılır.
+API anahtarı **gerekmez**: anahtar yoksa ajan aynı araçları sabit sırayla çağırır (kural modu). Aynı istemin [`replays/`](replays/README.md) klasöründe gerçek bir canlı koşu kaydı varsa onu oynatır; arayüzdeki dört hazır cümlenin kaydı vardır. Arayüz hangi modda olduğunu her zaman gösterir (kendi modelimiz, canlı, kayıttan, kural tabanlı). Kendi modelimizi çalıştırmak için [`deploy/llm`](deploy/llm/README.md); yedek Claude için `.env` dosyasına `ANTHROPIC_API_KEY` yazılır. İkisi de `DEMO_KEY` ister.
 
 Docker'sız (Python 3.12+ ve Node 22): `make kur`, ardından `make calistir`. API belgesi: `http://localhost:8000/api/docs`.
 
@@ -122,7 +142,7 @@ flowchart LR
     uzlas --> kayip[Kayıp motoru<br/>TL ve t CO₂e]
     uzlas --> cpsat[CP-SAT<br/>müdahale seçimi]
     belge --> bul[BelgeBul]
-    uzlas & kayip & cpsat & bul <-->|araç çağrısı| ajan[Claude ajanı]
+    uzlas & kayip & cpsat & bul <-->|araç çağrısı| ajan[SifirKacak-4B<br/>yedek: Claude]
     ajan --> dogru{Doğrulayıcı}
     dogru -->|kaynaksız rakam| ajan
     dogru -->|geçti| emir[İş emri taslağı<br/>yakalama ya da ölçüm]
@@ -160,7 +180,7 @@ Kod [MIT](LICENSE) lisanslıdır; **veriler bu lisansın dışındadır**. Ayrı
 - TL değerleri donmuş fiyatla hesaplanır. Müdahale maliyetleri ve etkileri varsayımdır; saha teklifiyle değiştirilmelidir.
 - Meşalede (flare) yakılan gaz açık veride yoktur; sayaçtan bulunan yakalama bu yüzden alt sınırdır.
 - Ayrıntılı analiz iki saha içindir; BelgeBul derleminde yalnızca Karabük'ün il belgeleri ve ulusal mevzuat vardır. Karabük sonucu bir emisyon ölçümü değil, ölçüm planıdır.
-- Ajanın canlı başarımı 20 istemle ölçüldü; küme küçük ve istemleri biz yazdık. Doğrulayıcı her koşuyu ayrıca denetler. [Yakalayamadıkları](docs/SISTEM_KARTI_AJAN.md#doğrulayıcı) sistem kartındadır.
+- Ajan küçük kümelerle ölçüldü (Claude 20, kendi modelimiz 40 istek) ve istekleri ekip hazırladı. Kendi modelimiz eğitimindeki cümle kalıplarını yeniden kurar; sorulan soruya serbest cevap yazmaz. Doğrulayıcı her koşuyu ayrıca denetler. [Yakalayamadıkları](docs/SISTEM_KARTI_AJAN.md#doğrulayıcı) sistem kartındadır.
 - Yatay kollektör için yazılan 6,8 hektar ölçülmüş bir alan değildir; motor verimi ve kaçak varsayımından geri hesaplanır ve bantlara göre 0–28 hektar arasında değişir.
 - İş emri taslaktır. Yetkili onayı olmadan sahada uygulanmaz.
 

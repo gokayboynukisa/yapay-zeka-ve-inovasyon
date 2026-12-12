@@ -13,7 +13,7 @@ Biçim ve kurallar [SOZLESME.md](SOZLESME.md) dosyasındadır. Bu klasör, dil m
 | `test_sinav.py` | Sınav betiğini ve 40 isteğin eğitim verisinde geçmediğini sınar |
 | `test_veri.py` | Verinin kurallara uyduğunu ve bölümlerin ayrık olduğunu sınar |
 | `paketle.py` | Windows dizüstüne gidecek zip dosyasını yazar |
-| `veri/` | Üretilmiş dosyalar: 5.000 eğitim, 300 doğrulama, 400 test, 20 ürün istemi. `sinav_istekleri.csv`: Enes'in hazırladığı 40 istek (20 Seymen, 10 Karabük, 10 konu dışı); yaklaşık yarısını kendisi, yarısını bir yapay zekâ asistanı yazdı, bu yüzden gerçek kullanıcı verisi sayılmaz |
+| `veri/` | Üretilmiş dosyalar: 5.000 eğitim, 300 doğrulama, 400 test, 20 ürün istemi. `sinav_istekleri.csv`: Enes'in hazırladığı 40 istek (20 Seymen, 10 Karabük, 10 konu dışı); yaklaşık yarısını kendisi, yarısını bir yapay zekâ asistanı yazdı, bu yüzden gerçek kullanıcı verisi sayılmaz. `salon_istekleri.csv`: yarışma salonundaki insanlardan toplanan 13 cümle |
 
 ## Veri nereden geliyor?
 
@@ -83,7 +83,7 @@ Karabük;yok;yok;düşük güvenli;kaç TL kaybettik;olcum;;ptf;il geneli atık 
 .venv/bin/python egitim/dil/degerlendir.py --veri egitim/dil/veri/test_insan.jsonl --url ...
 ```
 
-`veri/test_insan.ornek.jsonl` yalnızca biçimi gösterir; sonuç olarak raporlanmaz. **`test_insan.jsonl` henüz yazılmadı.**
+`veri/test_insan.ornek.jsonl` yalnızca biçimi gösterir; sonuç olarak raporlanmaz. Elimizdeki küçük kümeler bu hedefe ulaşmaz: `sinav_istekleri.csv` (40, yarısı yapay zekâyla yazıldı) ve `salon_istekleri.csv` (13, yarışma salonundaki insanlardan; kişi adı değiştirildi). İkisi de `sinav.py` ile uçtan uca koşulur, sonuçlar `sonuclar/` klasöründedir.
 
 Yazma görevi için iki kişi, 20 metni hangi modelin yazdığını bilmeden doğruluk, yararlılık ve akıcılık yönünden puanlar:
 
@@ -98,11 +98,11 @@ Yakalama ile ölçüm arasındaki seçim bir sayma işidir: istemde iki ya da da
 
 | Ölçüt | Kural + TF-IDF | %95 aralık |
 |---|---|---|
-| Dört alanın tamamı | %70,0 (126/180) | 60,4–78,9 |
+| Dört alanın tamamı | %74,4 (134/180) | 65,7–82,7 |
 | Tür | %86,1 | 79,6–91,7 |
 | Konu dışı: kesinlik / duyarlılık | %64,4 / %90,5 | 47,5–79,3 / 79,0–100 |
 
-İnce ayarlı model bu sayıları geçmelidir. Basit yöntem sahnedeki 9 hazır isteğin hepsini doğru okur; o istekler modelin katkısını göstermez.
+**Sonuç (12.12.2026):** ince ayarlı model dört alanda %75,6, türde %81,1, konu dışında %63,8 / %88,1 aldı. Yani yönlendirmede basit yöntemi geçmedi; modelin asıl katkısı yazmadadır (%41,8'den %97,3'e). Bu yüzden üründe bütçeyi, türü ve konuyu `api/app/agent/istek.py` de okur ve modelin kararını denetler. Basit yöntem sahnedeki 9 hazır isteğin hepsini doğru okur; o istekler modelin katkısını göstermez.
 
 ## Sonuçları okurken
 

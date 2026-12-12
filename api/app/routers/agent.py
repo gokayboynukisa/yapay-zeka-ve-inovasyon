@@ -10,7 +10,7 @@ from sse_starlette import EventSourceResponse
 
 from ..agent.kosu import Depo, Kosu
 from ..agent.yurut import mod_sec, yurut
-from ..config import DEMO_KEY, HAS_LLM
+from ..config import DEMO_KEY, HAS_LLM, HAS_YEREL
 from ..contracts import AgentRunCreated, AgentRunRequest, VerifyResult, WorkOrder
 
 router = APIRouter(prefix="/agent/runs")
@@ -22,8 +22,8 @@ EN_COK_IDDIA = 30
 EN_COK_KARAKTER = 20_000
 EN_COK_REF = 200
 EN_COK_KALEM = 100
-SAATTE_CANLI = 60  # anahtar sızsa bile fatura sınırlı kalır; dolunca koşu kayıt ya da kural moduyla sürer
-_canli_zamanlar: deque[float] = deque()
+SAATTE_MODEL = 60  # anahtar sızsa bile fatura ve sunucu yükü sınırlı kalır; dolunca koşu kayıt ya da kural moduyla sürer
+_model_zamanlar: deque[float] = deque()
 _istekler: dict[str, deque[float]] = defaultdict(deque)
 
 
@@ -43,18 +43,16 @@ def _anahtar_dogru(anahtar: str | None) -> bool:
     return bool(DEMO_KEY) and hmac.compare_digest((anahtar or "").encode(), DEMO_KEY.encode())
 
 
-def _canli_izinli(anahtar: str | None) -> bool:
-    return HAS_LLM and _anahtar_dogru(anahtar)
-
-
-def _canli_kota() -> bool:
-    """Son bir saatteki canlı koşu sayısı sınırın altındaysa yeni koşuyu sayar ve izin verir."""
-    simdi = time.monotonic()
-    while _canli_zamanlar and simdi - _canli_zamanlar[0] > 3600:
-        _canli_zamanlar.popleft()
-    if len(_canli_zamanlar) >= SAATTE_CANLI:
+def _model_izinli(anahtar: str | None) -> bool:
+    """Dil modeli sunum anahtarı ister. Son bir saatteki koşu sayısı sınırın altındaysa yeni koşuyu sayar ve izin verir."""
+    if not (HAS_YEREL or HAS_LLM) or not _anahtar_dogru(anahtar):
         return False
-    _canli_zamanlar.append(simdi)
+    simdi = time.monotonic()
+    while _model_zamanlar and simdi - _model_zamanlar[0] > 3600:
+        _model_zamanlar.popleft()
+    if len(_model_zamanlar) >= SAATTE_MODEL:
+        return False
+    _model_zamanlar.append(simdi)
     return True
 
 
@@ -81,10 +79,11 @@ async def baslat(istek: AgentRunRequest, request: Request,
         _hiz_siniri(request.client.host if request.client else "?")
     if not _ayrintili_saha_mi(istek.site_id):
         raise HTTPException(404, "Bu saha için ayrıntılı kanıt yok.")
-    canli = _canli_izinli(x_demo_key) and _canli_kota()
-    kosu = Kosu(istek.prompt.strip(), istek.site_id, mod_sec(canli, istek.prompt, istek.site_id))
+    izin = _model_izinli(x_demo_key)
+    mod = mod_sec(istek.prompt, istek.site_id, yerel=izin and HAS_YEREL, canli=izin and HAS_LLM)
+    kosu = Kosu(istek.prompt.strip(), istek.site_id, mod)
     depo.ekle(kosu)
-    gorev = asyncio.create_task(yurut(kosu))
+    gorev = asyncio.create_task(yurut(kosu, canli_yedek=izin and HAS_LLM))
     _gorevler.add(gorev)  # referans tutulmazsa görev yarıda toplanabilir
     gorev.add_done_callback(_gorevler.discard)
     return AgentRunCreated(run_id=kosu.id, mode=kosu.mod)

@@ -2,16 +2,16 @@
 from __future__ import annotations
 
 import json
-import re
 from datetime import date
 from functools import lru_cache
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import istek
 from ..config import DATA
 from ..contracts import IsEmriTipi, LossRequest, Num, OptimizeRequest, SiteDetail
-from .sayilar import OLCEK, Sayi, sayilari_bul, tr_para
+from .sayilar import tr_para
 
 VARSAYILAN_BUTCE_TL = 25_000_000  # varsayım: istemde bütçe yazmıyorsa kullanılır ve iş emrinde belirtilir
 
@@ -103,23 +103,6 @@ def _kart() -> dict:
     return json.loads((DATA / "rakam_karti.json").read_text(encoding="utf-8"))
 
 
-def butce_sayisi(istem: str) -> Sayi | None:
-    """İstemdeki bütçe: 'bütçe' sözcüğüne en yakın tutar; sözcük yoksa kayıp ya da gelir diye anılmayan ilk TL tutarı."""
-    tutarlar = [s for s in sayilari_bul(istem)
-                if (s.boyut == "para" or (s.boyut is None and s.gorunum.split()[-1] in OLCEK))
-                and not re.match(r"[\w\s]{0,12}?(?:dolar|avro|euro|usd|eur|[$€])", istem[s.konum:], re.IGNORECASE)]
-    if yerler := [m.start() for m in re.finditer("bütçe", istem, re.IGNORECASE)]:
-        return min(tutarlar, key=lambda s: min(abs(y - s.konum) for y in yerler), default=None)
-    # Yalnız aynı cümleye bakılır: "100 milyon TL ayırdık. Metan kaybını azalt." isteğinde tutar kayıp değil bütçedir.
-    return next((s for s in tutarlar if s.boyut == "para"
-                 and not re.match(r"[^.?!;\n]{0,25}(?:kayıp|kayb|kaça|açık|zarar|gelir|kazanç|değer)", istem[s.konum:], re.IGNORECASE)), None)
-
-
-def istem_butcesi(istem: str) -> float | None:
-    sayi = butce_sayisi(istem)
-    return sayi.deger if sayi else None
-
-
 def _saha(saha_id: str) -> SiteDetail:
     from .. import evidence
     try:
@@ -148,7 +131,8 @@ def kayip_fiyatla(saha_id: str, girdi: KayipFiyatla) -> dict:
 
 def mudahale_sec(saha_id: str, girdi: MudahaleSec, istem: str) -> dict:
     from .. import optimize
-    istenen = istem_butcesi(istem)
+    # İstekte birden çok tutar varsa hangisinin bütçe olduğunu dil modeli seçebilir; kayıp ve gelir tutarları seçilemez.
+    istenen = girdi.budget_tl if girdi.budget_tl in istek.tutar_adaylari(istem) else istek.butce_tl(istem)
     gereken = VARSAYILAN_BUTCE_TL if istenen is None else istenen
     if abs(gereken - girdi.budget_tl) > 1:
         raise AracHatasi(f"{'İstemdeki bütçe' if istenen is not None else 'İstemde bütçe yok; varsayım'} {tr_para(gereken)}. "

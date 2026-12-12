@@ -30,6 +30,7 @@ sys.path[:0] = [str(DIL), str(KOK / "api")]
 
 from app import evidence, optimize  # noqa: E402
 from app.agent import yerel  # noqa: E402
+from app.agent.istek import butce_tl  # noqa: E402
 from app.agent.kanit_listesi import kanit_listesi as urun_kaniti  # noqa: E402
 from app.agent.kosu import Kosu  # noqa: E402
 from app.agent.sayilar import tr_para, tr_sayi  # noqa: E402
@@ -662,7 +663,7 @@ async def _urun_kosusu(saha: str, istem: str, fiyat: str) -> Kosu:
     kosu = Kosu(istem, saha, "yerel")
     adimlar = [("saha_kaniti", {})]
     if saha == "seymen":
-        butce = yerel.istem_butcesi(istem)
+        butce = butce_tl(istem)
         adimlar += [("kayip_fiyatla", {"scenario": "geri_donus_2023", "price_basis": fiyat}),
                     ("mudahale_sec", {"budget_tl": butce, "idle_case": "kullanilabilir"})]
     else:

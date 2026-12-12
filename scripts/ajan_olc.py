@@ -1,8 +1,9 @@
 """Ajanı sabit bir istem kümesiyle çalıştırır ve dört başarım sayısını yazar.
 
-    python scripts/ajan_olc.py                 20 istem, canlı dil modeli (ANTHROPIC_API_KEY gerekir, ücretlidir)
-    python scripts/ajan_olc.py --mod kural     aynı istemler, dil modeli olmadan
-    python scripts/ajan_olc.py --hazir         arayüzdeki 4 hazır cümleyi canlı çalıştırıp replays/ klasörüne kaydeder
+    LLM_URL=http://127.0.0.1:8080/v1 python scripts/ajan_olc.py     20 istem, kendi modelimiz
+    python scripts/ajan_olc.py --mod canli                          aynı istemler, Claude (ANTHROPIC_API_KEY gerekir, ücretlidir)
+    python scripts/ajan_olc.py --mod kural                          aynı istemler, dil modeli olmadan
+    python scripts/ajan_olc.py --hazir                              arayüzdeki 4 hazır cümleyi çalıştırıp replays/ klasörüne kaydeder
 
 Beklenen sonuçlar istemlerle birlikte, koşudan önce yazılmıştır.
 """
@@ -20,7 +21,7 @@ sys.path.insert(0, str(KOK / "api"))
 
 from app.agent.kosu import Kosu  # noqa: E402
 from app.agent.yurut import yurut  # noqa: E402
-from app.config import HAS_LLM  # noqa: E402
+from app.config import HAS_LLM, HAS_YEREL  # noqa: E402
 
 # (saha, istem, beklenen iş emri tipi); None: iş emri yazılmamalı
 ISTEMLER: list[tuple[str, str, str | None]] = [
@@ -70,10 +71,10 @@ async def olc(istemler: list[tuple[str, str, str | None]], mod: str) -> bool:
         tip = kosu.is_emri.tip if kosu.is_emri else None
         araclar = {o.data["name"] for o in kosu.olaylar if o.type == "tool_call"}
         denetimler = [o.data for o in kosu.olaylar if o.type == "validator"]
-        tamam = tip == beklenen
+        tamam = tip == beklenen and kosu.mod == mod  # yedek modun yazdığı iş emri ölçülen moda sayılmaz
         dogru_tip += tamam
         dogru_arac += beklenen is not None and araclar >= ARACLAR[beklenen]
-        ilk_kabul += beklenen is not None and bool(denetimler) and denetimler[0]["ok"]
+        ilk_kabul += beklenen is not None and kosu.mod == mod and bool(denetimler) and denetimler[0]["ok"]
         reddedilen += sum(len(d["issues"]) for d in denetimler)
         modda_kalan += beklenen is not None and kosu.mod == mod
         print(f"{'+' if tamam else '-'} {saha:8} {kosu.mod:6} {kosu.olaylar[-1].t:6.1f} sn  {tip or 'iş emri yok':12} {istem}")
@@ -88,11 +89,11 @@ async def olc(istemler: list[tuple[str, str, str | None]], mod: str) -> bool:
 
 def main() -> int:
     secenek = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    secenek.add_argument("--mod", choices=("canli", "kural"), default="canli")
+    secenek.add_argument("--mod", choices=("yerel", "canli", "kural"), default="yerel")
     secenek.add_argument("--hazir", action="store_true")
     s = secenek.parse_args()
-    if s.mod == "canli" and not HAS_LLM:
-        print("ANTHROPIC_API_KEY tanımlı değil. Anahtarsız denemek için: --mod kural", file=sys.stderr)
+    if (eksik := {"yerel": not HAS_YEREL and "LLM_URL", "canli": not HAS_LLM and "ANTHROPIC_API_KEY"}.get(s.mod)):
+        print(f"{eksik} tanımlı değil. Dil modeli olmadan denemek için: --mod kural", file=sys.stderr)
         return 2
     if s.hazir:
         os.environ["AGENT_KAYDET"] = "1"

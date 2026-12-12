@@ -1,4 +1,4 @@
-"""Mod seçimi ve yedek zinciri: canlı -> kayıt -> kural. Arayüze her zaman gerçek mod bildirilir."""
+"""Mod seçimi ve yedek zinciri: yerel -> canlı -> kayıt -> kural. Arayüze her zaman gerçek mod bildirilir."""
 from __future__ import annotations
 
 import asyncio
@@ -6,47 +6,56 @@ import logging
 import os
 from typing import Any
 
-from ..config import AGENT_MODEL, AGENT_TIMEOUT_S
+from ..config import AGENT_TIMEOUT_S, MODEL_ADI, YEREL_TIMEOUT_S
 from .canli import canli_kosu, istemci_olustur
 from .kayit import kaydet, kayit_bul, kayittan_oynat
 from .kosu import KapsamDisi, Kosu, KosuHatasi
 from .kural import kural_kosusu
+from .yerel import yerel_kosu
 
 log = logging.getLogger(__name__)
 
 
-def mod_sec(canli_izinli: bool, istem: str, saha_id: str) -> str:
-    if canli_izinli:
+def mod_sec(istem: str, saha_id: str, *, yerel: bool = False, canli: bool = False) -> str:
+    if yerel:
+        return "yerel"
+    if canli:
         return "canli"
     return "kayit" if kayit_bul(istem, saha_id) else "kural"
 
 
-async def _canli(kosu: Kosu, istemci: Any) -> None:
+async def _dil_modeli(kosu: Kosu, istemci: Any) -> None:
+    sure = YEREL_TIMEOUT_S if kosu.mod == "yerel" else AGENT_TIMEOUT_S
     try:
-        async with asyncio.timeout(AGENT_TIMEOUT_S):
-            await canli_kosu(kosu, istemci or istemci_olustur())
+        async with asyncio.timeout(sure):
+            await (yerel_kosu(kosu, istemci) if kosu.mod == "yerel" else canli_kosu(kosu, istemci or istemci_olustur()))
     except TimeoutError:
         raise KosuHatasi("Dil modeli süre sınırında bitiremedi.") from None
     if os.getenv("AGENT_KAYDET") == "1":
         await asyncio.to_thread(kaydet, kosu)
 
 
-async def yurut(kosu: Kosu, istemci: Any = None) -> None:
-    """Koşuyu baştan sona yürütür. Hata fırlatmaz; her durumda 'done' olayıyla biter."""
-    kosu.yay("run_started", mode=kosu.mod, site_id=kosu.saha_id, prompt=kosu.istem,
-             model=AGENT_MODEL if kosu.mod == "canli" else None)
+async def yurut(kosu: Kosu, istemci: Any = None, *, canli_yedek: bool = False) -> None:
+    """Koşuyu baştan sona yürütür. Hata fırlatmaz; her durumda 'done' olayıyla biter.
+
+    canli_yedek: yerel model başaramazsa Claude denenebilir. istemci: testlerin sahte istemcisi, yalnızca ilk mod kullanır.
+    """
+    kosu.yay("run_started", mode=kosu.mod, site_id=kosu.saha_id, prompt=kosu.istem, model=MODEL_ADI.get(kosu.mod))
     try:
-        if kosu.mod == "canli":
+        while kosu.mod in MODEL_ADI:
             try:
-                await _canli(kosu, istemci)
+                await _dil_modeli(kosu, istemci)
+                break
             except KapsamDisi:
                 raise
             except Exception as e:
                 if not isinstance(e, KosuHatasi):
-                    log.exception("Canlı koşu beklenmedik biçimde durdu")
-                neden = str(e) if isinstance(e, KosuHatasi) else "Canlı koşu beklenmedik biçimde durdu."
-                if kosu.is_emri is None:
-                    _yedege_gec(kosu, mod_sec(False, kosu.istem, kosu.saha_id), neden)
+                    log.exception("%s koşusu beklenmedik biçimde durdu", kosu.mod)
+                if kosu.is_emri:  # iş emri hazır, yalnızca kaydı yazılamadı
+                    break
+                neden = str(e) if isinstance(e, KosuHatasi) else "Dil modeli koşusu beklenmedik biçimde durdu."
+                _yedege_gec(kosu, mod_sec(kosu.istem, kosu.saha_id, canli=canli_yedek and kosu.mod == "yerel"), neden)
+                istemci = None
         if kosu.mod == "kayit" and kosu.is_emri is None:
             if kayit := kayit_bul(kosu.istem, kosu.saha_id):
                 kosu.yay("progress", text=f"Kayıttan oynatılıyor ({kayit['kayit_zamani'][:10]}, {kayit['model']}).")

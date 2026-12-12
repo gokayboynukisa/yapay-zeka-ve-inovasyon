@@ -1,7 +1,7 @@
 """Yerel, ince ayarlı dil modeliyle koşu. Biçimler: egitim/dil/SOZLESME.md
 
 Model iki küçük iş yapar: isteği yönlendirir ve iş emrinin cümlelerini yazar. Araçları çağırmak, rakamları
-yerine koymak ve kuralları uygulamak kodun işidir. Yanıt düzelmezse KosuHatasi yükselir, koşu yedek moda geçer.
+yerine koymak ve kuralları uygulamak kodun işidir. Yanıt düzelmezse KosuHatasi yükselir, koşu yedek moda geçer; konu dışı istekte KapsamDisi yükselir, geçmez.
 """
 from __future__ import annotations
 
@@ -15,15 +15,13 @@ from typing import Any, Literal
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from . import cumle_denetimi
-from .araclar import VARSAYILAN_BUTCE_TL, istem_butcesi
+from . import cumle_denetimi, istek
+from ..config import LLM_MODEL, LLM_URL
+from .araclar import VARSAYILAN_BUTCE_TL
 from .kanit_listesi import TANIK_DURUMU, Kanit, doldur, kanit_listesi, kisa_saha, yer_tutucular
-from .kosu import Kosu, KosuHatasi
-from .kural import baska_saha_denetle, konu_gecmiyor
-from .sayilar import _oku, tr_para, yaziyla_yazilmis
+from .kosu import KapsamDisi, Kosu, KosuHatasi
+from .sayilar import tr_para, yaziyla_yazilmis
 
-LLM_URL = os.getenv("LLM_URL", "http://127.0.0.1:8080/v1")
-LLM_MODEL = os.getenv("LLM_MODEL", "SifirKacak-4B")
 LLM_GRAMER = os.getenv("LLM_GRAMER", "1") == "1"  # llama.cpp'ye özgü; başka sunucuda 0 yapılır
 YONLENDIR_S = float(os.getenv("LLM_YONLENDIR_S", "30"))
 YAZ_S = float(os.getenv("LLM_YAZ_S", "75"))
@@ -151,56 +149,6 @@ class Taslak:
         return {"tip": self.tip, "baslik": baslik["text"], "ozet": ozet, "gerekce": gerekce}
 
 
-# --- istemdeki tutarlar ------------------------------------------------------------------------------------
-
-_SAYI_ADI = {"bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10,
-             "yirmi": 20, "otuz": 30, "kırk": 40, "elli": 50, "altmış": 60, "yetmiş": 70, "seksen": 80, "doksan": 90}
-_OLCEK = re.compile(r"(?:(milyar|milyon|bin)(?:[ıiuü]|[ae]|l[ae]|l[ıiuü]k\w*)?|(mlr|mr)|(mln|mio|mn|m)|(k|b))")
-_OLCEK_DEGERI = {"milyar": 10**9, "milyon": 10**6, "bin": 1000}
-
-
-def _olcek(sozcuk: str) -> int:
-    m = _OLCEK.fullmatch(sozcuk)
-    return _OLCEK_DEGERI.get(m[1]) or (10**9 if m[2] else 10**6 if m[3] else 1000) if m else 0
-
-
-def _sayi_oku(s: list[str], i: int) -> tuple[float | None, int]:
-    """i'den başlayan sayı ("25", "yüz elli", "iki buçuk") ve bittiği yer."""
-    if s[i][0].isdigit():
-        deger, i = _oku(s[i])[0], i + 1
-    elif s[i] == "yarım":
-        return 0.5, i + 1
-    else:
-        deger, bas = 0, i
-        while i < len(s) and (s[i] == "yüz" or s[i] in _SAYI_ADI):
-            deger = max(deger, 1) * 100 if s[i] == "yüz" else deger + _SAYI_ADI[s[i]]
-            i += 1
-        if i == bas:
-            return None, i
-    return (deger + 0.5, i + 1) if i < len(s) and s[i] == "buçuk" else (deger, i)
-
-
-def tutar_adaylari(istem: str) -> set[int]:
-    """İstemde geçen bütün tutarlar: '25 mn', 'kırk milyonluk', '12 milyon 500 bin'. Hangisinin bütçe olduğunu
-    model seçer; bu küme yalnızca modelin seçtiği tutarın istemde gerçekten geçtiğini denetler."""
-    s = re.findall(r"\d+(?:[.,]\d+)*|[^\W\d_]+|[$€]", istem.replace("İ", "i").replace("I", "ı").lower())
-    adaylar, i = set(), 0
-    while i < len(s):
-        deger, j = _sayi_oku(s, i)
-        if deger is None:
-            i += 1
-            continue
-        toplam, onceki = 0.0, 10**12
-        while deger is not None and j < len(s) and 0 < (olcek := _olcek(s[j])) < onceki:
-            toplam, onceki, i = toplam + deger * olcek, olcek, j + 1
-            deger, j = _sayi_oku(s, i) if i < len(s) else (None, i)
-        if not toplam:
-            toplam, i = deger, j
-        if toplam >= 10_000 and not (i < len(s) and re.match(r"dolar|avro|euro|usd|eur|[$€]", s[i])):
-            adaylar.add(round(toplam))
-    return adaylar
-
-
 # --- sunucu çağrısı ----------------------------------------------------------------------------------------
 
 def istemci_olustur() -> httpx.AsyncClient:
@@ -273,7 +221,7 @@ def _tip_sec(kosu: Kosu, karar: Karar, kanit: dict) -> str:
     """İş emri tipini tanık sayısı belirler; modelin önerisi farklıysa kod düzeltir ve bunu gösterir."""
     tip = "olcum" if kanit["tanik_ozeti"]["ok"] < 2 else kanit["work_order_type"]
     if karar.is_ == "kapsam_disi":
-        kosu.yay("progress", text=f"Model isteği konu dışı buldu; istekte sahayla ilgili söz ya da bütçe geçtiği için kod sürdürdü: {IS_ADI[tip]}.")
+        kosu.yay("progress", text=f"Model isteği konu dışı buldu; istekte sahayla ilgili söz geçtiği için kod sürdürdü: {IS_ADI[tip]}.")
     elif karar.is_ != tip:
         kosu.yay("progress", text=f"Model {IS_ADI[karar.is_]} önerdi; konuşan tanık sayısı {kanit['tanik_ozeti']['ok']} "
                                   f"olduğu için kod bunu {IS_ADI[tip]} olarak düzeltti.")
@@ -284,16 +232,14 @@ def _tip_sec(kosu: Kosu, karar: Karar, kanit: dict) -> str:
 
 async def _mudahale_sec(kosu: Kosu, karar: Karar) -> dict:
     """Modelin okuduğu bütçe istemde geçiyorsa onunla, geçmiyorsa kodun okuduğu bütçeyle plan yapılır."""
-    istenen = istem_butcesi(kosu.istem)
-    kodun = VARSAYILAN_BUTCE_TL if istenen is None else istenen
-    if karar.butce_tl not in (None, kodun):
-        if karar.butce_tl in tutar_adaylari(kosu.istem):
-            _, plan, tamam = await kosu.arac("mudahale_sec", {"budget_tl": karar.butce_tl, "idle_case": "kullanilabilir"})
-            if tamam:
-                return plan
+    istenen = istek.butce_tl(kosu.istem)
+    butce = VARSAYILAN_BUTCE_TL if istenen is None else istenen
+    if karar.butce_tl in istek.tutar_adaylari(kosu.istem):
+        butce = karar.butce_tl
+    elif karar.butce_tl not in (None, butce):
         kosu.yay("progress", text=f"Modelin okuduğu bütçe ({tr_para(karar.butce_tl)}) istemle doğrulanamadı; "
-                                  f"{tr_para(kodun)} kullanılıyor.")
-    return await _arac(kosu, "mudahale_sec", budget_tl=kodun, idle_case="kullanilabilir")
+                                  f"{tr_para(butce)} kullanılıyor.")
+    return await _arac(kosu, "mudahale_sec", budget_tl=butce, idle_case="kullanilabilir")
 
 
 async def _yaz(kosu: Kosu, istemci: httpx.AsyncClient, tip: str, saha: str) -> None:
@@ -318,23 +264,25 @@ async def _yaz(kosu: Kosu, istemci: httpx.AsyncClient, tip: str, saha: str) -> N
 
 
 async def yerel_kosu(kosu: Kosu, istemci: httpx.AsyncClient | None = None) -> None:
-    """Kanıt -> yönlendirme -> araçlar -> yazım -> doğrulayıcı. Kapsam dışı istekte iş emri olmadan döner."""
+    """Kanıt -> yönlendirme -> araçlar -> yazım -> doğrulayıcı."""
     if istemci is None:
         async with istemci_olustur() as yeni:
             return await yerel_kosu(kosu, yeni)
 
-    baska_saha_denetle(kosu.istem, kosu.saha_id)
+    if aciklama := istek.baska_saha(kosu.istem, kosu.saha_id):
+        raise KapsamDisi(aciklama)
     kanit = await _arac(kosu, "saha_kaniti")
     karar = await _yonlendir(kosu, istemci, kanit)
-    if karar.is_ == "kapsam_disi" and konu_gecmiyor(kosu.istem):  # ilgili isteği geri çevirmemek için ikisi de aynı şeyi söylemeli
-        kosu.yay("progress", text=KAPSAM_DISI, kapsam_disi=True)
-        return
+    # Model tek başına karar vermez: ilgili isteği geri çevirebiliyor, kısa ve ilgisiz soruyu da kaçırabiliyor.
+    if istek.tumuyle_ilgisiz(kosu.istem) or (karar.is_ == "kapsam_disi" and istek.konu_gecmiyor(kosu.istem)):
+        raise KapsamDisi(KAPSAM_DISI)
+    kosu.konu_ici = True
     tip = _tip_sec(kosu, karar, kanit)
     if tip == "yakalama":
         await _arac(kosu, "kayip_fiyatla", scenario="geri_donus_2023", price_basis=karar.fiyat)
         plan = await _mudahale_sec(kosu, karar)
-        if not plan["items"]:  # eğitim verisinde boş plan yok; bu durumu kural planı gerekçesiyle yazar
-            raise KosuHatasi("Bütçe hiçbir iş paketine yetmiyor; iş emrini kural planı yazıyor.")
+        if not plan["items"]:  # eğitim verisinde boş plan yok; bu durumu yedek mod yazar
+            raise KosuHatasi("Bütçe hiçbir iş paketine yetmiyor; yerel model bu durum için eğitilmedi.")
     else:
         await _arac(kosu, "olcum_planla")
         await _arac(kosu, "belge_ara", sorgu=karar.belge_sorgusu or f"{kanit['il']} il geneli atık miktarı ton/ay")

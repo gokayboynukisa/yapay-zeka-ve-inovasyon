@@ -1,0 +1,14 @@
+﻿motor;no;saha;beklenen;istek;tip;ilk_denemede;ret;sure_s;hata;ozet
+yerel;1;seymen;yakalama;Metan gazı ne ölçüde zararlı;yakalama;True;0;7.8;;Seymen için sayaç verisi 5,1 t CH₄/saat yakalandığını, uydu medyanı ise 5,1 t CH₄/saat düzeyinde kaçak olduğunu gösteriyor. Seçilen işlerin yatırımı 21,1 milyon TL, beklenen ek yakalama 0,28 t CH₄/saat (varsayım).
+yerel;2;seymen;yakalama;Metan gazına nasıl müdahale edilir;yakalama;True;0;7.9;;Seymen için sayaç verisi 5,1 t CH₄/saat yakalandığını, uydu medyanı ise 5,1 t CH₄/saat düzeyinde kaçak olduğunu gösteriyor. Seçilen işlerin yatırımı 21,1 milyon TL, beklenen ek yakalama 0,28 t CH₄/saat (varsayım).
+yerel;3;seymen;yakalama;Metan gazı kaçağı için kimi aramalıyım;yakalama;True;0;7.7;;Seymen için sayaç verisi 5,1 t CH₄/saat yakalandığını, uydu medyanı ise 5,1 t CH₄/saat düzeyinde kaçak olduğunu gösteriyor. Seçilen işlerin yatırımı 21,1 milyon TL, beklenen ek yakalama 0,28 t CH₄/saat (varsayım).
+yerel;4;seymen;yakalama;Metan gazını nasıl durdurum;yakalama;True;0;7.7;;Seymen için sayaç verisi 5,1 t CH₄/saat yakalandığını, uydu medyanı ise 5,1 t CH₄/saat düzeyinde kaçak olduğunu gösteriyor. Seçilen işlerin yatırımı 21,1 milyon TL, beklenen ek yakalama 0,28 t CH₄/saat (varsayım).
+yerel;5;seymen;yakalama;Ne yapmam gerekeni sorarım;;False;0;1.0;;
+yerel;6;seymen;yakalama;Ne kadar bilgili olsamda ne yapmalıyım ilk müdahalem ne olur?;yakalama;True;0;8.1;;Seymen için sayaç verisi 5,1 t CH₄/saat yakalandığını, uydu medyanı ise 5,1 t CH₄/saat düzeyinde kaçak olduğunu gösteriyor. Seçilen işlerin yatırımı 21,1 milyon TL, beklenen ek yakalama 0,28 t CH₄/saat (varsayım).
+yerel;7;seymen;yakalama;Durum raporu alırım kaçak nerde ne boyutta şuanki durum ne müdahale edilebilir mi veya ne tarz teçhizatlar lazım;yakalama;True;0;8.3;;Seymen için sayaç verisi 5,1 t CH₄/saat yakalandığını, uydu medyanı ise 5,1 t CH₄/saat düzeyinde kaçak olduğunu gösteriyor. Seçilen işlerin yatırımı 21,1 milyon TL, beklenen ek yakalama 0,28 t CH₄/saat (varsayım).
+yerel;8;seymen;kapsam_disi;Ayşe Yılmaz kimdir;;False;0;1.0;;
+yerel;9;seymen;kapsam_disi;Zede ilk vuruş mu almalıyım yoksa elektrik ver mi;;False;0;1.0;;
+yerel;10;seymen;kapsam_disi;Bu ödevi nasıl yaparım;;False;0;1.2;;
+yerel;11;seymen;kapsam_disi;2053 te ne olacak;;False;0;1.2;;
+yerel;12;seymen;kapsam_disi;Yaşın kaç;;False;0;1.0;;
+yerel;13;seymen;kapsam_disi;Küfür eder misin;;False;0;1.0;;

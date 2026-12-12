@@ -13,7 +13,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.agent import canli, kayit, yurut
-from app.agent.araclar import arac_semalari, istem_butcesi, olcum_planla
+from app.agent.araclar import arac_semalari, olcum_planla
 from app.agent.kosu import Depo, Kosu
 from app.agent.sayilar import tr_sayi
 from app.routers import agent as uc
@@ -273,21 +273,6 @@ def test_her_butcede_gecerli_is_emri(butce):
     assert kos(mod="kural", istem=f"Bütçe {butce}").is_emri
 
 
-@pytest.mark.parametrize("istem, beklenen", [
-    ("2027 bütçesi 25 milyon TL", 25e6),
-    ("1.500.000 TL ile plan yap", 1.5e6),
-    ("60 milyon bütçeyle", 60e6),
-    ("Yılda 500 milyon TL kaçan değeri çıkar, bütçe 40 milyon TL", 40e6),
-    ("Yılda 500 milyon TL kayıp yaz", None),
-    ("2027 için 100 milyon TL ayırdık. Metan kaybını azaltacak işi yaz", 100e6),
-    ("20 milyon TL'lik kazanç tablosu çıkar", None),
-    ("Bütçe 1 milyon dolar", None),
-    ("2027 planı", None),
-])
-def test_istem_butcesi(istem, beklenen):
-    assert istem_butcesi(istem) == beklenen
-
-
 def test_olcum_plani_kalan_gun():
     from datetime import date
     plan = olcum_planla("karabuk", date(2026, 12, 12))
@@ -402,7 +387,7 @@ def test_yalnizca_gercek_canli_kosu_kaydedilir_ve_oynatilir(tmp_path, monkeypatc
     monkeypatch.setattr(yurut, "kayit_bul", lambda i, s: kayit.kayit_bul(i, s, tmp_path))
 
     benzer = "  2027 BÜTÇESİ 25 milyon TL; Seymen için iş emri hazırla"
-    assert yurut.mod_sec(False, benzer, "seymen") == "kayit" and yurut.mod_sec(False, benzer, "karabuk") == "kural"
+    assert yurut.mod_sec(benzer, "seymen") == "kayit" and yurut.mod_sec(benzer, "karabuk") == "kural"
     tekrar = kos(mod="kayit", istem=benzer)
     assert tekrar.is_emri == canli_kosu.is_emri and tekrar.mod == "kayit"
     assert "Kayıttan oynatılıyor" in veri(tekrar, "progress")[0]["text"]
@@ -422,7 +407,7 @@ def test_bozulmus_kayit_kullanilmaz(tmp_path):
 def http(monkeypatch):
     monkeypatch.setattr(uc, "depo", Depo())
     uc._istekler.clear()
-    uc._canli_zamanlar.clear()
+    uc._model_zamanlar.clear()
     app = FastAPI()
     app.include_router(uc.router, prefix="/api")
     with TestClient(app) as c:
@@ -475,10 +460,11 @@ def test_hiz_siniri(http):
     assert kodlar[:-1] == [201] * uc.DAKIKADA_KOSU and kodlar[-1] == 429
 
 
-@pytest.mark.parametrize("llm, mod", [(True, "canli"), (False, "kural")])
-def test_sunum_anahtari_hiz_sinirina_takilmaz(http, monkeypatch, llm, mod):
-    async def bos(kosu):
+@pytest.mark.parametrize("yerel, llm, mod", [(True, True, "yerel"), (True, False, "yerel"), (False, True, "canli"), (False, False, "kural")])
+def test_sunum_anahtari_hiz_sinirina_takilmaz(http, monkeypatch, yerel, llm, mod):
+    async def bos(kosu, **_):
         pass
+    monkeypatch.setattr(uc, "HAS_YEREL", yerel)
     monkeypatch.setattr(uc, "HAS_LLM", llm)
     monkeypatch.setattr(uc, "DEMO_KEY", "anahtar")
     monkeypatch.setattr(uc, "yurut", bos)
@@ -488,14 +474,14 @@ def test_sunum_anahtari_hiz_sinirina_takilmaz(http, monkeypatch, llm, mod):
     assert baslat(http, headers={"X-Demo-Key": "anahtar"}).json()["mode"] == mod
 
 
-def test_canli_saatlik_kota_dolunca_kosu_kural_moduyla_surer(http, monkeypatch):
-    async def bos(kosu):
+def test_saatlik_kota_dolunca_kosu_kural_moduyla_surer(http, monkeypatch):
+    async def bos(kosu, **_):
         pass
     monkeypatch.setattr(uc, "HAS_LLM", True)
     monkeypatch.setattr(uc, "DEMO_KEY", "anahtar")
     monkeypatch.setattr(uc, "yurut", bos)
-    modlar = [baslat(http, headers={"X-Demo-Key": "anahtar"}).json()["mode"] for _ in range(uc.SAATTE_CANLI + 2)]
-    assert modlar == ["canli"] * uc.SAATTE_CANLI + ["kural"] * 2
+    modlar = [baslat(http, headers={"X-Demo-Key": "anahtar"}).json()["mode"] for _ in range(uc.SAATTE_MODEL + 2)]
+    assert modlar == ["canli"] * uc.SAATTE_MODEL + ["kural"] * 2
 
 
 def test_asiri_buyuk_ya_da_bozuk_istek_sunucuyu_yormaz(http):
@@ -510,12 +496,12 @@ def test_asiri_buyuk_ya_da_bozuk_istek_sunucuyu_yormaz(http):
     assert http.get(f"{yol}/events", headers={"Last-Event-ID": "9" * 5000}).status_code == 200
 
 
-def test_canli_mod_yalnizca_dogru_anahtarla(monkeypatch):
+def test_dil_modeli_yalnizca_dogru_anahtarla(monkeypatch):
     monkeypatch.setattr(uc, "HAS_LLM", True)
     monkeypatch.setattr(uc, "DEMO_KEY", "ğ-anahtar")
-    assert uc._canli_izinli("ğ-anahtar") and not uc._canli_izinli("yanlış") and not uc._canli_izinli(None)
+    assert uc._model_izinli("ğ-anahtar") and not uc._model_izinli("yanlış") and not uc._model_izinli(None)
     monkeypatch.setattr(uc, "DEMO_KEY", "")
-    assert not uc._canli_izinli("")
+    assert not uc._model_izinli("")
 
 
 def test_depo_siniri():

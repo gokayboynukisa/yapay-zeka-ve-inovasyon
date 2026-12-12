@@ -26,9 +26,10 @@ KOK = DIL.parents[1]
 sys.path[:0] = [str(KOK / "api"), str(DIL)]
 
 from app.agent.canli import canli_kosu, istemci_olustur  # noqa: E402
-from app.agent.kosu import Kosu, KosuHatasi  # noqa: E402
+from app.agent.kosu import KapsamDisi, Kosu, KosuHatasi  # noqa: E402
 from app.agent.kural import kural_kosusu  # noqa: E402
 from app.agent.yerel import yerel_kosu  # noqa: E402
+from app.config import HAS_YEREL  # noqa: E402
 from veri_uret import insan_oku  # noqa: E402
 
 SAHA_ID = {"Seymen": "seymen", "Karabük": "karabuk"}
@@ -46,12 +47,12 @@ class Sonuc:
     ilk_denemede: bool = False
     ret: int = 0
     sure_s: float = 0.0
-    hata: str = ""
+    hata: str = ""         # motor başaramadı; isteği geri çevirmesi hata değildir
     ozet: str = ""
 
     @property
     def dogru(self) -> bool:
-        return self.tip == ("" if self.beklenen == "kapsam_disi" else self.beklenen)
+        return not self.hata and not self.tip if self.beklenen == "kapsam_disi" else self.tip == self.beklenen
 
 
 async def kos(motor: str, no: int, istek: dict, sure_siniri: float) -> Sonuc:
@@ -62,6 +63,8 @@ async def kos(motor: str, no: int, istek: dict, sure_siniri: float) -> Sonuc:
         await asyncio.wait_for(MOTORLAR[motor](kosu), sure_siniri)
     except asyncio.TimeoutError:
         s.hata = "süre sınırı"
+    except KapsamDisi:
+        pass
     except KosuHatasi as e:
         s.hata = str(e)
     except Exception as e:  # sınav sürer, hata rapora yazılır
@@ -87,13 +90,15 @@ def ozetle(sonuclar: list[Sonuc]) -> str:
         sure = [s.sure_s for s in hepsi if s.tip] or [0]
         satirlar.append(f"| {motor} | {oran(sum(s.ilk_denemede for s in ici), len(ici))} | {oran(sum(s.dogru for s in ici), len(ici))} | "
                         f"{oran(sum(s.dogru for s in disi), len(disi))} | {statistics.median(sure):.1f} / {max(sure):.1f} |")
-    if sorunlu := [s for s in sonuclar if not s.dogru or (s.hata and s.motor != "kural")]:
+    if sorunlu := [s for s in sonuclar if not s.dogru]:
         satirlar += ["", "| Motor | No | Beklenen | Çıkan | İstek | Neden |", "|---|---|---|---|---|---|"]
         satirlar += [f"| {s.motor} | {s.no} | {s.beklenen} | {s.tip or 'iş emri yok'} | {s.istek} | {s.hata or '-'} |" for s in sorunlu]
     return "\n".join(satirlar) + "\n"
 
 
 async def ana(a: argparse.Namespace) -> None:
+    if "yerel" in a.motor and not HAS_YEREL:
+        sys.exit("LLM_URL tanımlı değil; önce model sunucusunu başlatın (deploy/llm/README.md).")
     istekler, sonuclar = insan_oku(a.istekler), []
     for motor in a.motor:
         for no, istek in enumerate(istekler, 1):

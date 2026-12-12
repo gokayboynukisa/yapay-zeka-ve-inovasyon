@@ -18,7 +18,8 @@ const CUMLELER: Record<string, [string, string]> = {
 };
 
 export const MOD: Record<AgentRunCreated["mode"], { ad: string; aciklama: string }> = {
-  canli: { ad: "canlı", aciklama: "Claude şu anda çalışıyor" },
+  yerel: { ad: "kendi modelimiz", aciklama: "SifirKacak-4B, ekibin ince ayarladığı Qwen3-4B" },
+  canli: { ad: "canlı", aciklama: "Claude API" },
   kayit: { ad: "kayıttan", aciklama: "önceki gerçek bir koşunun tekrarı" },
   kural: { ad: "kural tabanlı", aciklama: "dil modeli yok, aynı araçlar sabit sırayla" },
 };
@@ -118,7 +119,7 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
           {mod ? (
             <>Çalışma modu: <b>{mod.ad}</b> <span>({mod.aciklama})</span></>
           ) : (
-            <>Dil modeli: <b>{saglik ? (saglik.llm ? "bağlı" : "bağlı değil") : "bilinmiyor"}</b></>
+            <>Dil modeli: <b>{saglik ? (saglik.llm ? `${saglik.model} bağlı` : "bağlı değil") : "bilinmiyor"}</b></>
           )}
         </p>
       </div>
@@ -140,7 +141,7 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
             ))}
           </ul>
           <details className="anahtar">
-            <summary>Canlı mod anahtarı</summary>
+            <summary>Dil modeli anahtarı</summary>
             <label htmlFor="anahtar">Sunum anahtarı (yalnızca bu sekmede tutulur)</label>
             <input
               id="anahtar"

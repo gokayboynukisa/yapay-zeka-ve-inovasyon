@@ -72,7 +72,7 @@ def _geri_gonderilecek(icerik: list) -> list:
 
 async def canli_kosu(kosu: Kosu, istemci: Any) -> None:
     mesajlar: list[dict] = [{"role": "user", "content": kullanici_mesaji(kosu.saha_id, kosu.istem)}]
-    hatirlatildi = False
+    hatirlatildi, onceki = False, len(kosu.ciktilar)  # yerel modelden kalan çıktılar Claude'un çağrısı sayılmaz
     for _ in range(EN_COK_TUR):
         yanit = await _tur(istemci, kosu, mesajlar)
         # Ret ya da kesilme araç girdisini yarıda bırakabilir; bu yüzden araçlardan önce bakılır.
@@ -87,9 +87,9 @@ async def canli_kosu(kosu: Kosu, istemci: Any) -> None:
         if not cagrilar:
             cevap = " ".join(b.text.strip() for b in icerik if b.type == "text").strip()
             if hatirlatildi:
-                raise KapsamDisi(cevap) if cevap and not kosu.ciktilar else KosuHatasi("Dil modeli iş emrini göndermedi.")
+                raise KapsamDisi(cevap) if cevap and len(kosu.ciktilar) == onceki else KosuHatasi("Dil modeli iş emrini göndermedi.")
             hatirlatildi = True
-            mesajlar.append({"role": "user", "content": GONDER if kosu.ciktilar else KAPSAM_SORUSU})
+            mesajlar.append({"role": "user", "content": GONDER if len(kosu.ciktilar) > onceki else KAPSAM_SORUSU})
             continue
 
         sonuclar = []

@@ -25,7 +25,7 @@ class KosuHatasi(Exception):
 
 
 class KapsamDisi(KosuHatasi):
-    """Dil modeli isteği konu dışı buldu. Yedek moda geçilmez; modelin cevabı kullanıcıya gösterilir."""
+    """İstek konu dışı ya da başka sahayla ilgili. Yedek moda geçilmez; açıklama kullanıcıya gösterilir."""
 
 
 class Kosu:
@@ -36,6 +36,7 @@ class Kosu:
         self.ciktilar: dict[str, dict] = {}
         self.is_emri: WorkOrder | None = None
         self.ret_sayisi = 0
+        self.konu_ici = False  # dil modeli isteği konuyla ilgili buldu mu
         self.bitti = False
         self._cagri = 0
         self._basla = time.monotonic()

@@ -1,7 +1,7 @@
 {
  "surum": 1,
- "kayit_zamani": "2026-12-12T11:04:24+00:00",
- "model": "claude-opus-5-5",
+ "kayit_zamani": "2026-12-12T16:55:52+00:00",
+ "model": "SifirKacak-4B",
  "istem": "Seymen'de kaçan metanın yıllık bedelini çıkar ve 60 milyon TL bütçeyle iş emri taslağı yaz.",
  "site_id": "seymen",
  "olaylar": [
@@ -10,16 +10,16 @@
    "type": "run_started",
    "t": 0.0,
    "data": {
-    "mode": "canli",
+    "mode": "yerel",
     "site_id": "seymen",
     "prompt": "Seymen'de kaçan metanın yıllık bedelini çıkar ve 60 milyon TL bütçeyle iş emri taslağı yaz.",
-    "model": "claude-opus-5-5"
+    "model": "SifirKacak-4B"
    }
   },
   {
    "id": 2,
    "type": "tool_call",
-   "t": 1.38,
+   "t": 0.01,
    "data": {
     "tool_call_id": "t1",
     "name": "saha_kaniti",
@@ -29,7 +29,7 @@
   {
    "id": 3,
    "type": "tool_result",
-   "t": 1.38,
+   "t": 0.01,
    "data": {
     "tool_call_id": "t1",
     "name": "saha_kaniti",
@@ -368,21 +368,21 @@
       }
      ]
     },
-    "ms": 4
+    "ms": 0
    }
   },
   {
    "id": 4,
    "type": "progress",
-   "t": 3.03,
+   "t": 1.34,
    "data": {
-    "text": "Üç tanık da \"ok\", tip yakalama; şimdi fiyatlama ve müdahale seçimini yapıyorum."
+    "text": "Model isteği okudu: yakalama iş emri."
    }
   },
   {
    "id": 5,
    "type": "tool_call",
-   "t": 3.99,
+   "t": 1.34,
    "data": {
     "tool_call_id": "t2",
     "name": "kayip_fiyatla",
@@ -395,7 +395,7 @@
   {
    "id": 6,
    "type": "tool_result",
-   "t": 4.0,
+   "t": 1.34,
    "data": {
     "tool_call_id": "t2",
     "name": "kayip_fiyatla",
@@ -476,13 +476,13 @@
       "Metan brüt sayaç serisinden, TL satılan net MWh'den hesaplanır. Şebekede ikame edilen elektriğin karbonu tCO2e'ye eklenmez."
      ]
     },
-    "ms": 1
+    "ms": 0
    }
   },
   {
    "id": 7,
    "type": "tool_call",
-   "t": 4.0,
+   "t": 1.34,
    "data": {
     "tool_call_id": "t3",
     "name": "mudahale_sec",
@@ -495,7 +495,7 @@
   {
    "id": 8,
    "type": "tool_result",
-   "t": 4.56,
+   "t": 1.38,
    "data": {
     "tool_call_id": "t3",
     "name": "mudahale_sec",
@@ -675,57 +675,96 @@
      },
      "butce_varsayim": false
     },
-    "ms": 560
+    "ms": 39
    }
   },
   {
    "id": 9,
    "type": "progress",
-   "t": 7.24,
+   "t": 2.51,
    "data": {
-    "text": "Fiyatlama ve plan hazır: plan 2023 hedefinin bir kısmını karşılıyor. Şimdi taslağı doğrulayıcıya gönderiyorum."
+    "text": "Başlık: Seymen: motorları doyuracak ek gazın toplanması"
    }
   },
   {
    "id": 10,
+   "type": "progress",
+   "t": 4.55,
+   "data": {
+    "text": "Özet: Seymen için sayaç verisi 5,1 t CH₄/saat yakalandığını, uydu medyanı ise 5,1 t CH₄/saat düzeyinde kaçak olduğunu gösteriyor. Seçilen işlerin yatırımı 41,5 milyon TL, beklenen ek yakalama 0,34 t CH₄/saat (varsayım)."
+   }
+  },
+  {
+   "id": 11,
+   "type": "progress",
+   "t": 5.84,
+   "data": {
+    "text": "Gerekçe: Kapasite faktörü %57; boşta kalan 19,0 MW motor gücü darboğazın gaz toplamada olduğuna işaret ediyor."
+   }
+  },
+  {
+   "id": 12,
+   "type": "progress",
+   "t": 6.94,
+   "data": {
+    "text": "Gerekçe: Eski üretim düzeyine dönüş 37.189 MWh/yıl ek elektrik sağlar; net değeri piyasa fiyatıyla 44,7 milyon TL/yıl."
+   }
+  },
+  {
+   "id": 13,
+   "type": "progress",
+   "t": 8.4,
+   "data": {
+    "text": "Gerekçe: Bütçe 60 milyon TL, seçilen işlerin tutarı 41,5 milyon TL; geri ödeme süresi piyasa fiyatıyla 5,0 yıl (varsayım)."
+   }
+  },
+  {
+   "id": 14,
+   "type": "progress",
+   "t": 9.29,
+   "data": {
+    "text": "Gerekçe: Seçilen işlerin maliyeti teklif alınmadan kesinleşmez."
+   }
+  },
+  {
+   "id": 15,
    "type": "tool_call",
-   "t": 14.65,
+   "t": 9.29,
    "data": {
     "tool_call_id": "t4",
     "name": "is_emri_gonder",
     "input": {
      "tip": "yakalama",
-     "baslik": "Seymen Atık Bertaraf Tesisi – gaz toplama iyileştirme iş emri taslağı",
+     "baslik": "Seymen: motorları doyuracak ek gazın toplanması",
      "ozet": {
-      "text": "Seçilen plan saatte 0,34 t ek metan yakalayarak yılda 74.357 t CO₂e salımı önleyebilir (varsayım); planın tahmini maliyeti 41,5 milyon TL'dir.",
+      "text": "Seymen için sayaç verisi 5,1 t CH₄/saat yakalandığını, uydu medyanı ise 5,1 t CH₄/saat düzeyinde kaçak olduğunu gösteriyor. Seçilen işlerin yatırımı 41,5 milyon TL, beklenen ek yakalama 0,34 t CH₄/saat (varsayım).",
       "refs": [
        {
-        "tool_call_id": "t3",
-        "json_path": "totals.captured_t_h"
+        "tool_call_id": "t1",
+        "json_path": "witnesses[0].value"
        },
        {
-        "tool_call_id": "t3",
-        "json_path": "totals.co2e_t"
+        "tool_call_id": "t1",
+        "json_path": "reconciliation.uncaptured_t_h"
        },
        {
         "tool_call_id": "t3",
         "json_path": "totals.cost_tl"
+       },
+       {
+        "tool_call_id": "t3",
+        "json_path": "totals.captured_t_h"
        }
       ]
      },
      "gerekce": [
       {
-       "text": "Uydu ölçümlerinin medyanı saatte 5,1 t metan gösteriyor (4,0–12,0); bu anlık bir ölçümdür, yıllık envanter değildir.",
+       "text": "Kapasite faktörü %57; boşta kalan 19,0 MW motor gücü darboğazın gaz toplamada olduğuna işaret ediyor.",
        "refs": [
         {
          "tool_call_id": "t1",
-         "json_path": "witnesses[1].value"
-        }
-       ]
-      },
-      {
-       "text": "Motorların 19,0 MW'ı boşta; veriler darboğazın motorda değil gaz toplamada olduğuna işaret ediyor.",
-       "refs": [
+         "json_path": "reconciliation.capacity_factor"
+        },
         {
          "tool_call_id": "t1",
          "json_path": "reconciliation.idle_mw"
@@ -733,7 +772,7 @@
        ]
       },
       {
-       "text": "Üretimin 2023 düzeyine dönmesi yılda 37.189 MWh net elektrik ve PTF ile 44,7 milyon TL net gelir anlamına gelir (işletme gideri varsayımıyla).",
+       "text": "Eski üretim düzeyine dönüş 37.189 MWh/yıl ek elektrik sağlar; net değeri piyasa fiyatıyla 44,7 milyon TL/yıl.",
        "refs": [
         {
          "tool_call_id": "t2",
@@ -746,21 +785,16 @@
        ]
       },
       {
-       "text": "2023 hedefine dönüş yılda 199.186 t CO₂e önleyebilir; seçilen planın 74.357 t CO₂e değeri bu hedefin yalnızca bir kısmını karşılar.",
+       "text": "Bütçe 60 milyon TL, seçilen işlerin tutarı 41,5 milyon TL; geri ödeme süresi piyasa fiyatıyla 5,0 yıl (varsayım).",
        "refs": [
         {
-         "tool_call_id": "t2",
-         "json_path": "results.co2e_t.low"
+         "tool_call_id": "t3",
+         "json_path": "butce"
         },
         {
          "tool_call_id": "t3",
-         "json_path": "totals.co2e_t"
-        }
-       ]
-      },
-      {
-       "text": "Plan M1 dikey kuyu ve toplama hattı genişletme ile M2 aktif hücrede yatay kollektörden oluşur; PTF ile geri ödeme süresi 5,0 yıldır (varsayım).",
-       "refs": [
+         "json_path": "totals.cost_tl"
+        },
         {
          "tool_call_id": "t3",
          "json_path": "totals.payback_ptf_years"
@@ -768,7 +802,7 @@
        ]
       },
       {
-       "text": "Plan merkez varsayımlara bağlıdır; siparişten önce toplama hattı haritası istenmelidir.",
+       "text": "Seçilen işlerin maliyeti teklif alınmadan kesinleşmez.",
        "refs": []
       }
      ]
@@ -776,56 +810,55 @@
    }
   },
   {
-   "id": 11,
+   "id": 16,
    "type": "validator",
-   "t": 14.66,
+   "t": 9.29,
    "data": {
     "attempt": 1,
     "ok": true,
-    "checked": 37,
+    "checked": 34,
     "issues": []
    }
   },
   {
-   "id": 12,
+   "id": 17,
    "type": "work_order",
-   "t": 14.66,
+   "t": 9.29,
    "data": {
     "work_order": {
      "tip": "yakalama",
      "saha_id": "seymen",
      "saha": "Seymen Atık Bertaraf Tesisi",
-     "baslik": "Seymen Atık Bertaraf Tesisi – gaz toplama iyileştirme iş emri taslağı",
+     "baslik": "Seymen: motorları doyuracak ek gazın toplanması",
      "ozet": {
-      "text": "Seçilen plan saatte 0,34 t ek metan yakalayarak yılda 74.357 t CO₂e salımı önleyebilir (varsayım); planın tahmini maliyeti 41,5 milyon TL'dir.",
+      "text": "Seymen için sayaç verisi 5,1 t CH₄/saat yakalandığını, uydu medyanı ise 5,1 t CH₄/saat düzeyinde kaçak olduğunu gösteriyor. Seçilen işlerin yatırımı 41,5 milyon TL, beklenen ek yakalama 0,34 t CH₄/saat (varsayım).",
       "refs": [
        {
-        "tool_call_id": "t3",
-        "json_path": "totals.captured_t_h"
+        "tool_call_id": "t1",
+        "json_path": "witnesses[0].value"
        },
        {
-        "tool_call_id": "t3",
-        "json_path": "totals.co2e_t"
+        "tool_call_id": "t1",
+        "json_path": "reconciliation.uncaptured_t_h"
        },
        {
         "tool_call_id": "t3",
         "json_path": "totals.cost_tl"
+       },
+       {
+        "tool_call_id": "t3",
+        "json_path": "totals.captured_t_h"
        }
       ]
      },
      "gerekce": [
       {
-       "text": "Uydu ölçümlerinin medyanı saatte 5,1 t metan gösteriyor (4,0–12,0); bu anlık bir ölçümdür, yıllık envanter değildir.",
+       "text": "Kapasite faktörü %57; boşta kalan 19,0 MW motor gücü darboğazın gaz toplamada olduğuna işaret ediyor.",
        "refs": [
         {
          "tool_call_id": "t1",
-         "json_path": "witnesses[1].value"
-        }
-       ]
-      },
-      {
-       "text": "Motorların 19,0 MW'ı boşta; veriler darboğazın motorda değil gaz toplamada olduğuna işaret ediyor.",
-       "refs": [
+         "json_path": "reconciliation.capacity_factor"
+        },
         {
          "tool_call_id": "t1",
          "json_path": "reconciliation.idle_mw"
@@ -833,7 +866,7 @@
        ]
       },
       {
-       "text": "Üretimin 2023 düzeyine dönmesi yılda 37.189 MWh net elektrik ve PTF ile 44,7 milyon TL net gelir anlamına gelir (işletme gideri varsayımıyla).",
+       "text": "Eski üretim düzeyine dönüş 37.189 MWh/yıl ek elektrik sağlar; net değeri piyasa fiyatıyla 44,7 milyon TL/yıl.",
        "refs": [
         {
          "tool_call_id": "t2",
@@ -846,21 +879,16 @@
        ]
       },
       {
-       "text": "2023 hedefine dönüş yılda 199.186 t CO₂e önleyebilir; seçilen planın 74.357 t CO₂e değeri bu hedefin yalnızca bir kısmını karşılar.",
+       "text": "Bütçe 60 milyon TL, seçilen işlerin tutarı 41,5 milyon TL; geri ödeme süresi piyasa fiyatıyla 5,0 yıl (varsayım).",
        "refs": [
         {
-         "tool_call_id": "t2",
-         "json_path": "results.co2e_t.low"
+         "tool_call_id": "t3",
+         "json_path": "butce"
         },
         {
          "tool_call_id": "t3",
-         "json_path": "totals.co2e_t"
-        }
-       ]
-      },
-      {
-       "text": "Plan M1 dikey kuyu ve toplama hattı genişletme ile M2 aktif hücrede yatay kollektörden oluşur; PTF ile geri ödeme süresi 5,0 yıldır (varsayım).",
-       "refs": [
+         "json_path": "totals.cost_tl"
+        },
         {
          "tool_call_id": "t3",
          "json_path": "totals.payback_ptf_years"
@@ -868,7 +896,7 @@
        ]
       },
       {
-       "text": "Plan merkez varsayımlara bağlıdır; siparişten önce toplama hattı haritası istenmelidir.",
+       "text": "Seçilen işlerin maliyeti teklif alınmadan kesinleşmez.",
        "refs": []
       }
      ],
@@ -1041,9 +1069,9 @@
    }
   },
   {
-   "id": 13,
+   "id": 18,
    "type": "tool_result",
-   "t": 14.66,
+   "t": 9.29,
    "data": {
     "tool_call_id": "t4",
     "name": "is_emri_gonder",
@@ -1051,9 +1079,9 @@
     "output": {
      "kaynak_id": "t4",
      "kabul": true,
-     "denetlenen_rakam": 37
+     "denetlenen_rakam": 34
     },
-    "ms": 9
+    "ms": 2
    }
   }
  ],
@@ -1645,37 +1673,36 @@
   "tip": "yakalama",
   "saha_id": "seymen",
   "saha": "Seymen Atık Bertaraf Tesisi",
-  "baslik": "Seymen Atık Bertaraf Tesisi – gaz toplama iyileştirme iş emri taslağı",
+  "baslik": "Seymen: motorları doyuracak ek gazın toplanması",
   "ozet": {
-   "text": "Seçilen plan saatte 0,34 t ek metan yakalayarak yılda 74.357 t CO₂e salımı önleyebilir (varsayım); planın tahmini maliyeti 41,5 milyon TL'dir.",
+   "text": "Seymen için sayaç verisi 5,1 t CH₄/saat yakalandığını, uydu medyanı ise 5,1 t CH₄/saat düzeyinde kaçak olduğunu gösteriyor. Seçilen işlerin yatırımı 41,5 milyon TL, beklenen ek yakalama 0,34 t CH₄/saat (varsayım).",
    "refs": [
     {
-     "tool_call_id": "t3",
-     "json_path": "totals.captured_t_h"
+     "tool_call_id": "t1",
+     "json_path": "witnesses[0].value"
     },
     {
-     "tool_call_id": "t3",
-     "json_path": "totals.co2e_t"
+     "tool_call_id": "t1",
+     "json_path": "reconciliation.uncaptured_t_h"
     },
     {
      "tool_call_id": "t3",
      "json_path": "totals.cost_tl"
+    },
+    {
+     "tool_call_id": "t3",
+     "json_path": "totals.captured_t_h"
     }
    ]
   },
   "gerekce": [
    {
-    "text": "Uydu ölçümlerinin medyanı saatte 5,1 t metan gösteriyor (4,0–12,0); bu anlık bir ölçümdür, yıllık envanter değildir.",
+    "text": "Kapasite faktörü %57; boşta kalan 19,0 MW motor gücü darboğazın gaz toplamada olduğuna işaret ediyor.",
     "refs": [
      {
       "tool_call_id": "t1",
-      "json_path": "witnesses[1].value"
-     }
-    ]
-   },
-   {
-    "text": "Motorların 19,0 MW'ı boşta; veriler darboğazın motorda değil gaz toplamada olduğuna işaret ediyor.",
-    "refs": [
+      "json_path": "reconciliation.capacity_factor"
+     },
      {
       "tool_call_id": "t1",
       "json_path": "reconciliation.idle_mw"
@@ -1683,7 +1710,7 @@
     ]
    },
    {
-    "text": "Üretimin 2023 düzeyine dönmesi yılda 37.189 MWh net elektrik ve PTF ile 44,7 milyon TL net gelir anlamına gelir (işletme gideri varsayımıyla).",
+    "text": "Eski üretim düzeyine dönüş 37.189 MWh/yıl ek elektrik sağlar; net değeri piyasa fiyatıyla 44,7 milyon TL/yıl.",
     "refs": [
      {
       "tool_call_id": "t2",
@@ -1696,21 +1723,16 @@
     ]
    },
    {
-    "text": "2023 hedefine dönüş yılda 199.186 t CO₂e önleyebilir; seçilen planın 74.357 t CO₂e değeri bu hedefin yalnızca bir kısmını karşılar.",
+    "text": "Bütçe 60 milyon TL, seçilen işlerin tutarı 41,5 milyon TL; geri ödeme süresi piyasa fiyatıyla 5,0 yıl (varsayım).",
     "refs": [
      {
-      "tool_call_id": "t2",
-      "json_path": "results.co2e_t.low"
+      "tool_call_id": "t3",
+      "json_path": "butce"
      },
      {
       "tool_call_id": "t3",
-      "json_path": "totals.co2e_t"
-     }
-    ]
-   },
-   {
-    "text": "Plan M1 dikey kuyu ve toplama hattı genişletme ile M2 aktif hücrede yatay kollektörden oluşur; PTF ile geri ödeme süresi 5,0 yıldır (varsayım).",
-    "refs": [
+      "json_path": "totals.cost_tl"
+     },
      {
       "tool_call_id": "t3",
       "json_path": "totals.payback_ptf_years"
@@ -1718,7 +1740,7 @@
     ]
    },
    {
-    "text": "Plan merkez varsayımlara bağlıdır; siparişten önce toplama hattı haritası istenmelidir.",
+    "text": "Seçilen işlerin maliyeti teklif alınmadan kesinleşmez.",
     "refs": []
    }
   ],

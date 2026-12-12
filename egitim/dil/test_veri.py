@@ -25,6 +25,7 @@ import veri_uret as v  # noqa: E402
 from app.agent.araclar import BelgeAra, belge_ara, saha_kaniti  # noqa: E402
 from app.agent import cumle_denetimi as cd  # noqa: E402
 from app.agent import yerel  # noqa: E402
+from app.agent.istek import tutar_adaylari  # noqa: E402
 from app.agent.kanit_listesi import Kanit  # noqa: E402
 from app.agent.verifier import verify, yol_coz  # noqa: E402
 from kaliplar import istek_egitim, istek_test, sahalar, tutar, yaz_egitim, yaz_test  # noqa: E402
@@ -399,7 +400,7 @@ def test_butce_etiketi_urunun_okuyucusuyla_uyusur():
     """Etiketteki tutarı, başka birinin yazdığı okuyucu da istekte bulabilmeli."""
     butceli = [(json.loads(yanit(o))["butce_tl"], istem(o).split("İSTEK: ")[1], o["kimlik"]) for o in gorev(HEPSI, "yonlendir")]
     butceli = [(b, i, k) for b, i, k in butceli if b and b >= 10_000]
-    kacan = [(b, i) for b, i, k in butceli if "aksansiz" not in k and "hatali" not in k and b not in yerel.tutar_adaylari(i)]
+    kacan = [(b, i) for b, i, k in butceli if "aksansiz" not in k and "hatali" not in k and b not in tutar_adaylari(i)]
     print(f"\nürünün okuyucusu: {len(kacan)}/{len(butceli)} etiketi bulamadı; ilk üçü: {kacan[:3]}")
     assert len(kacan) <= 0.02 * len(butceli)
 

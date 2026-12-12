@@ -40,7 +40,7 @@ services:
       retries: 6
       start_period: 90s
 
-  # depends_on yok: model açılmazsa da site çalışır, ajan kural planına düşer.
+  # depends_on yok: model açılmazsa da site çalışır, ajan sıradaki yedek moda geçer.
   api:
     environment:
       LLM_URL: http://llm:8080/v1

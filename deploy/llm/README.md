@@ -1,6 +1,6 @@
 # Yerel dil modeli sunucusu
 
-İnce ayarlı model (`SifirKacak-4B`, tabanı Qwen3-4B), GGUF dosyası olarak [llama.cpp](https://github.com/ggml-org/llama.cpp) sunucusunda çalışır. API ona OpenAI uyumlu adresten bağlanır; anahtar yoktur, istek makineden dışarı çıkmaz. Model kapalıysa site çalışmayı sürdürür: ajan kural planına düşer ve arayüz bunu gösterir.
+İnce ayarlı model (`SifirKacak-4B`, tabanı Qwen3-4B), GGUF dosyası olarak [llama.cpp](https://github.com/ggml-org/llama.cpp) sunucusunda çalışır. API ona OpenAI uyumlu adresten bağlanır; yerel modelin isteği makineden dışarı çıkmaz. Model kapalıysa ya da yazamazsa ajan sıradaki moda geçer (`ANTHROPIC_API_KEY` tanımlıysa Claude, sonra kayıt, sonra kural planı) ve arayüz bunu gösterir.
 
 ## GGUF dosyası
 
@@ -12,12 +12,14 @@ Kopyaladıktan sonra iki tarafta da `sha256sum` (Mac: `shasum -a 256`) çalışt
 
 ## Sunucuda (8 vCPU, 16 GB, GPU yok)
 
+**Ölçüldü, sahne için yavaş:** aynı boyuttaki ham Qwen3-4B bu sunucuda saniyede 4,2 belirteç yazdı, bir iş emri 63 saniye sürdü (12.12.2026). Bu yüzden model sunum bilgisayarında çalışır; aşağıdaki kurulum GPU'lu ya da daha hızlı bir sunucu içindir.
+
 Sunucudaki `.env` dosyasına eklenir:
 
 ```
 COMPOSE_FILE=docker-compose.yml:deploy/llm/compose.llm.yml
 LLM_MODEL_KLASORU=/srv/hackathon/modeller
-AGENT_TIMEOUT_S=150
+YEREL_TIMEOUT_S=150
 ```
 
 `COMPOSE_FILE` sayesinde `deploy/yayinla.sh` değişmeden iki dosyayı birlikte kullanır. Elle başlatmak için:
@@ -48,7 +50,7 @@ llama-server -m SifirKacak-4B-Q4_K_M.gguf --alias SifirKacak-4B \
 Windows'ta komutu tek satırda, `llama-server.exe` ile yazın. `--port` her zaman verilir; varsayılan port sürüme göre değişir. API'yi aynı bilgisayarda başlatın:
 
 ```bash
-LLM_URL=http://127.0.0.1:8080/v1 make calistir
+LLM_URL=http://127.0.0.1:8080/v1 DEMO_KEY=sahne make calistir
 ```
 
 Modeli salon ağına açmayın (`--host 0.0.0.0` kullanmayın); sunucuda parola yoktur.
@@ -66,7 +68,7 @@ curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/
  | python3 -c 'import json,sys; y=json.load(sys.stdin); t=y["timings"]; print(y["choices"][0]["message"]["content"]); print("bitiş:", y["choices"][0]["finish_reason"], "| okuma", round(t["prompt_per_second"]), "bel/sn | yazma", round(t["predicted_per_second"], 1), "bel/sn | toplam", round((t["prompt_ms"]+t["predicted_ms"])/1000, 1), "sn")'
 ```
 
-Bir koşuda iki çağrı vardır: yönlendirme (yaklaşık 80 belirteç okur, 40 yazar) ve yazım (yaklaşık 400 okur, 230 yazar; en çok 300). Yazım 75 saniyeyi aşarsa koşu kural planına düşer. Sunucudaki gerçek süre henüz ölçülmedi; ölçünce buraya yazın.
+Bir koşuda iki çağrı vardır: yönlendirme (yaklaşık 80 belirteç okur, 40 yazar) ve yazım (yaklaşık 400 okur, 230 yazar; en çok 300). Koşunun tamamı `YEREL_TIMEOUT_S` süresini aşarsa sıradaki moda geçilir. Apple M4'te (Metal) saniyede 32 belirteç, bir iş emri 8–13 saniye ölçüldü.
 
 `bitiş: length` görülüyorsa model durma belirtecini üretmiyor demektir. GGUF içindeki sohbet şablonu ve `<|im_end|>` ayarı kontrol edilir.
 
@@ -74,7 +76,8 @@ Bir koşuda iki çağrı vardır: yönlendirme (yaklaşık 80 belirteç okur, 40
 
 | Değişken | Varsayılan | Anlamı |
 |---|---|---|
-| `LLM_URL` | `http://127.0.0.1:8080/v1` | Sunucu adresi; compose bunu `http://llm:8080/v1` yapar |
+| `LLM_URL` | boş: yerel model kullanılmaz | Sunucu adresi, ör. `http://127.0.0.1:8080/v1`; compose bunu `http://llm:8080/v1` yapar |
+| `YEREL_TIMEOUT_S` | `75` | Yerel koşunun toplam süresi (saniye): yönlendirme, araçlar, en çok iki taslak |
 | `LLM_MODEL` | `SifirKacak-4B` | `--alias` ile aynı ad |
 | `LLM_GRAMER` | `1` | Yanıt biçimini GBNF ile zorlar. llama.cpp dışındaki sunucuda `0` |
 | `LLM_YONLENDIR_S`, `LLM_YAZ_S` | `30`, `75` | Çağrı başına süre sınırı (saniye) |

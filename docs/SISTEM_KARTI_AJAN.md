@@ -10,7 +10,9 @@ Taslağı onaylayan her zaman yetkili kişidir. Sistem hiçbir işlemi kendiliğ
 
 | İş | Kim yapar |
 |---|---|
-| Hangi aracın çağrılacağı, Türkçe metin | Claude (`claude-opus-5-5`) ya da kural planı |
+| Bütçeyi ve fiyat tabanını istekten okumak, Türkçe metin | Kendi modelimiz `SifirKacak-4B` (Qwen3-4B ince ayarı); yedeği Claude (`claude-opus-5-5`), sonra kural planı |
+| İş emrinin türü (yakalama ya da ölçüm) | Sunucu, konuşan tanık sayısından |
+| İsteğin konu dışı olduğu | Yerel modda model ve kod birlikte (`app/agent/istek.py`): konuya yakın hiçbir söz yoksa kod, yalnızca uzak sözler varsa model karar verir |
 | Metan, TL ve tCO2e hesabı | `app/evidence.py`, `app/loss.py` |
 | Müdahale seçimi | CP-SAT, `app/optimize.py` |
 | Müdahale kalemleri, toplamlar, ölçüm adımları, uyarılar, güven | Sunucu, araç çıktılarından |
@@ -20,7 +22,7 @@ Taslağı onaylayan her zaman yetkili kişidir. Sistem hiçbir işlemi kendiliğ
 
 `saha_kaniti` · `kayip_fiyatla` · `mudahale_sec` · `olcum_planla` · `belge_ara` · `is_emri_gonder`
 
-Koşu tek sahaya bağlıdır; saha kimliğini model değil sunucu verir. İstemde bütçe yazıyorsa araç başka bir bütçeyle çalışmaz.
+Koşu tek sahaya bağlıdır; saha kimliğini model değil sunucu verir. İstemde bütçe yazıyorsa araç istemde geçmeyen bir bütçeyle çalışmaz; kayıp, gelir ya da geçen yıl diye anılan tutar bütçe sayılmaz.
 
 ## Doğrulayıcı
 
@@ -37,7 +39,7 @@ Reddettikleri:
 - ölçüm iş emrinin herhangi bir yerinde para tutarı, değiştirilmiş iş emri tipi ya da "TASLAK" damgası,
 - koşu bittikten sonra değiştirilen saha, tarih, güven, kalem ya da toplam listesi.
 
-İlk ret sorun listesiyle modele döner. İkinci ret canlı koşuyu bitirir ve kural planı devreye girer.
+İlk ret sorun listesiyle modele döner. İkinci ret o modelin koşusunu bitirir ve sıradaki mod devreye girer.
 
 **Ölçüm (12.12.2026):** Kural planının iş emri metnindeki her hane, öteki dokuz rakamla tek tek değiştirildi. Seymen'de 738 bozmanın 733'ü (%99,3), Karabük'te 378 bozmanın 374'ü (%98,9) reddedildi. Geçenlerin biri bütçenin 25 yerine 21 milyon TL yazılmasıdır (plan maliyeti 21,1 milyon TL); ötekiler yıl rakamıdır. Yeniden üretmek için: `pytest tests/test_agent.py -k bozma`.
 
@@ -53,15 +55,18 @@ Reddettikleri:
 
 | Mod | Ne zaman | Arayüzde |
 |---|---|---|
-| `canli` | Sunucuda API anahtarı var ve istek doğru `X-Demo-Key` taşıyor | canlı |
-| `kayit` | Aynı istem için gerçek bir canlı koşunun kaydı var | kayıttan |
+| `yerel` | Sunucuda `LLM_URL` tanımlı ve istek doğru `X-Demo-Key` taşıyor | kendi modelimiz |
+| `canli` | Yerel model yok ya da yazamadı; sunucuda API anahtarı var ve `X-Demo-Key` doğru | canlı |
+| `kayit` | Aynı istem için gerçek bir dil modeli koşusunun kaydı var | kayıttan |
 | `kural` | Diğer bütün durumlar | dil modeli yok |
 
 Kural modu cümleyi yorumlamaz, yalnızca bütçeyi okur ve bunu ilk satırda söyler. Konu dışı ya da başka bir sahayı soran istekte iş emri yazmaz.
 
-Sunum anahtarıyla saatte en çok 60 canlı koşu yapılır; kota dolunca koşu `kayit` ya da `kural` moduyla sürer.
+Sunum anahtarıyla saatte en çok 60 dil modeli koşusu yapılır; kota dolunca koşu `kayit` ya da `kural` moduyla sürer.
 
-Canlı koşu süre sınırına, hız sınırına, rete ya da ağ hatasına takılırsa aynı koşu `kayit` ya da `kural` moduyla sürer. Geçiş `fallback` olayıyla bildirilir.
+Sıra `yerel` → `canli` → `kayit` → `kural` biçimindedir. Bir mod süre sınırına, rete ya da ağ hatasına takılırsa aynı koşu sıradaki modla sürer; geçiş `fallback` olayıyla bildirilir. Konu dışı ve başka sahayı soran istekte yedeğe geçilmez, istek geri çevrilir.
+
+Yerel modda model **rakam yazmaz**: `{K1}` gibi yer tutucu yazar, kod bunları araç çıktısındaki değerle doldurur ve kaynağını ekler. Üretim biçimi gramerle (GBNF) sınırlıdır; her satır, ekrana düşmeden önce kanıtla çelişki için de denetlenir.
 
 ## Belge arama (BelgeBul)
 
@@ -75,7 +80,8 @@ Sayfa numarası PDF sayfasıdır, belgenin altında basılı numara değildir. Y
 
 ## Sınırlar
 
-- Canlı yol 12.12.2026'da gerçek Claude API'siyle, beklenen sonucu önceden yazılmış 20 istemle ölçüldü (`scripts/ajan_olc.py`). İlk tur 18/20: iki konu dışı isteğe iş emri yazıldı. Düzeltmeden sonra 20/20; iş emri beklenen 16 koşunun 12'sinde doğrulayıcı ilk denemede, 4'ünde tek düzeltmeyle kabul etti. İstemleri ekip yazdı; küme küçüktür ve bağımsız değildir. Birim testleri sahte ağ katmanı kullanır.
+- Kendi modelimiz 400 soruluk testte yazmada %97,3, isteğin türünü bilmede %81,1 aldı; tür bu yüzden koda bırakıldı. Ekibin hazırladığı 40 istekte yazdığı 26 iş emrinin 26'sı ([sonuç](../egitim/dil/sonuclar/sinav_yerel.md)), salondaki insanlardan toplanan 13 cümlede 6'sının 6'sı ilk denemede geçti ([sonuç](../egitim/dil/sonuclar/sinav_salon.md)). Model, sorulan sorunun ayrıntısını yanıtlamaz: aynı kanıtla aynı iş emrini yazar. Yazdığı cümlelerin %95'i eğitimdeki kalıplarla aynıdır.
+- Claude yolu 12.12.2026'da gerçek Claude API'siyle, beklenen sonucu önceden yazılmış 20 istemle ölçüldü (`scripts/ajan_olc.py`). İlk tur 18/20: iki konu dışı isteğe iş emri yazıldı. Düzeltmeden sonra 20/20; iş emri beklenen 16 koşunun 12'sinde doğrulayıcı ilk denemede, 4'ünde tek düzeltmeyle kabul etti. İstemleri ekip yazdı; küme küçüktür ve bağımsız değildir. Birim testleri sahte ağ katmanı kullanır.
 - Koşular bellekte tutulur; sunucu yeniden başlayınca silinir. En çok 200 koşu saklanır.
 - Uydu değerleri anlık taramadır, yıllık envanter değildir. Müdahale maliyet ve etkileri varsayımdır.
 - İstemdeki talimatlar rakamları değiştiremez: bütçe dışındaki istem rakamları kaynak sayılmaz.
