@@ -24,6 +24,14 @@ export const MOD: Record<AgentRunCreated["mode"], { ad: string; aciklama: string
   kural: { ad: "kural tabanlı", aciklama: "dil modeli yok, aynı araçlar sabit sırayla" },
 };
 
+const HAZIR_METIN = "SifirKacak-4B bu metni önceden yazdı; hesap, rakamlar ve denetim şimdi yapıldı";
+
+function dilModeli(s: Saglik | null): string {
+  if (!s) return "bilinmiyor";
+  if (s.yazilmis && !s.canli_yerel) return `${s.model} (metinler önceden yazıldı)`;
+  return s.llm ? s.model : "bağlı değil";
+}
+
 const ANAHTAR_YERI = "sifir-kacak-demo-anahtari";
 
 interface Kosu {
@@ -110,7 +118,8 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
     if (istem.trim()) void baslat(istem.trim());
   };
 
-  const mod = kosu.mod && MOD[kosu.mod];
+  const hazir = kosu.mod === "yerel" && kosu.iz.some((s) => (s.ham as { hazir?: boolean } | null)?.hazir);
+  const mod = kosu.mod && { ...MOD[kosu.mod], ...(hazir && { aciklama: HAZIR_METIN }) };
   return (
     <section className="bolum ajan" aria-labelledby="ajan-baslik">
       <div className="ajan-ust">
@@ -119,7 +128,7 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
           {mod ? (
             <>Çalışma modu: <b>{mod.ad}</b> <span>({mod.aciklama})</span></>
           ) : (
-            <>Dil modeli: <b>{saglik ? (saglik.llm ? `${saglik.model} bağlı` : "bağlı değil") : "bilinmiyor"}</b></>
+            <>Dil modeli: <b>{dilModeli(saglik)}</b></>
           )}
         </p>
       </div>

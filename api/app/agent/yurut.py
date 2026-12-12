@@ -9,7 +9,7 @@ from typing import Any
 from ..config import AGENT_TIMEOUT_S, MODEL_ADI, YEREL_TIMEOUT_S
 from .canli import canli_kosu, istemci_olustur
 from .kayit import kaydet, kayit_bul, kayittan_oynat
-from .kosu import KapsamDisi, Kosu, KosuHatasi
+from .kosu import BosPlan, KapsamDisi, Kosu, KosuHatasi
 from .kural import kural_kosusu
 from .yerel import yerel_kosu
 
@@ -54,7 +54,8 @@ async def yurut(kosu: Kosu, istemci: Any = None, *, canli_yedek: bool = False) -
                 if kosu.is_emri:  # iş emri hazır, yalnızca kaydı yazılamadı
                     break
                 neden = str(e) if isinstance(e, KosuHatasi) else "Dil modeli koşusu beklenmedik biçimde durdu."
-                _yedege_gec(kosu, mod_sec(kosu.istem, kosu.saha_id, canli=canli_yedek and kosu.mod == "yerel"), neden)
+                claude = canli_yedek and kosu.mod == "yerel" and not isinstance(e, BosPlan)
+                _yedege_gec(kosu, "kural" if isinstance(e, BosPlan) else mod_sec(kosu.istem, kosu.saha_id, canli=claude), neden)
                 istemci = None
         if kosu.mod == "kayit" and kosu.is_emri is None:
             if kayit := kayit_bul(kosu.istem, kosu.saha_id):

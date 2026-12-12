@@ -139,7 +139,7 @@ async def kural_kosusu(kosu: Kosu) -> None:
         raise KapsamDisi(aciklama)
     butce = istek.butce(kosu.istem)
     # Yedek olarak çalışıyorsa isteğin konuyla ilgili olduğuna dil modeli karar vermiştir.
-    if not kosu.konu_ici and not istek.saha_adi_geciyor(kosu.istem, kosu.saha_id) and istek.tumuyle_ilgisiz(kosu.istem):
+    if not kosu.konu_ici and istek.konu(kosu.istem, kosu.saha_id) == "disi":
         raise KapsamDisi("İstek çöp sahası metanıyla ilgili görünmüyor; iş emri yazılmadı.")
     yok_sayilan = [s.gorunum for s in sayilari_bul(kosu.istem) if not s.yil and not (butce and butce.bas < s.konum <= butce.son)]
     if yok_sayilan:

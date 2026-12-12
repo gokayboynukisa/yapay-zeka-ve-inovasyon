@@ -403,6 +403,16 @@ def test_bozulmus_kayit_kullanilmaz(tmp_path):
 
 # --- HTTP ------------------------------------------------------------------------------
 
+@pytest.fixture(autouse=True)
+def bos_bellek(monkeypatch):
+    monkeypatch.setattr(uc.onbellek, "metinler", {})
+
+
+def test_yazilmis_metinler_anahtarsiz_ziyaretciye_de_acik(http, monkeypatch):
+    monkeypatch.setattr(uc.onbellek, "metinler", {"x": "y"})
+    assert baslat(http).json()["mode"] == "yerel"
+
+
 @pytest.fixture
 def http(monkeypatch):
     monkeypatch.setattr(uc, "depo", Depo())

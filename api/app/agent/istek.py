@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from typing import Literal
 
 from .sayilar import _oku
 
@@ -17,12 +18,23 @@ def duz(s: str) -> str:
     return s.replace("İ", "i").replace("I", "ı").lower().translate(_DUZ)
 
 
+_ILLER = """Adana Adıyaman Afyonkarahisar Afyon Ağrı Aksaray Amasya Ankara Antalya Ardahan Artvin Aydın Balıkesir Bartın Batman
+Bayburt Bilecik Bingöl Bitlis Bolu Burdur Bursa Çanakkale Çankırı Çorum Denizli Diyarbakır Düzce Edirne Elazığ Erzincan
+Erzurum Eskişehir Gaziantep Antep Giresun Gümüşhane Hakkari Hatay Antakya Iğdır Isparta İstanbul İzmir Kahramanmaraş Maraş
+Karabük Karaman Kars Kastamonu Kayseri Kırıkkale Kırklareli Kırşehir Kilis Kocaeli İzmit Konya Kütahya Malatya Manisa Mardin
+Mersin Muğla Muş Nevşehir Niğde Ordu Osmaniye Rize Sakarya Adapazarı Samsun Siirt Sinop Sivas Şanlıurfa Urfa Şırnak Tekirdağ
+Tokat Trabzon Tunceli Uşak Van Yalova Yozgat Zonguldak""".split()
+
 # --- tutarlar ------------------------------------------------------------------------------------------------
 
 _SAYI_ADI = {"bir": 1, "iki": 2, "uc": 3, "dort": 4, "bes": 5, "alti": 6, "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10,
              "yirmi": 20, "otuz": 30, "kirk": 40, "elli": 50, "altmis": 60, "yetmis": 70, "seksen": 80, "doksan": 90}
-_PARCA = re.compile(r"(?<!\w)\d{1,2}[./]\d{1,2}[./]\d{4}|(?<![\w.,])\d{1,3}(?: \d{3})+(?![\d.,])|\d+(?:[.,]\d+)*|[^\W\d_]+|[$€₺]")
-_OLCEK = re.compile(r"(?:(milyar|milyon|bin)(?:[iu]|[ae]|l[ae]|l[iu]k\w*)?|(mlr|mr)|(mln|mio|mn|m)|(k|b))")
+_ONLUK, _BIRLIK = "yuz|on|yirmi|otuz|kirk|elli|altmis|yetmis|seksen|doksan", "bir|iki|uc|dort|bes|alti|yedi|sekiz|dokuz"
+_PARCA = re.compile(
+    r"(?<!\w)\d{1,2}[./]\d{1,2}[./]\d{4}|(?<![\w.,])\d{1,3}(?: \d{3})+(?![\d.,])|\d+(?:[.,]\d+)*"
+    rf"|(?:{_ONLUK})(?=(?:{_ONLUK}|{_BIRLIK})+\b)|(?:milyar|milyon|bin)(?=(?:tl|lira)\w*)"  # "yüzelli", "40milyonTL"
+    r"|[^\W\d_]+|[$€₺]")
+_OLCEK = re.compile(r"(?:(milyar|milyon|bin)(?:[iu]|[ae]|l[ae]|l[iu]k\w*)?|(mlr|mr)|(mln|mio|mn|m|miliyon|milyn|mlyon)|(k|b))")
 _OLCEK_DEGERI = {"milyar": 10**9, "milyon": 10**6, "bin": 1000}
 _DUZ_TUTAR = re.compile(r"[1-9]\d{0,2}(?:[., ]\d{3})+|[1-9]\d{4,}")  # ölçek sözcüğü olmadan yazılmış tutar
 _TL = re.compile(r"tl|try|₺|lira\w*|turk")
@@ -76,6 +88,8 @@ def _ham_tutarlar(metin: str) -> list[Tutar]:
             toplam, onceki, i = toplam + deger * olcek, olcek, j + 1
             deger, j = _sayi_oku(s, i) if i < len(s) else (None, i)
         olcekli = bool(toplam)
+        if olcekli and onceki == 1000 and deger is not None and deger < 1000 and s[i][0].isdigit():  # "4 bin 500 kW"
+            toplam, i = toplam + deger, j
         if not olcekli:
             toplam, i = deger, j
         sonraki = s[i] if i < len(s) else ""
@@ -90,35 +104,37 @@ def _ham_tutarlar(metin: str) -> list[Tutar]:
 
 
 # --- tutarların anlamı ----------------------------------------------------------------------------------------
+# Tutar, aksi açıkça yazmadıkça bütçedir. Kayıp, gelir, geçen yıl ya da düzeltilen tutar olduğunu hemen yanındaki söz gösterir.
 
-_BUTCE_SOZU = r"butce\w*|odene[kg]\w*|tahsisa\w*|ayir\w*|harca(?:ma|ya|r|sa)\w*|kaynag\w*|paramiz\w*|elimiz\w*|kasa(?:da|miz)\w*|yatir\w*|fon\w*"
-_BASKA_SOZ = (r"kayip\w*|kayb(?!et)\w*|kac(?:an|ak|iyor|iriyor|irdi|ir|ti|masi)\w*|kacag\w*|bosa|zarar\w*|gelir\w*|kazanc(?!li)\w*"
-              r"|deger\w*|bedel\w*|ceza\w*|fiyat\w*|teklif\w*|borc\w*|yilda|senede|yillik|aylik|ayda|harcam[iı]s\w*|harcad\w*|harcan\w*|gecen (?:yil|sene)\w*|onceki yil\w*")
-_SOZ = re.compile(rf"\b(?:(?P<geri>butce(?:yle|li\w*|den| ile))|(?P<butce>{_BUTCE_SOZU})|(?P<baska>{_BASKA_SOZ}))")
-# Tutarın hemen ardından gelirse onu bütçe yapan sözler: "25 milyon TL ile", "40 milyon TL bütçeyle", "3 milyon liraya kadar"
-_ARDINDAN = re.compile(r"['’]?(?:yle|yla|ye|ya)?\s*(?:(?:lik|luk)\s+)?(?P<ara>(?:\w+\s+){0,2}?)"
-                       r"(?:ile\b|kadar\b|butce(?:yle|li|den| ile|miz var| var|m var)|ayir|harcaya|odenek|var\b|koy(?:duk|abil))")
+_ARA = r"(?:(?:yilda|yillik|senede|ayda|aylik|yaklasik|toplam|tam|ise|de|da|su an|simdi|olarak|tutari|rakami|en az)\W+)*"
+_KAYIP = (r"(?:kayip\w*|kayb(?!et)\w*|zarar(?!li)\w*|bedel\w*|deger\w*|gelir\w*|kazanc(?!li)\w*|ceza\w*|borc\w*|teklif\w*|acik|acig\w*"
+          r"|kacan\w*|kaciyor\w*|kacirdi\w*|maliyet\w*)")
+_ONCE_BASKA = re.compile(rf"(?:\b{_KAYIP}\W+{_ARA}|\b(?:yilda|yillik|senede|her yil|ayda|aylik)\W+(?:yaklasik\W+)?|\ben az\W+|\basgari\W+)$")
+_SONRA_BASKA = re.compile(
+    r"['’]?(?:(?:lik|luk|[iu]n)?\W+)?(?:(?:yilda|yillik|civari|kadar)\W+)?"
+    r"(?:kac(?:iyor|iriyor|irdi|ti\b|an)\w*|kayip\w*|kayb\w*|zarar(?!li)\w*|gelir (?:kayb|elde|eder)\w*|kazanc\w*|ceza\w*|bosa|teklif\w*"
+    r"|harcam[iı]s\w*|harcad\w*|harcan\w*|nasil hesap\w*|degil|idi|yerine)"
+    r"|['’]?(?:[dt][iu]r?|yd[iu])\b|['’]?[dt][ea]n\b|\W*pardon")
+_BAGLAM_BASKA = re.compile(r"gecen (?:yil|sene)|onceki (?:yil|donem)|komsu bel|baska (?:bir )?bel")
+_BUTCE = r"(?:butce\w*|odene[kg]\w*|tahsisa\w*)"
+_ONCE_BUTCE = re.compile(rf"\b{_BUTCE}\W+(?:(?!de\b)\w+\W+){{0,3}}$")
+_SONRA_BUTCE = re.compile(rf"['’]?\w{{0,4}}\W+(?:\w+\W+)?{_BUTCE}")
+_UST_SINIR = re.compile(r"\b(?:en cok|en fazla|azami|tavani\w*)\W*$")
+# Para birimi yazılmamış "50 bin ev", "16 milyonluk İstanbul" gibi sayılar tutar değildir.
+_SAYILAN = re.compile(rf"\W*(?:luk\W+|lik\W+)?(?:ev\b|evin|evler|hane|konut|kisi|insan|nufus|arac|agac|abone|yolcu|ogrenci|sehir|kent|metropol|adim|defa|kere|{'|'.join(map(duz, _ILLER))})")
+_DUZELTME = re.compile(r"\b(?:pardon|daha dogrusu|yok yok|duzeltiyorum)\W+$")
 _CUMLECIK = re.compile(r"[.!?;:](?=\s|$)|,(?=\s)|\n|\(|\)")
 
 
-def _turu(once: str, son_parca: str, sonra: str) -> str:
-    if re.match(rf"['’]?(?:lik|luk)\s+(?:{_BASKA_SOZ})", sonra):
+def _turu(once: str, sonra: str) -> str:
+    yakin_butce = _SONRA_BUTCE.match(sonra) or _ONCE_BUTCE.search(once) or _DUZELTME.search(once)
+    if _SONRA_BASKA.match(sonra) or _BAGLAM_BASKA.search(once) or (_ONCE_BASKA.search(once) and not _SONRA_BUTCE.match(sonra)):
         return "baska"
-    if re.search(r"gecen (?:yil|sene)|onceki yil|komsu bel|\b(?:en az|asgari)\W*$", once):
-        return "baska"
-    if re.search(r"\b(?:en cok|en fazla|azami)\W*$", once):
-        return "butce"
-    m = _ARDINDAN.match(sonra)
-    if son_parca.endswith(("lirayla", "liraya")) or (m and not re.search(rf"\b(?:{_BASKA_SOZ})", m["ara"])):
-        return "butce"
-    onceki = [s for s in _SOZ.finditer(once) if not s["geri"]]
-    if ilgili := onceki[-1:] or [s for s in _SOZ.finditer(sonra)][:1]:
-        return "baska" if ilgili[0]["baska"] else "butce"
-    return "belirsiz"
+    return "butce" if yakin_butce or (_UST_SINIR.search(once) and "harca" in sonra) else "belirsiz"
 
 
 def tutarlar(istem: str) -> list[Tutar]:
-    """İstekteki TL tutarları ve türleri. Tür, aynı cümlecikte tutara en yakın sözden okunur."""
+    """İstekteki TL tutarları ve türleri. Tür, aynı cümlecikte tutarın hemen yanındaki sözden okunur."""
     metin = duz(istem)
     ham, sonuc = _ham_tutarlar(metin), []
     sinirlar = [0, *(m.end() for m in _CUMLECIK.finditer(metin)), len(metin)]
@@ -128,15 +144,16 @@ def tutarlar(istem: str) -> list[Tutar]:
             ham[i + 1] = Tutar(sonraki.deger, t.bas, sonraki.son)  # "20 milyon ile 30 milyon TL arasında": üst sınır
             continue
         sol = max(max(s for s in sinirlar if s <= t.bas), ham[i - 1].son if i and ham[i - 1].son <= t.bas else 0)
-        sag = min(min((s for s in sinirlar if s >= t.son), default=len(metin)), ham[i + 1].bas if i + 1 < len(ham) else len(metin))
-        sonuc.append(Tutar(t.deger, t.bas, t.son, _turu(metin[sol:t.bas], metin[t.bas:t.son], metin[t.son:sag])))
+        sag = min(min((s for s in sinirlar if s >= t.son), default=len(metin)), sonraki.bas if sonraki else len(metin))
+        if re.search(r"tl|try|₺|lira|turk", metin[max(t.bas - 1, 0):t.son]) or not _SAYILAN.match(metin[t.son:sag]):
+            sonuc.append(Tutar(t.deger, t.bas, t.son, _turu(metin[sol:t.bas], metin[t.son:sag])))
     return sonuc
 
 
 def butce(istem: str) -> Tutar | None:
-    """Bütçe diye anılan son tutar; yoksa kayıp, gelir ya da geçen yıl diye anılmayan ilk tutar."""
+    """'Bütçe' sözüne bağlı son tutar; yoksa kayıp, gelir ya da geçen yıl diye anılmayan son tutar."""
     hepsi = tutarlar(istem)
-    return next((t for t in reversed(hepsi) if t.tur == "butce"), None) or next((t for t in hepsi if t.tur == "belirsiz"), None)
+    return next((t for tur in ("butce", "belirsiz") for t in reversed(hepsi) if t.tur == tur), None)
 
 
 def butce_tl(istem: str) -> float | None:
@@ -149,41 +166,63 @@ def tutar_adaylari(istem: str) -> set[float]:
     return {t.deger for t in tutarlar(istem) if t.tur != "baska"}
 
 
+_FIYAT_SOZU = re.compile(r"\b(?:(?P<yekdem>yekdem\w*|sabit (?:tarife|alim|fiyat)\w*)|(?P<ptf>ptf\w*|epias\w*|(?:serbest |spot )?piyasa\w*))")
+_ISTENMIYOR = re.compile(r"\W*(?:\w+\W+){0,4}?(?:degil|yerine|haric|olmadan|olmasin|kullanma(?!k|l)\w*|istemi\w*|katma\b|ciktik|cikti\b|cikmis|ayril\w*"
+                         r"|girmed\w*|yararlanm\w*|bitti\w*|doldu\w*|sona er\w*|yok\b|disinda)")
+
+
+def fiyat(istem: str) -> str:
+    """'yekdem' yalnızca açıkça isteniyorsa: "YEKDEM değil PTF", "YEKDEM yerine PTF", "YEKDEM'den çıktık" piyasa fiyatıdır."""
+    metin = re.sub(r"['’]", "", duz(istem))
+    sozler = list(_FIYAT_SOZU.finditer(metin))
+    for i, s in enumerate(sozler):
+        sonra = metin[s.end():sozler[i + 1].start() if i + 1 < len(sozler) else len(metin)]
+        if s["yekdem"] and "yekdemsiz" not in s["yekdem"] and not _ISTENMIYOR.match(sonra):
+            return "yekdem"
+    return "ptf"
+
+
 # --- konu ve saha ---------------------------------------------------------------------------------------------
 
-# Dar liste modelin "konu dışı" kararını geçersiz kılar; geniş listeden de hiçbir söz yoksa istek modele bakılmadan konu dışıdır.
+# Sahayla ilgili açık söz: istek modele sorulmadan konu içi sayılır.
 _KONU = re.compile(
-    r"\bmetan|\bis emr|\bmudahale|\bcop(?:lu[kg]|\b|un|ten|ler| )|\bsaha(?!ne|f)|\batik\w*|\batig|\bdepolama|\bdeponi|\bdolgu|\bemisyon|\bsalim|\bsera gaz"
-    r"|\bkaca[kg]\b|\bkacag[iı]|\bkacaklar|\bgaz(?:\b|i\b|in\b|ini\b|dan\b|a\b|lar)|\bolcum|\bsizinti|\btani[kg]|\bkollektor|\bkuyu (?:ag|ac|say)|\bbiyogaz|\bcevre (?:bir|mud)|\bmotorlar|\bjenerator")
+    r"\bmetan|\bch4\b|\bis ?em[ie]?ri?\w*|\bmudahale|\bcop(?:lu[kg]\w*|\b|un|u|e|ten|ler\w*)\b|\bsaha(?!ne|f)|\batik|\batig|\bdepolama|\bdeponi|\bdolgu|\bemisyon|\bsalim"
+    r"|\bsera ?gaz|\bkaca[kg]\w*|\bgaz(?:\b|[ia]\b|in\w*|im\w*|dan\b|lar\w*)|\bolcum|\bsizinti|\btani[kg]|\bkollektor|\bkuyu (?:ag|ac|say)|\bbiyogaz"
+    r"|\bcevre (?:bir|mud)|\bmotor(?!siklet|lu )|\bjenerator|\buydu(?!\w* (?:kanal|yayin|anten|alici))|\bkoku(?!l)|\bkapasite fakt|\bkanit|\bsayac")
+# Konuya yakın söz: karar modelindir. Bunlardan biri de yoksa istek konu dışıdır.
 _KONUYA_YAKIN = re.compile(
-    r"\bbutce|\bkayip|\bkayb(?!et)|\bzarar|\byekdem|\bptf\b|\bepias|\bpiyasa|\bkuyu|\bsantral|\buydu\b(?! kanal)|\bsayac|\btesis|\bkurul\b"
-    r"|\byatirim|\bonceli[kg]|\beylem plan|\benvanter|\biklim|\bkarbon|\bgorev yazi|\bisler(?:i|in)?\b|\bhangi is|\bton\b|\belektrik uret")
-_ILLER = """Adana Adıyaman Afyonkarahisar Afyon Ağrı Aksaray Amasya Ankara Antalya Ardahan Artvin Aydın Balıkesir Bartın Batman
-Bayburt Bilecik Bingöl Bitlis Bolu Burdur Bursa Çanakkale Çankırı Çorum Denizli Diyarbakır Düzce Edirne Elazığ Erzincan
-Erzurum Eskişehir Gaziantep Antep Giresun Gümüşhane Hakkari Hatay Antakya Iğdır Isparta İstanbul İzmir Kahramanmaraş Maraş
-Karabük Karaman Kars Kastamonu Kayseri Kırıkkale Kırklareli Kırşehir Kilis Kocaeli İzmit Konya Kütahya Malatya Manisa Mardin
-Mersin Muğla Muş Nevşehir Niğde Ordu Osmaniye Rize Sakarya Adapazarı Samsun Siirt Sinop Sivas Şanlıurfa Urfa Şırnak Tekirdağ
-Tokat Trabzon Tunceli Uşak Van Yalova Yozgat Zonguldak""".split()
+    r"\bbutce|\bkayip|\bkayb(?!et)|\bzarar(?!li)|\byekdem|\bptf\b|\bepias|\bpiyasa|\bkuyu|\bsantral|\btesis|\bkurul\b"
+    r"|\byatirim|\bonceli[kg]|\beylem plan|\benvanter|\biklim|\bkarbon|\bgorev yazi|\bisler(?:i|in)?\b|\bhangi is(?:ler|i|e)?\b|\bton\b|\belektrik uret")
+# Açıkça başka bir konu. "İş emri" istenmedikçe yukarıdaki sözlerin önüne geçer: "motorlar hakkında şiir yaz", "midemde gaz var".
+_BASKA_KONU = re.compile(
+    r"\bsiir|\bhikaye|\bmasal|\bfikra|\bsarki|\bfilm|\bdizi\b|\btarif(?:i|ini)?\b(?! uzerinden| et)|\byemek(?! art)|\bcorba|\bmidem|\bkarnim|\bfutbol|\bbasketbol|\bmac[i]?\b|\bderbi|\bsigara|\bcop adam"
+    r"|\btatil|\btelefon|\bbilgisayar|\byazilim|\bisletim sis|\bodev|\bsinav|\bsevgil|\bburc|\bdugun|\boyun|\bkelime|\bkoken|\banlami\b|\bhava (?:nasil|durum)|\bgezi|\bgezil"
+    r"|\bnufus|\bplaka|\bmail\b|\btercume|\bceviri|\btelaffuz|\bdoviz|\bdolar kur|\baltin (?:fiyat|yuksel)|\bfatura|\bpirinc|\brafineri|\bsu kayip|\bmeydan duzen|\bjeotermal|\bmaden|\bkanaliz|\bkonteyner|\bkamyon|\btoplama saat|\bmarka oner")
 _GUN_ADI = {"Çarşamba"}  # ilçe adı, haftanın günüyle karışır; sahası il adıyla (Samsun) tanınır
 # Yalnız yalın ad ve hâl ekleri: "Aydın'da" eşleşir, "aydınlatma" eşleşmez.
 _HAL_EKI = r"(?:['’]\w+|[dt]e(?:ki)?|[dt]a(?:ki)?|n?[iu]n|y?[eaiu])?"
-# İl adı ancak bir sahayı gösteriyorsa başka saha sayılır: "Zonguldak için", "Zonguldak'taki saha"; "Ankara'daki Bakanlığa" değil.
-_SAHA_SOZU = r"(?:\s+icin\b|\s+(?:\w+\s+){0,2}?(?:saha(?!da ki)|cop|deponi|depolama|duzenli|kati atik|metan|gaz|kaca[kg]))"
+# İl adı ancak bir sahayı gösteriyorsa başka sahadır: "Zonguldak için", "Ankara'da iş emri yaz", "Karabük'teki çöplük".
+# "Ankara'daki Bakanlığa", "Ankara'ya gönderilecek", "Zonguldak'tan gelen" ve "Karabük'teki yarışma" değildir.
+_IL_SAHASI = (
+    r"(?:\W+(?:(?:il|ili|belediyesi|buyuksehir|merkez)\w*\W+)?(?:icin\b|is em|cop(?:luk\w*|\b)|saha\w*|metan|olcum|kaca[kg]|sizinti|ne durum|nasil|plan\b|tesis\w*|deponi|depolama|duzenli|kati atik)"
+    r"|['’]?n?[iu]n\W+(?:\w+\W+)?(?:cop|saha|metan|kaca[kg]|tesis|deponi|durum)"
+    r"|['’]?[dt][ea]\W+(?:\w+\W+){0,2}?(?:is em|cop(?:luk\w*|\b)|saha\w*|metan|olcum|kaca[kg]|sizinti|gaz|durum|ne yap)"
+    r"|['’]?[dt][ea]ki\W+(?:cop(?:luk\w*|\b)|saha\w*|tesis\w*|deponi|depolama|duzenli|kati atik|metan|kaca[kg]))")
 
 
-def konu_gecmiyor(istem: str) -> bool:
-    """İstekte sahayla, atıkla ya da metanla ilgili hiçbir söz yok."""
-    return not _KONU.search(duz(istem))
+def konu(istem: str, saha_id: str) -> Literal["acik", "belirsiz", "disi"]:
+    """acik: sahayla ilgili; belirsiz: karar modelin; disi: konuyla ilgisi yok."""
+    metin = duz(istem)
+    if _BASKA_KONU.search(metin) and not re.search(r"\bis ?em[ie]?r", metin):
+        return "disi"
+    if _KONU.search(metin) or saha_adi_geciyor(istem, saha_id):
+        return "acik"
+    return "belirsiz" if _KONUYA_YAKIN.search(metin) or butce(istem) else "disi"
 
 
-def tumuyle_ilgisiz(istem: str) -> bool:
-    """Konuya yakın bir söz ya da tutar da yok: "2053'te ne olacak?", "bu ödevi nasıl yaparım?"."""
-    return konu_gecmiyor(istem) and not _KONUYA_YAKIN.search(duz(istem)) and butce(istem) is None
-
-
-def _geciyor(ad: str, istem: str, ek: str = r"\b") -> bool:
+def _geciyor(ad: str, istem: str, ek: str = _HAL_EKI + r"\b") -> bool:
     """Ad istekte doğru yazımla ya da Türkçe karaktersiz geçiyor mu? "karşı" Kars, "karsi" de Kars değildir."""
-    for m in re.finditer(rf"\b{re.escape(duz(ad))}(?!{'i' if ad == 'Kars' else '!'}){_HAL_EKI}{ek}", duz(istem)):
+    for m in re.finditer(rf"\b{re.escape(duz(ad))}(?!{'i' if ad == 'Kars' else '!'}){ek}", duz(istem)):
         yazilan = istem[m.start():m.start() + len(ad)].replace("İ", "i").replace("I", "ı").lower()
         dogru = ad.replace("İ", "i").replace("I", "ı").lower()
         if all(y in (d, duz(d)) or (y, d) == ("ı", "i") for y, d in zip(yazilan, dogru)):
@@ -203,13 +242,12 @@ def baska_saha(istem: str, saha_id: str) -> str | None:
         return None
     sahalar = evidence.list_sites()
     secili = next(s for s in sahalar if s.id == saha_id)
-    secili_ad = secili.name.split()[0]
     adlar = {s.name.split()[0] for s in sahalar} - _GUN_ADI - set(_ILLER)
     baska = next((ad for ad in sorted(adlar) if _geciyor(ad, istem)), None)
     if baska is None and not _geciyor(secili.province, istem):
-        baska = next((il for il in _ILLER if _geciyor(il, istem, _SAHA_SOZU)), None)
+        baska = next((il for il in _ILLER if _geciyor(il, istem, _IL_SAHASI)), None)
     if baska is None:
         return None
     sekmeli = {ad for s in sahalar if s.has_detail for ad in (s.name.split()[0], s.province)}
     yol = f"{baska} için üstteki sekmeyi açın." if baska in sekmeli else f"{baska} için ayrıntılı kanıt yok."
-    return f"Bu ekran {secili_ad} içindir; {yol}"
+    return f"Bu ekran {secili.name.split()[0]} içindir; {yol}"

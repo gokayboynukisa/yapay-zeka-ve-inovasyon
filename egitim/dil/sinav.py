@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import csv
+import os
 import statistics
 import sys
 import time
@@ -23,6 +24,7 @@ from pathlib import Path
 
 DIL = Path(__file__).resolve().parent
 KOK = DIL.parents[1]
+os.environ["YAZILMIS_METIN"] = "0"  # ölçülen, modelin canlı yazmasıdır; hazır metin kullanılmaz
 sys.path[:0] = [str(KOK / "api"), str(DIL)]
 
 from app.agent.canli import canli_kosu, istemci_olustur  # noqa: E402

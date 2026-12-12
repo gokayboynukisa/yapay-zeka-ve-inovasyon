@@ -24,6 +24,10 @@ class KosuHatasi(Exception):
     """Koşunun yedek moda geçmesini gerektiren durum. Metni kullanıcıya gösterilir."""
 
 
+class BosPlan(KosuHatasi):
+    """Bütçe hiçbir iş paketine yetmiyor. Yazacak bir plan olmadığı için başka dil modeli denenmez, kural planı durumu açıklar."""
+
+
 class KapsamDisi(KosuHatasi):
     """İstek konu dışı ya da başka sahayla ilgili. Yedek moda geçilmez; açıklama kullanıcıya gösterilir."""
 
@@ -36,7 +40,8 @@ class Kosu:
         self.ciktilar: dict[str, dict] = {}
         self.is_emri: WorkOrder | None = None
         self.ret_sayisi = 0
-        self.konu_ici = False  # dil modeli isteği konuyla ilgili buldu mu
+        self.konu_ici = False  # isteğin konuyla ilgili olduğu kesinleşti mi
+        self.model_izinli = True  # bu koşu yerel model sunucusuna istek gönderebilir mi
         self.bitti = False
         self._cagri = 0
         self._basla = time.monotonic()

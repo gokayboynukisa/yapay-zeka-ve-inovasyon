@@ -7,7 +7,7 @@ Sabit rakamlar yalnızca `data/rakam_karti.json`'dan okunur; koda rakam gömülm
 
 | Yol | Dönüş | Dosya |
 |---|---|---|
-| `GET /api/health` | sürüm ve LLM durumu | `app/main.py` |
+| `GET /api/health` | `{ok, model, llm, yazilmis}`: ilk denenecek dil modeli, canlı yazabilen model var mı, hazır metni olan kanıt sayısı | `app/main.py` |
 | `GET /api/sites` | `SiteSummary[]` | `routers/sahalar.py` |
 | `GET /api/sites/{id}` | `SiteDetail` (`seymen`, `karabuk`) | `routers/sahalar.py` |
 | `POST /api/loss` | `LossRequest` → `LossResult` | `routers/sahalar.py` |

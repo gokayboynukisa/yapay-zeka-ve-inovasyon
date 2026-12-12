@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import re
 from collections.abc import Callable
@@ -15,11 +16,11 @@ from typing import Any, Literal
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from . import cumle_denetimi, istek
+from . import cumle_denetimi, istek, onbellek
 from ..config import LLM_MODEL, LLM_URL
 from .araclar import VARSAYILAN_BUTCE_TL
 from .kanit_listesi import TANIK_DURUMU, Kanit, doldur, kanit_listesi, kisa_saha, yer_tutucular
-from .kosu import KapsamDisi, Kosu, KosuHatasi
+from .kosu import BosPlan, KapsamDisi, Kosu, KosuHatasi
 from .sayilar import tr_para, yaziyla_yazilmis
 
 LLM_GRAMER = os.getenv("LLM_GRAMER", "1") == "1"  # llama.cpp'ye özgü; başka sunucuda 0 yapılır
@@ -33,6 +34,7 @@ KAPSAM_DISI = ("Bu istek düzenli depolama sahalarındaki metan kaybıyla ilgili
                "Seçili sahanın kanıtını değerlendirmemi ya da bütçenize göre iş emri taslağı yazmamı isteyebilirsiniz.")
 ETIKETLER = (("BAŞLIK", "Başlık"), ("ÖZET", "Özet"), ("GEREKÇE", "Gerekçe"))  # (yanıttaki, ekrandaki)
 EN_AZ_SATIR, EN_COK_SATIR = 4, 7  # başlık + özet + 2–5 gerekçe
+log = logging.getLogger(__name__)
 IS_ADI = {"yakalama": "yakalama iş emri", "olcum": "ölçüm iş emri"}
 
 
@@ -156,9 +158,11 @@ def istemci_olustur() -> httpx.AsyncClient:
     return httpx.AsyncClient(base_url=LLM_URL, timeout=httpx.Timeout(None, connect=3), trust_env=False)
 
 
-async def _sor(istemci: httpx.AsyncClient, mesaj: str, *, gramer: str, en_cok: int, sure: float, deneme: int,
+async def _sor(istemci: httpx.AsyncClient | None, mesaj: str, *, gramer: str, en_cok: int, sure: float, deneme: int,
                satir: Callable[[str], None] | None = None) -> str:
     """Tek akışlı istek; ikinci denemede istem aynı kalır, yalnızca sıcaklık artar. Tamamlanan her satır geldiği anda 'satir' işlevine verilir."""
+    if istemci is None:
+        raise KosuHatasi("Modelimiz bu kanıt için henüz metin yazmadı ve şu an canlı yazamıyor.")
     govde: dict[str, Any] = {
         "model": LLM_MODEL, "stream": True, "max_tokens": en_cok,
         "temperature": 0 if deneme == 0 else 0.5, "seed": deneme,  # aynı yanıtı yinelemesin
@@ -206,7 +210,17 @@ async def _arac(kosu: Kosu, ad: str, **girdi: Any) -> dict:
     return cikti
 
 
+def _tip(kanit: dict) -> str:
+    """İş emri tipini konuşan tanık sayısı belirler."""
+    return "olcum" if kanit["tanik_ozeti"]["ok"] < 2 else kanit["work_order_type"]
+
+
 async def _yonlendir(kosu: Kosu, istemci: httpx.AsyncClient, kanit: dict) -> Karar:
+    """Konusu açık isteği kod okur (istek.py), belirsiz isteği model okur."""
+    if istek.konu(kosu.istem, kosu.saha_id) == "acik":
+        return Karar.model_validate({"is": _tip(kanit), "butce_tl": None, "fiyat": istek.fiyat(kosu.istem), "belge_sorgusu": None})
+    if istemci is None:
+        raise KosuHatasi("İsteğin konusu açık değil; bunu yorumlayacak modelimiz şu an bağlı değil.")
     neden = ""
     for deneme in range(DENEME):
         try:
@@ -218,15 +232,13 @@ async def _yonlendir(kosu: Kosu, istemci: httpx.AsyncClient, kanit: dict) -> Kar
 
 
 def _tip_sec(kosu: Kosu, karar: Karar, kanit: dict) -> str:
-    """İş emri tipini tanık sayısı belirler; modelin önerisi farklıysa kod düzeltir ve bunu gösterir."""
-    tip = "olcum" if kanit["tanik_ozeti"]["ok"] < 2 else kanit["work_order_type"]
-    if karar.is_ == "kapsam_disi":
-        kosu.yay("progress", text=f"Model isteği konu dışı buldu; istekte sahayla ilgili söz geçtiği için kod sürdürdü: {IS_ADI[tip]}.")
-    elif karar.is_ != tip:
+    """Modelin önerisi tanık sayısıyla uyuşmuyorsa kod düzeltir ve bunu gösterir."""
+    tip = _tip(kanit)
+    if karar.is_ != tip:
         kosu.yay("progress", text=f"Model {IS_ADI[karar.is_]} önerdi; konuşan tanık sayısı {kanit['tanik_ozeti']['ok']} "
                                   f"olduğu için kod bunu {IS_ADI[tip]} olarak düzeltti.")
     else:
-        kosu.yay("progress", text=f"Model isteği okudu: {IS_ADI[tip]}.")
+        kosu.yay("progress", text=f"İstek okundu: {IS_ADI[tip]}.")
     return tip
 
 
@@ -242,47 +254,68 @@ async def _mudahale_sec(kosu: Kosu, karar: Karar) -> dict:
     return await _arac(kosu, "mudahale_sec", budget_tl=butce, idle_case="kullanilabilir")
 
 
+async def _teslim(kosu: Kosu, taslak: Taslak) -> str:
+    """Taslağı doğrulayıcıya gönderir; kabul edilirse boş, edilmezse ret nedenini döner."""
+    _, cikti, tamam = await kosu.arac("is_emri_gonder", taslak.bitir())
+    if tamam:
+        return ""
+    return "; ".join(s["problem"].rstrip(".") for s in cikti.get("sorunlar", [])[:2]) or cikti["hata"].rstrip(".")
+
+
 async def _yaz(kosu: Kosu, istemci: httpx.AsyncClient, tip: str, saha: str) -> None:
     kanitlar = kanit_listesi(kosu.ciktilar, tip)
     mesaj, neden = yaz_mesaji(tip, saha, kanitlar), ""
-    for deneme in range(DENEME):
+    if hazir := onbellek.bul(mesaj):
+        kosu.yay("progress", hazir=True, text="Modelimiz bu kanıt için metni daha önce yazdı; rakamlar şimdi yerleştirilip denetleniyor.")
+        taslak = Taslak(tip, kanitlar)
+        try:
+            for satir in hazir.splitlines():
+                kosu.yay("progress", text=taslak.ekle(satir))
+            if not (neden := await _teslim(kosu, taslak)):
+                return
+        except YanitHatasi as e:
+            neden = str(e)
+        log.warning("Yazılmış metin bugünkü denetimden geçmedi: %s", neden)
+        if istemci is None:
+            raise KosuHatasi(f"Modelimizin daha önce yazdığı metin bugünkü denetimden geçmedi: {neden}.")
+    for deneme in range(1 if neden else 0, DENEME):  # reddedilen hazır metin ilk deneme sayılır
         if neden:
             kosu.yay("progress", text=f"Taslak yeniden yazılıyor: {neden}.")
         taslak = Taslak(tip, kanitlar)
         try:
-            await _sor(istemci, mesaj, gramer=yaz_grameri(len(kanitlar)), en_cok=450, sure=YAZ_S,
-                       deneme=deneme, satir=lambda s: kosu.yay("progress", text=taslak.ekle(s)))
-            girdi = taslak.bitir()
+            metin = await _sor(istemci, mesaj, gramer=yaz_grameri(len(kanitlar)), en_cok=450, sure=YAZ_S,
+                               deneme=deneme, satir=lambda s: kosu.yay("progress", text=taslak.ekle(s)))
+            neden = await _teslim(kosu, taslak)
         except YanitHatasi as e:
             neden = str(e)
-            continue
-        _, cikti, tamam = await kosu.arac("is_emri_gonder", girdi)
-        if tamam:
+        if not neden:
+            onbellek.ekle(mesaj, "\n".join(s.strip() for s in metin.splitlines() if s.strip()))
             return
-        neden = "; ".join(s["problem"].rstrip(".") for s in cikti.get("sorunlar", [])[:2]) or cikti["hata"].rstrip(".")
     raise KosuHatasi(f"Yerel dil modelinin taslağı iki kez reddedildi: {neden}.")
 
 
 async def yerel_kosu(kosu: Kosu, istemci: httpx.AsyncClient | None = None) -> None:
-    """Kanıt -> yönlendirme -> araçlar -> yazım -> doğrulayıcı."""
-    if istemci is None:
+    """Kanıt -> yönlendirme -> araçlar -> yazım -> doğrulayıcı. Model sunucusu yoksa yalnızca daha önce yazılmış metinlerle çalışır."""
+    if istemci is None and LLM_URL and kosu.model_izinli:
         async with istemci_olustur() as yeni:
             return await yerel_kosu(kosu, yeni)
 
     if aciklama := istek.baska_saha(kosu.istem, kosu.saha_id):
         raise KapsamDisi(aciklama)
     kanit = await _arac(kosu, "saha_kaniti")
-    karar = await _yonlendir(kosu, istemci, kanit)
     # Model tek başına karar vermez: ilgili isteği geri çevirebiliyor, kısa ve ilgisiz soruyu da kaçırabiliyor.
-    if istek.tumuyle_ilgisiz(kosu.istem) or (karar.is_ == "kapsam_disi" and istek.konu_gecmiyor(kosu.istem)):
+    if istek.konu(kosu.istem, kosu.saha_id) == "disi":
+        raise KapsamDisi(KAPSAM_DISI)
+    karar = await _yonlendir(kosu, istemci, kanit)
+    if karar.is_ == "kapsam_disi":
         raise KapsamDisi(KAPSAM_DISI)
     kosu.konu_ici = True
     tip = _tip_sec(kosu, karar, kanit)
     if tip == "yakalama":
         await _arac(kosu, "kayip_fiyatla", scenario="geri_donus_2023", price_basis=karar.fiyat)
         plan = await _mudahale_sec(kosu, karar)
-        if not plan["items"]:  # eğitim verisinde boş plan yok; bu durumu yedek mod yazar
-            raise KosuHatasi("Bütçe hiçbir iş paketine yetmiyor; yerel model bu durum için eğitilmedi.")
+        if not plan["items"]:
+            raise BosPlan("Bütçe hiçbir iş paketine yetmiyor; durumu kural planı açıklıyor.")
     else:
         await _arac(kosu, "olcum_planla")
         await _arac(kosu, "belge_ara", sorgu=karar.belge_sorgusu or f"{kanit['il']} il geneli atık miktarı ton/ay")

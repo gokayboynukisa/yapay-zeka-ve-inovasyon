@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[1]
+os.environ["YAZILMIS_METIN"] = "0"  # ölçülen, modelin canlı yazmasıdır; hazır metin kullanılmaz
 sys.path.insert(0, str(KOK / "api"))
 
 from app.agent.kosu import Kosu  # noqa: E402

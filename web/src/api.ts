@@ -7,6 +7,8 @@ export interface Saglik {
   ok: boolean;
   model: string;
   llm: boolean;
+  canli_yerel?: boolean;
+  yazilmis?: number;
 }
 export interface Fiyat {
   frozen: Num | null;

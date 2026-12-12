@@ -2,6 +2,7 @@ import httpx
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from .agent import onbellek
 from .config import DATA, DEMO_KEY, HAS_LLM, HAS_YEREL, LLM_URL, MODEL_ADI, ROOT
 from .routers import agent, belgeler, eyidep, fiyat, optimize, sahalar, tuyolcer
 
@@ -12,9 +13,10 @@ for module in (sahalar, optimize, fiyat, tuyolcer, belgeler, eyidep, agent):
 
 @app.get("/api/health")
 def health() -> dict:
-    """model: anahtarla başlatılan koşunun ilk deneyeceği dil modeli; llm: çalıştırılabilecek bir dil modeli var mı."""
-    mod = "yerel" if _yerel_acik() else "canli"
-    return {"ok": True, "model": MODEL_ADI[mod], "llm": bool(DEMO_KEY) and (mod == "yerel" or HAS_LLM)}
+    """model: koşunun ilk deneyeceği dil modeli; llm: şu an canlı yazabilen bir dil modeli var mı; yazilmis: hazır metni olan kanıt sayısı."""
+    canli_yerel, yazilmis = _yerel_acik(), len(onbellek.metinler)
+    return {"ok": True, "model": MODEL_ADI["yerel" if canli_yerel or yazilmis else "canli"],
+            "llm": bool(DEMO_KEY) and (canli_yerel or HAS_LLM), "canli_yerel": canli_yerel, "yazilmis": yazilmis}
 
 
 def _yerel_acik() -> bool:

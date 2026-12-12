@@ -8,6 +8,7 @@ from typing import Annotated
 from fastapi import APIRouter, Header, HTTPException, Request, Response
 from sse_starlette import EventSourceResponse
 
+from ..agent import onbellek
 from ..agent.kosu import Depo, Kosu
 from ..agent.yurut import mod_sec, yurut
 from ..config import DEMO_KEY, HAS_LLM, HAS_YEREL
@@ -80,8 +81,10 @@ async def baslat(istek: AgentRunRequest, request: Request,
     if not _ayrintili_saha_mi(istek.site_id):
         raise HTTPException(404, "Bu saha için ayrıntılı kanıt yok.")
     izin = _model_izinli(x_demo_key)
-    mod = mod_sec(istek.prompt, istek.site_id, yerel=izin and HAS_YEREL, canli=izin and HAS_LLM)
+    # Modelimizin daha önce yazdığı metinler herkese açıktır; canlı yazdırmak sunum anahtarı ister.
+    mod = mod_sec(istek.prompt, istek.site_id, yerel=bool(onbellek.metinler) or (izin and HAS_YEREL), canli=izin and HAS_LLM)
     kosu = Kosu(istek.prompt.strip(), istek.site_id, mod)
+    kosu.model_izinli = izin and HAS_YEREL
     depo.ekle(kosu)
     gorev = asyncio.create_task(yurut(kosu, canli_yedek=izin and HAS_LLM))
     _gorevler.add(gorev)  # referans tutulmazsa görev yarıda toplanabilir

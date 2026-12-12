@@ -10,9 +10,10 @@ Taslağı onaylayan her zaman yetkili kişidir. Sistem hiçbir işlemi kendiliğ
 
 | İş | Kim yapar |
 |---|---|
-| Bütçeyi ve fiyat tabanını istekten okumak, Türkçe metin | Kendi modelimiz `SifirKacak-4B` (Qwen3-4B ince ayarı); yedeği Claude (`claude-opus-5-5`), sonra kural planı |
+| Türkçe metin; konusu açık olmayan isteği yorumlamak | Kendi modelimiz `SifirKacak-4B` (Qwen3-4B ince ayarı); yedeği Claude (`claude-opus-5-5`), sonra kural planı |
+| Bütçeyi ve fiyat tabanını istekten okumak | Kod, `app/agent/istek.py`; belirsiz istekte model önerir, kod istekte geçtiğini denetler |
 | İş emrinin türü (yakalama ya da ölçüm) | Sunucu, konuşan tanık sayısından |
-| İsteğin konu dışı olduğu | Yerel modda model ve kod birlikte (`app/agent/istek.py`): konuya yakın hiçbir söz yoksa kod, yalnızca uzak sözler varsa model karar verir |
+| İsteğin konu dışı olduğu | Yerel modda kod (`app/agent/istek.py`); yalnızca konusu belirsiz istekte model karar verir |
 | Metan, TL ve tCO2e hesabı | `app/evidence.py`, `app/loss.py` |
 | Müdahale seçimi | CP-SAT, `app/optimize.py` |
 | Müdahale kalemleri, toplamlar, ölçüm adımları, uyarılar, güven | Sunucu, araç çıktılarından |
@@ -55,7 +56,7 @@ Reddettikleri:
 
 | Mod | Ne zaman | Arayüzde |
 |---|---|---|
-| `yerel` | Sunucuda `LLM_URL` tanımlı ve istek doğru `X-Demo-Key` taşıyor | kendi modelimiz |
+| `yerel` | Bu kanıt için modelimizin daha önce yazdığı metin var (`data/yazilmis_metinler.json`, herkese açık) ya da `LLM_URL` tanımlı ve `X-Demo-Key` doğru (canlı yazar) | kendi modelimiz |
 | `canli` | Yerel model yok ya da yazamadı; sunucuda API anahtarı var ve `X-Demo-Key` doğru | canlı |
 | `kayit` | Aynı istem için gerçek bir dil modeli koşusunun kaydı var | kayıttan |
 | `kural` | Diğer bütün durumlar | dil modeli yok |

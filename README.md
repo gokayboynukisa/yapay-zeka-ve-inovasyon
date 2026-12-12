@@ -67,7 +67,7 @@ Bu yüzden sistem Karabük için TL açığı **yazmaz**. Onun yerine neyin, nas
 |---|---|---|---|
 | **TüyÖlçer** [`api/tuyolcer`](api/tuyolcer) | Görüntü işleme + **makine öğrenmesi** (kalibre regresyon) | Uydunun metan rasterinden tüyün debisini açık kodla, bantla yeniden hesaplar | Derin öğrenme değildir. Bağımsız ölçüm de değildir: Carbon Mapper'ın rasterini ve rüzgâr verisini kullanır. Uydu tanığı sağlayıcının değeridir; TüyÖlçer onu sınar |
 | **Tüy ağı** [`egitim/goruntu`](egitim/goruntu) | **Derin öğrenme**: ImageNet ön eğitimli ResNet-18 U-Net, **kendi ince ayarımız** (Apple M4) | Uydu görüntüsünde tüyün sınırını bulur; TüyÖlçer'e ikinci görüş verir | Ana ölçüm değildir: Türkiye sınavında ortanca sapması eşik yönteminden yüksek kaldı (%8,4 / %6,2), ama tüyü bulamadığı görüntü yok (0 / 2) |
-| **SifirKacak-4B** [`egitim/dil`](egitim/dil) | **Büyük dil modeli**: Qwen3-4B, **kendi ince ayarımız** (QLoRA, RTX 5060 dizüstü, 79 dakika) | Kullanıcının isteğini okur, kanıta göre Türkçe iş emrini yazar. İnternetsiz, dizüstünde çalışır | Rakam yazmaz: yerine yer tutucu koyar, değeri kod doldurur. İş emri tipi, bütçe ve tablolar sunucuda kilitlidir |
+| **SifirKacak-4B** [`egitim/dil`](egitim/dil) | **Büyük dil modeli**: Qwen3-4B, **kendi ince ayarımız** (QLoRA, RTX 5060 dizüstü, 79 dakika) | Kanıta göre Türkçe iş emrini yazar; konusu açık olmayan isteği yorumlar. İnternetsiz, dizüstünde çalışır | Rakam yazmaz: yerine yer tutucu koyar, değeri kod doldurur. İş emri tipi, bütçe ve tablolar sunucuda kilitlidir |
 | **Yedek model** [`canli.py`](api/app/agent/canli.py) | Claude API + araç kullanımı | Yerel model yazamazsa aynı araçlarla iş emrini yazar | Aynı doğrulayıcıya tabidir |
 | **Doğrulayıcı** [`verifier.py`](api/app/agent/verifier.py) | Kural tabanlı kod, YZ değil | İş emrindeki her rakamı bir araç çıktısına bağlar; bağlanmayanı reddeder | Yorumu değil, yalnızca rakamları denetler |
 | **BelgeBul** [`belgebul.py`](api/app/belgebul.py) | Klasik bilgi erişimi (BM25), öğrenen model değil | Resmî Türkçe belgelerde sayfa numarasıyla pasaj bulur | Belge özetlemez, yorumlamaz |
@@ -94,7 +94,7 @@ Dil modeli kaynaksız bir rakam yazarsa doğrulayıcı iş emrini geri çevirir.
 | İş emri yazma, bütün ölçütler birden (220 soru) | %41,8 | **%97,3** |
 | İsteğin türünü tek başına bilme (180 soru) | %30,0 | %81,1 |
 
-Yazma barajını (%90) geçti, tür barajını (%95) geçemedi. Bu yüzden iş emrinin türünü model değil, konuşan tanık sayısına bakan kod belirler. Konu dışı isteği model ile kod birlikte ayırır ([`istek.py`](api/app/agent/istek.py)).
+Yazma barajını (%90) geçti, tür barajını (%95) geçemedi. Bu yüzden iş emrinin türünü model değil, konuşan tanık sayısına bakan kod belirler. Konusu açık isteği kod okur ([`istek.py`](api/app/agent/istek.py)); konusu belirsiz istekte kararı model verir.
 
 Ürünün içinde, gerçek araçlarla uçtan uca:
 
@@ -104,7 +104,9 @@ Yazma barajını (%90) geçti, tür barajını (%95) geçemedi. Bu yüzden iş e
 | Salondaki insanlardan toplanan 13 cümle ([ayrıntı](egitim/dil/sonuclar/sinav_salon.md)) | 6/6 | 6/6 | ortanca 8 sn |
 | Claude'un da girdiği 20 istem | 15/15 | 4/4 | 8–9 sn |
 
-Beş istekte bütçe hiçbir işe yetmedi; model o durum için eğitilmedi, yazımı yedek moda bırakır. Salondaki bir belirsiz cümleyi ("ne yapmam gerektiğini sorarım") yanlışlıkla geri çevirdi. Kümeler küçüktür; 40 isteğin yarısını bir yapay zekâ asistanı yazdı ve konu dışı kuralı bu kümelere bakılarak düzeltildi, yani sayılar bağımsız bir sınav sonucu değildir.
+**Sitede neden anında çıkıyor?** Model aynı kanıta hep aynı metni yazar. Sunucuda ekran kartı olmadığı için olası bütçelerin metinlerini modele önceden yazdırdık ([`metin_yazdir.py`](scripts/metin_yazdir.py)). Koşu sırasında kanıtı araçlar yeniden hesaplar, rakamları kod yerleştirir, doğrulayıcı yeniden denetler; arayüz metnin daha önce yazıldığını söyler. Kanıtı listede olmayan istekte sıradaki mod çalışır. Yukarıdaki süreler modelin canlı yazma süreleridir.
+
+Beş istekte bütçe hiçbir işe yetmedi; yazacak plan olmadığı için durumu kural planı açıklar. Salondaki bir belirsiz cümleyi ("ne yapmam gerektiğini sorarım") kod yanlışlıkla geri çevirdi. Bu kümelerdeki konu dışı isteklerin hepsini modele sorulmadan kod geri çevirir; o sütun modelin değil ürünün başarısıdır. Kümeler küçüktür; 40 isteğin yarısını bir yapay zekâ asistanı yazdı ve konu dışı kuralı bu kümelere bakılarak düzeltildi, yani sayılar bağımsız bir sınav sonucu değildir.
 
 İlk turda Claude "bana şiir yaz" ve "makarna tarifi ver" isteklerine de iş emri yazdı; nedeni, kodumuzun modeli zorlayan hatırlatmasıydı. Düzelttik ve aynı 20 istemi yeniden koştuk. İstemleri ve kuralları aynı ekip yazdığı için bu sonuç bağımsız bir sınav değildir. Ölçümü yinelemek için: `python scripts/ajan_olc.py --mod canli` (API anahtarı gerekir).
 
@@ -120,7 +122,7 @@ docker compose up -d --build
 open http://localhost:8000    # ya da tarayıcıda bu adresi açın
 ```
 
-API anahtarı **gerekmez**: anahtar yoksa ajan aynı araçları sabit sırayla çağırır (kural modu). Aynı istemin [`replays/`](replays/README.md) klasöründe gerçek bir canlı koşu kaydı varsa onu oynatır; arayüzdeki dört hazır cümlenin kaydı vardır. Arayüz hangi modda olduğunu her zaman gösterir (kendi modelimiz, canlı, kayıttan, kural tabanlı). Kendi modelimizi çalıştırmak için [`deploy/llm`](deploy/llm/README.md); yedek Claude için `.env` dosyasına `ANTHROPIC_API_KEY` yazılır. İkisi de `DEMO_KEY` ister.
+API anahtarı **gerekmez**: anahtar yoksa ajan, modelimizin bu kanıt için önceden yazdığı metni kullanır (model o anda çalışmaz). Hazır metin yoksa aynı istemin [`replays/`](replays/README.md) kaydını oynatır; o da yoksa aynı araçları dil modeli olmadan sabit sırayla çağırır (kural modu). Arayüz hangi modda olduğunu her zaman gösterir (kendi modelimiz, canlı, kayıttan, kural tabanlı). Kendi modelimizi canlı çalıştırmak için [`deploy/llm`](deploy/llm/README.md); yedek Claude için `.env` dosyasına `ANTHROPIC_API_KEY` yazılır. İkisi de `DEMO_KEY` ister.
 
 Docker'sız (Python 3.12+ ve Node 22): `make kur`, ardından `make calistir`. API belgesi: `http://localhost:8000/api/docs`.
 

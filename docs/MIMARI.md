@@ -72,7 +72,7 @@ Maliyet kalemleri ve toplamlar modelin metninden alınmaz. Sunucu bunları müda
 
 | Mod | Ne zaman? | Ne yapar? |
 |---|---|---|
-| `yerel` | `LLM_URL` tanımlı ve istekte geçerli `X-Demo-Key` başlığı var | Araçları kod sabit sırayla çağırır; isteği okuyan ve metni yazan, kendi ince ayarlı modelimizdir |
+| `yerel` | Modelimizin bu kanıt için daha önce yazdığı metin var ya da `LLM_URL` tanımlı ve `X-Demo-Key` geçerli | Araçları kod sabit sırayla çağırır; metni kendi ince ayarlı modelimiz yazar. Hazır metin yalnızca kanıtın tamamı aynıysa kullanılır ve her koşuda yeniden denetlenir |
 | `canli` | Yerel model yok ya da yazamadı; API anahtarı ve geçerli başlık var | Claude araçları kendisi seçer |
 | `kayit` | Dil modeli çalışmıyor, uygun kayıt var | Önceki gerçek bir koşuyu oynatır |
 | `kural` | Kayıt da yok | Aynı araçları sabit sırayla çağırır, dil modeli kullanmaz |
