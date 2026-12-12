@@ -20,7 +20,7 @@ CIKTILAR = {
         "reconciliation": {"captured_t_h": num(5.113, "t CH4/saat", 4.333, 5.965), "capacity_factor": num(0.567, "oran")},
         "production": [{"year": 2023, "gross_mwh": 256939.5}],
     },
-    "t2": {"results": {"net_tl": num(44_655_063.6, "TL/yıl"), "co2e_t": num(199_186, "t CO2e/yıl", 199_186, 221_318),
+    "t2": {"scenario": "geri_donus_2023", "results": {"net_tl": num(44_655_063.6, "TL/yıl"), "co2e_t": num(199_186, "t CO2e/yıl", 199_186, 221_318),
                        "households": num(20_366.4, "mesken")}},
     "t3": {"items": [{"code": "M2", "name": "Yatay kollektör", "cost_tl": 21_098_605.0, "captured_t_h": 0.2824,
                       "quantity": "1 iş paketi, 6,8 ha", "assumption": True}],
@@ -56,6 +56,7 @@ def is_emri(metin="Motora 5,11 t CH₄/saat metan giriyor.", yollar=TUM_REFLER, 
     "1. Adım: sayaç okunur.\n2. Adım: CH4 ve CO2e yazılır, J420 motoru anılır.",
     "Plan (s. 7) ayda 4.500 ton/ay atık veriyor.",
     "Rakamsız cümle.",
+    "Tier 1 ve Tanager-1 birer addır; üç yöntem yılda bir kez, bir binada denendi.",
 ])
 def test_kaynakli_rakam_gecer(metin):
     sonuc = verify(is_emri(metin), CIKTILAR)
@@ -79,11 +80,22 @@ def test_kaynakli_rakam_gecer(metin):
     ("Kurul 31.12.2025 tarihine kadar kurulur.", "31.12.2025"),
     ("Plan (s. 9) ayda 4.500 ton/ay atık veriyor.", "9"),
     ("Motora 7 t CH₄/saat metan giriyor.", "7"),            # sayfa numarası debiye kaynak olamaz
+    ("Net gelir 44,7 milyon TL/ay.", "44,7"),               # dönem bozuldu
+    ("Net gelir 44,7 milyon dolar.", "44,7"),
+    ("Net gelir TL90 milyon.", "90"),                       # harfe bitişik tutar
+    ("Madde 1 milyon TL öngörüyor.", "1"),
+    ("Son tarih 2030-01-01.", "2030-01-01"),
 ])
 def test_bozulan_rakam_reddedilir(metin, rakam):
     sonuc = verify(is_emri(metin), CIKTILAR)
     assert not sonuc.ok
     assert [(s.where, s.number) for s in sonuc.issues] == [("ozet", rakam)]
+
+
+@pytest.mark.parametrize("birim", ["t CH₄/yıl", "MW", "milyon TL", "dolar"])
+def test_bant_ayracindan_sonraki_birim_de_denetlenir(birim):
+    metin = f"Motora 5,11 (4,33–5,97) {birim} giriyor."
+    assert [s.number for s in verify(is_emri(metin), CIKTILAR).issues] == ["5,11", "4,33", "5,97"]
 
 
 def test_oneri_bandin_ucu_degil_merkez_degerdir():
@@ -123,6 +135,8 @@ def test_rakam_kendi_iddiasinin_kaynagina_baglanmali():
 def test_yaziyla_yazilan_miktar_yakalanir():
     assert yaziyla_yazilmis("Net gelir beş milyon TL ve üç tanık var.") == ["beş milyon TL"]
     assert not verify(is_emri("Net gelir beş milyon TL."), CIKTILAR).ok
+    for kacak in ("Doksan Milyon TL", "DOKSAN MİLYON TL", "İki milyon TL", "Yarım milyar TL", "yüzde doksan"):
+        assert yaziyla_yazilmis(f"{kacak} kayıp var."), kacak
 
 
 @pytest.mark.parametrize("alan, deger, yer", [
@@ -157,6 +171,9 @@ def test_olcum_is_emrinde_tl_ve_kalem_olamaz():
     ciktilar = CIKTILAR | {"t1": CIKTILAR["t1"] | {"work_order_type": "olcum"}}
     wo = is_emri("Kayıp 44,7 milyon TL.", tip="olcum", guven="yuksek")
     assert {"ozet", "kalemler", "guven"} <= {s.where for s in verify(wo, ciktilar).issues}
+    for alan in ({"baslik": "Yılda 44,7 milyon TL kayıp"}, {"uyarilar": ["Bedeli 44,7 milyon TL."]}):
+        wo = is_emri("Önce ölçüm.", tip="olcum", guven="dusuk", kalemler=[], toplamlar={}, **alan)
+        assert "İkiden az tanıkla" in verify(wo, ciktilar).issues[0].problem
 
 
 @pytest.mark.parametrize("metin", ["1" + "0" * 400 + " TL", "9" * 9000, "5,11 " * 4000, "0," + "1" * 500, "- % –" * 2000])

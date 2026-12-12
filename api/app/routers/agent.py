@@ -20,6 +20,10 @@ _gorevler: set[asyncio.Task] = set()
 DAKIKADA_KOSU = 12  # salondaki herkes aynı ağ adresinden gelebilir; sınır bu yüzden gevşek
 EN_COK_IDDIA = 30
 EN_COK_KARAKTER = 20_000
+EN_COK_REF = 200
+EN_COK_KALEM = 100
+SAATTE_CANLI = 60  # anahtar sızsa bile fatura sınırlı kalır; dolunca koşu kayıt ya da kural moduyla sürer
+_canli_zamanlar: deque[float] = deque()
 _istekler: dict[str, deque[float]] = defaultdict(deque)
 
 
@@ -35,8 +39,23 @@ def _hiz_siniri(adres: str) -> None:
     zamanlar.append(simdi)
 
 
+def _anahtar_dogru(anahtar: str | None) -> bool:
+    return bool(DEMO_KEY) and hmac.compare_digest((anahtar or "").encode(), DEMO_KEY.encode())
+
+
 def _canli_izinli(anahtar: str | None) -> bool:
-    return HAS_LLM and bool(DEMO_KEY) and hmac.compare_digest((anahtar or "").encode(), DEMO_KEY.encode())
+    return HAS_LLM and _anahtar_dogru(anahtar)
+
+
+def _canli_kota() -> bool:
+    """Son bir saatteki canlı koşu sayısı sınırın altındaysa yeni koşuyu sayar ve izin verir."""
+    simdi = time.monotonic()
+    while _canli_zamanlar and simdi - _canli_zamanlar[0] > 3600:
+        _canli_zamanlar.popleft()
+    if len(_canli_zamanlar) >= SAATTE_CANLI:
+        return False
+    _canli_zamanlar.append(simdi)
+    return True
 
 
 def _kosu(kosu_id: str) -> Kosu:
@@ -57,11 +76,12 @@ def _ayrintili_saha_mi(saha_id: str) -> bool:
 @router.post("", status_code=201)
 async def baslat(istek: AgentRunRequest, request: Request,
                  x_demo_key: Annotated[str | None, Header()] = None) -> AgentRunCreated:
-    canli = _canli_izinli(x_demo_key)
-    if not canli:  # salon tek ağ adresinden çıkar; sunucunun kendi koşusu seyirci yüzünden sınıra takılmasın
+    # Salon tek ağ adresinden çıkar: sunum anahtarı olan, seyirci yüzünden sınıra takılmaz.
+    if not _anahtar_dogru(x_demo_key):
         _hiz_siniri(request.client.host if request.client else "?")
     if not _ayrintili_saha_mi(istek.site_id):
         raise HTTPException(404, "Bu saha için ayrıntılı kanıt yok.")
+    canli = _canli_izinli(x_demo_key) and _canli_kota()
     kosu = Kosu(istek.prompt.strip(), istek.site_id, mod_sec(canli, istek.prompt, istek.site_id))
     depo.ekle(kosu)
     gorev = asyncio.create_task(yurut(kosu))
@@ -73,7 +93,7 @@ async def baslat(istek: AgentRunRequest, request: Request,
 @router.get("/{kosu_id}/events")
 async def olaylar(kosu_id: str, last_event_id: Annotated[str | None, Header()] = None) -> Response:
     kosu = _kosu(kosu_id)
-    son = int(last_event_id) if last_event_id and last_event_id.isdigit() else 0
+    son = int(last_event_id) if last_event_id and last_event_id.isdecimal() and len(last_event_id) < 7 else 0
     if kosu.bitti and son >= len(kosu.olaylar):
         return Response(status_code=204)  # EventSource'un yeniden bağlanmasını durdurur
 
@@ -91,7 +111,9 @@ def dogrula(kosu_id: str, is_emri: WorkOrder) -> VerifyResult:
     kosu = _kosu(kosu_id)
     iddialar = [is_emri.ozet, *is_emri.gerekce]
     karakter = sum(len(c.text) for c in iddialar) + sum(map(len, [is_emri.baslik, *is_emri.olcum_adimlari, *is_emri.uyarilar]))
-    if len(iddialar) > EN_COK_IDDIA or karakter > EN_COK_KARAKTER:
+    ref = sum(len(c.refs) for c in iddialar)
+    kalem = len(is_emri.kalemler) + len(is_emri.toplamlar)
+    if len(iddialar) > EN_COK_IDDIA or karakter > EN_COK_KARAKTER or ref > EN_COK_REF or kalem > EN_COK_KALEM:
         raise HTTPException(413, "İş emri çok uzun.")
     return kosu.dogrula(is_emri)
 

@@ -19,7 +19,8 @@ BIRIMLER: dict[str, tuple[str, float]] = {
     **{f"{b}/{s}": (f"kütle/{s}", c) for s in ("yil", "ay", "gun")
        for b, c in (("t", 1), ("ton", 1), ("t ch4", 1), ("ton ch4", 1), ("kg", 1e-3))},
     "gwh": ("enerji", 1e3), "mwh": ("enerji", 1), "kwh": ("enerji", 1e-3),
-    "mwe": ("güç", 1), "mw": ("güç", 1), "kw": ("güç", 1e-3),
+    "twh": ("enerji", 1e6), "gw": ("güç", 1e3), "mwe": ("güç", 1), "mw": ("güç", 1), "kw": ("güç", 1e-3),
+    **{d: ("döviz", 1) for d in ("dolar", "usd", "$", "avro", "euro", "eur", "€")},
     "tl": ("para", 1), "lira": ("para", 1), "₺": ("para", 1),
     "ton": ("kütle", 1), "t ch4": ("kütle", 1), "t": ("kütle", 1), "kg": ("kütle", 1e-3),
     "m/s": ("hız", 1), "gun": ("gün", 1), "yil": ("yıl", 1), "ha": ("alan", 1), "%": ("oran", 1e-2), "oran": ("oran", 1),
@@ -35,17 +36,24 @@ _ATLA = re.compile(
     rf"|\b(?:19|20)\d{{2}}-\d{{2}}-\d{{2}}\b"               # 2026-12-31
     rf"|\b\d{{1,2}}\s+(?:{_AYLAR})(?:\s+(?:19|20)\d{{2}})?"  # 31 Aralık 2026
     rf"|\b\d{{1,2}}:\d{{2}}\b"                              # 12:50
-    rf"|(?:^|\n)\s*\(?\d{{1,2}}[.)](?=\s)",                 # satır başı madde sırası
+    rf"|(?:^|\n)\s*\(?\d{{1,2}}[.)](?=\s)"                  # satır başı madde sırası
+    # Adın parçası olan sayı: "IPCC Tier 1", "Tanager-1", "Geçici Madde 1". Ardından birim gelirse yine denetlenir.
+    rf"|\b(?:Tier|Tanager|Kapsam|Madde)[\s-]+\d{{1,2}}\b(?!\s*(?:bin|milyon|milyar|%|[a-z]*/|TL|ton|t\b|[MGk]W))",
     re.IGNORECASE)
 _TARIH = re.compile(rf"\b(\d{{1,2}})(?:[./](\d{{1,2}})[./]|\s+({_AYLAR})\s+)(\d{{4}})\b", re.IGNORECASE)
 _SAYFA = re.compile(r"\b(?:s\.|sayfa)\s*$", re.IGNORECASE)
 _YIL = re.compile(r"^(?:19[5-9]\d|20[0-9]\d)$")
-_SAYI = re.compile(r"\d+(?:[.,]\d+)*")
+SAYI = re.compile(r"\d+(?:[.,]\d+)*")
 _ARALIK = re.compile(r"\s*[-–—]\s*%?\s*\d")
+_SOZ = ("(?:yarım|çeyrek|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen"
+        "|doksan|yüz)")
 _YAZIYLA = re.compile(
-    r"\b(?:yarım|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan|yüz)"
-    r"(?:\s+(?:buçuk|bin|milyon|milyar))*\s+"
-    r"(?:bin|milyon|milyar|ton|TL|lira|kg|[kMG]Wh?)\b")
+    rf"\b{_SOZ}(?:\s+(?:buçuk|bin|milyon|milyar))*\s+"
+    rf"(?:bin|milyon|milyar|ton|TL|lira|kg|[kMG]Wh?|megavat|dolar|avro|euro)\b"
+    rf"|\byüzde\s+{_SOZ}\b", re.IGNORECASE)
+_BANT = re.compile(r"\s*\(%?[\d.,]+\s*[-–—]\s*%?[\d.,]+\)")  # "5,11 (4,33–5,97) t/saat" yazımındaki ayraç
+_OLCEK_YA_DA_PARA = re.compile(r"\s*(?:bin|milyon|milyar|TL|₺)")
+_ISO_TARIH = re.compile(r"\b(?:19|20)\d{2}-\d{2}-\d{2}\b")
 
 
 @dataclass(frozen=True)
@@ -111,11 +119,12 @@ def sayilari_bul(metin: str) -> list[Sayi]:
     """Metindeki denetlenecek sayılar. Tarih, saat, madde sırası ve CO2/CH4/J420 gibi adlar atlanır."""
     atla = [m.span() for m in _ATLA.finditer(metin)]
     bulunan: list[Sayi] = []
-    eslesmeler = [m for m in _SAYI.finditer(metin) if not any(a <= m.start() < b for a, b in atla)]
+    eslesmeler = [m for m in SAYI.finditer(metin) if not any(a <= m.start() < b for a, b in atla)]
     for i, m in enumerate(eslesmeler):
         ham, (bas, son) = m.group(), m.span()
         onceki = metin[bas - 1] if bas else " "
-        if onceki.isalpha() and sade(onceki) not in "x":
+        # Harfe bitişik sayı addır (CO2, J420); ardından para ya da ölçek geliyorsa tutardır ("TL90 milyon").
+        if onceki.isalpha() and sade(onceki) != "x" and not _OLCEK_YA_DA_PARA.match(metin, son):
             continue
         # Birim ve işaret sayının hemen yanındadır; uzun metinde yalnızca yakın çevreye bakılır.
         on, kalan = metin[max(0, bas - CEVRE):bas], metin[son:son + CEVRE]
@@ -125,7 +134,9 @@ def sayilari_bul(metin: str) -> list[Sayi]:
         birim_metni, aralik_basi = kalan, bool(_ARALIK.match(kalan))
         if aralik_basi and i + 1 < len(eslesmeler):
             birim_metni = metin[(j := eslesmeler[i + 1].end()):j + CEVRE]
-        birim_metni = re.sub(r"^\s*", " ", birim_metni)
+        elif bant := _BANT.match(kalan):  # birim ayracın arkasındadır
+            birim_metni = metin[(j := son + bant.end()):j + CEVRE]
+        birim_metni = re.sub(r"^[\s)]*", " ", birim_metni)
         kuyruk = ""
         if o := re.match(r"\s(bin|milyon|milyar)\b", birim_metni):
             olcek, kuyruk = OLCEK[o.group(1)], o.group(1)
@@ -133,6 +144,10 @@ def sayilari_bul(metin: str) -> list[Sayi]:
         if b := _BIRIM_RE.match(sade(birim_metni)):
             boyut, carpan = BIRIMLER[b.group(1)]
             kuyruk = f"{kuyruk} {birim_metni[:b.end()].strip()}".strip()
+            donem = re.match(r"/(ay|gun|hafta|saat)\b", sade(birim_metni[b.end():]))
+            if donem and "/" not in b.group(1):  # kaynaklar yıllıktır: "TL/ay" ayrı bir boyuttur
+                boyut = f"{boyut}/{donem.group(1)}"
+                kuyruk += birim_metni[b.end():b.end() + donem.end()]
         if re.search(r"(?:%|yüzde)\s*(?:[-−+~≈]\s*)?(?:[\d.,]+\s*[-–—]\s*)?$", on, re.IGNORECASE):
             boyut, carpan, olcek, kuyruk = "oran", 1e-2, 1.0, ""
             onek = "%"
@@ -155,6 +170,11 @@ def sayilari_bul(metin: str) -> list[Sayi]:
 def tarihleri_bul(metin: str) -> list[tuple[str, date | None]]:
     """Gün, ay ve yılı yazılmış tarihler; takvimde olmayan tarih None döner."""
     bulunan = []
+    for m in _ISO_TARIH.finditer(metin):
+        try:
+            bulunan.append((m.group(), date.fromisoformat(m.group())))
+        except ValueError:
+            bulunan.append((m.group(), None))
     for m in _TARIH.finditer(metin):
         gun, ay, ay_adi, yil = m.groups()
         try:

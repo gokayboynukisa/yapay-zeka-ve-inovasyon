@@ -12,7 +12,7 @@ from datetime import date
 from typing import Any
 
 from ..contracts import Claim, VerifyIssue, VerifyResult, WorkOrder
-from .sayilar import UYUMLU, Sayi, birim_coz, sayilari_bul, tarihleri_bul, tr_para, tr_sayi, yaziyla_yazilmis
+from .sayilar import SAYI, UYUMLU, Sayi, birim_coz, sayilari_bul, tarihleri_bul, tr_para, tr_sayi, yaziyla_yazilmis
 
 TASLAK = "TASLAK – onay yetkilide"
 ALAN_BIRIMI = {"cost_tl": "TL", "captured_t_h": "t/saat", "gross_mwh": "MWh", "net_mwh": "MWh",
@@ -40,7 +40,7 @@ def yol_coz(kok: Any, yol: str) -> tuple[Any, Any]:
         ust = dugum
         if isinstance(dugum, dict) and parca in dugum:
             dugum = dugum[parca]
-        elif isinstance(dugum, list) and parca.isdecimal() and int(parca) < len(dugum):
+        elif isinstance(dugum, list) and parca.isdecimal() and len(parca) < 7 and int(parca) < len(dugum):
             dugum = dugum[int(parca)]
         else:
             return _YOK, None
@@ -187,6 +187,12 @@ def _tablo_denetle(wo: WorkOrder, ciktilar: dict[str, dict]) -> tuple[int, list[
     return denetlenen, sorunlar
 
 
+def _serbest_metinler(wo: WorkOrder) -> list[tuple[str, str]]:
+    """Referans taşımayan metinler: başlık, ölçüm adımları ve uyarılar."""
+    return [("baslik", wo.baslik), *((f"olcum_adimlari[{i}]", a) for i, a in enumerate(wo.olcum_adimlari)),
+            *((f"uyarilar[{i}]", u) for i, u in enumerate(wo.uyarilar))]
+
+
 def _kural_denetle(wo: WorkOrder, ciktilar: dict[str, dict]) -> list[VerifyIssue]:
     """Rakam dışındaki değişmez kurallar: doğru dal, taslak damgası, dürüst güven."""
     sorunlar = []
@@ -202,9 +208,10 @@ def _kural_denetle(wo: WorkOrder, ciktilar: dict[str, dict]) -> list[VerifyIssue
                                         problem="Ölçüm iş emrinde müdahale kalemi ve toplam olamaz."))
         if wo.guven != "dusuk":
             sorunlar.append(VerifyIssue(where="guven", number=wo.guven, problem="Tanık eksikken güven 'dusuk' olmalı."))
-        for yer, metin in [("ozet", wo.ozet.text), *((f"gerekce[{i}]", c.text) for i, c in enumerate(wo.gerekce))]:
+        for yer, metin in [("ozet", wo.ozet.text), *((f"gerekce[{i}]", c.text) for i, c in enumerate(wo.gerekce)),
+                           *_serbest_metinler(wo)]:
             for s in sayilari_bul(metin):
-                if s.boyut == "para":
+                if s.boyut and s.boyut.startswith(("para", "döviz")):
                     sorunlar.append(VerifyIssue(where=yer, number=s.ham,
                                                 problem="İkiden az tanıkla TL açığı yazılamaz; önce ölçüm gerekir."))
     return sorunlar
@@ -215,11 +222,19 @@ def _dok(dugum: Any) -> str:
 
 
 def _yil_dayanagi(cikti: dict, yol: str) -> str:
-    """İddiada geçen yılın aranacağı metin: gösterilen cümle, belge pasajı (başlığıyla) ya da aracın bütün çıktısı."""
+    """İddiada geçen yılın aranacağı metin: gösterilen cümle, belge pasajı (başlığıyla) ya da rakamın yakın çevresi."""
     dugum, ust = yol_coz(cikti, yol)
     if not isinstance(dugum, str):
-        return _dok(cikti)
+        return _dok([ust, dugum, cikti.get("scenario")])
     return _dok(ust) if isinstance(ust, dict) and "page" in ust else dugum
+
+
+def _alinti_denetle(yer: str, metin: str, alinti: str) -> list[VerifyIssue]:
+    """Kaynak cümle aynen aktarıldıysa rakamlar da sırasıyla aynı olmalıdır ("6 ölçüm" yerine "8 ölçüm" yazılamaz)."""
+    if SAYI.sub("#", metin) != SAYI.sub("#", alinti):
+        return []
+    return [VerifyIssue(where=yer, number=y, problem=f"Kaynak cümlede bu yerde {k} yazıyor.")
+            for y, k in zip(SAYI.findall(metin), SAYI.findall(alinti)) if y != k]
 
 
 def verify(wo: WorkOrder, tool_outputs: dict[str, dict]) -> VerifyResult:
@@ -231,6 +246,7 @@ def verify(wo: WorkOrder, tool_outputs: dict[str, dict]) -> VerifyResult:
     for yer, iddia in iddialar:
         kaynaklar: list[Kaynak] = []
         yil_metni = ""
+        alintilar: list[VerifyIssue] = []
         for ref in iddia.refs:
             sonuc = _ref_kaynaklari(ref, tool_outputs)
             if isinstance(sonuc, str):
@@ -238,14 +254,16 @@ def verify(wo: WorkOrder, tool_outputs: dict[str, dict]) -> VerifyResult:
             else:
                 kaynaklar += sonuc
                 yil_metni += _yil_dayanagi(tool_outputs[ref.tool_call_id], ref.json_path)
+                if isinstance(dugum := yol_coz(tool_outputs[ref.tool_call_id], ref.json_path)[0], str):
+                    alintilar += _alinti_denetle(yer, iddia.text, dugum)
         n, yeni = _metin_denetle(yer, iddia.text, kaynaklar, "Kaynaksız rakam: bu iddia hiçbir araç çıktısına "
                                  "bağlanmamış.", gecmis, yil_metni or gecmis)
+        bildirilen = {s.number for s in yeni}
+        yeni += [a for a in alintilar if a.number not in bildirilen]
         denetlenen, sorunlar = denetlenen + n, sorunlar + yeni
 
     havuz = _havuz(tool_outputs, "çıktılar")
-    serbest = [("baslik", wo.baslik), *((f"olcum_adimlari[{i}]", a) for i, a in enumerate(wo.olcum_adimlari)),
-               *((f"uyarilar[{i}]", u) for i, u in enumerate(wo.uyarilar))]
-    for yer, metin in serbest:
+    for yer, metin in _serbest_metinler(wo):
         n, yeni = _metin_denetle(yer, metin, havuz, "Bu rakam hiçbir araç çıktısında yok.", gecmis, gecmis)
         denetlenen, sorunlar = denetlenen + n, sorunlar + yeni
 
