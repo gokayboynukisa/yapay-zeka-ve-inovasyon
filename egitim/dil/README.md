@@ -9,9 +9,11 @@ Biçim ve kurallar [SOZLESME.md](SOZLESME.md) dosyasındadır. Bu klasör, dil m
 | `degerlendir.py` | Modeli çalıştırır, sözleşmedeki ölçütleri %95 aralıkla raporlar |
 | `basit_taban.py` | Yönlendirmenin dil modelsiz karşılığı (kural + TF-IDF); sonucu `sonuclar/basit_taban.json` |
 | `kor_degerlendirme.py` | İnsanların, hangi modelin yazdığını bilmeden puanladığı form |
+| `sinav.py` | Ekibin hazırladığı 40 isteği ürünün gerçek araçları ve doğrulayıcısıyla uçtan uca koşar; motorları (kural, yerel model, Claude) karşılaştırır |
+| `test_sinav.py` | Sınav betiğini ve 40 isteğin eğitim verisinde geçmediğini sınar |
 | `test_veri.py` | Verinin kurallara uyduğunu ve bölümlerin ayrık olduğunu sınar |
 | `paketle.py` | Windows dizüstüne gidecek zip dosyasını yazar |
-| `veri/` | Üretilmiş dosyalar: 5.000 eğitim, 300 doğrulama, 400 test, 20 ürün istemi |
+| `veri/` | Üretilmiş dosyalar: 5.000 eğitim, 300 doğrulama, 400 test, 20 ürün istemi. `insan_istekleri.csv`: ekibin hazırladığı 40 istek (20 Seymen, 10 Karabük, 10 konu dışı) |
 
 ## Veri nereden geliyor?
 
