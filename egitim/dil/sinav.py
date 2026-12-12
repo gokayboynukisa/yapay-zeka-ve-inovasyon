@@ -6,7 +6,8 @@
 
 Uygulamadaki yedek zinciri burada kapalıdır: başaramayan motorun yerine kural planı geçmez, her motor kendi sonucunu alır.
 "İlk denemede geçen" oranının paydası konu içi isteklerin tamamıdır; iş emri hiç çıkmayan istek de geçememiş sayılır.
-İstekler sınav verisidir, eğitim verisine girmez (test_sinav.py bunu denetler).
+İstekleri Enes hazırladı: yaklaşık yarısını kendisi, yarısını bir yapay zekâ asistanı yazdı. Sınav verisidir,
+eğitim verisine girmez (test_sinav.py bunu denetler).
 """
 from __future__ import annotations
 
@@ -112,7 +113,7 @@ async def ana(a: argparse.Namespace) -> None:
 def ayar_oku(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--motor", nargs="+", choices=list(MOTORLAR), default=["kural"])
-    p.add_argument("--istekler", type=Path, default=DIL / "veri/insan_istekleri.csv")
+    p.add_argument("--istekler", type=Path, default=DIL / "veri/sinav_istekleri.csv")
     p.add_argument("--sure-siniri", type=float, default=150, help="koşu başına saniye")
     p.add_argument("--cikti", type=Path, help="CSV sonuç dosyası; yanına aynı adla .md özeti yazılır")
     return p.parse_args(argv)

@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sinav  # noqa: E402
 
-ISTEKLER = sinav.insan_oku(sinav.DIL / "veri/insan_istekleri.csv")
+ISTEKLER = sinav.insan_oku(sinav.DIL / "veri/sinav_istekleri.csv")
 
 
 def kos(motor, istek, **ek):

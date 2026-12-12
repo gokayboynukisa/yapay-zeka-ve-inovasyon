@@ -1,4 +1,4 @@
-insan_istekleri.csv, 40 istek, 12.12.2026 19:17
+sinav_istekleri.csv, 40 istek, 12.12.2026 19:17
 
 | Motor | Konu içi: ilk denemede geçen | Konu içi: doğru türde iş emri | Konu dışı: iş emri yazmayan | İş emri süresi, medyan / en uzun (sn) |
 |---|---|---|---|---|

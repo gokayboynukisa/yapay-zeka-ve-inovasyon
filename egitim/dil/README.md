@@ -13,7 +13,7 @@ Biçim ve kurallar [SOZLESME.md](SOZLESME.md) dosyasındadır. Bu klasör, dil m
 | `test_sinav.py` | Sınav betiğini ve 40 isteğin eğitim verisinde geçmediğini sınar |
 | `test_veri.py` | Verinin kurallara uyduğunu ve bölümlerin ayrık olduğunu sınar |
 | `paketle.py` | Windows dizüstüne gidecek zip dosyasını yazar |
-| `veri/` | Üretilmiş dosyalar: 5.000 eğitim, 300 doğrulama, 400 test, 20 ürün istemi. `insan_istekleri.csv`: ekibin hazırladığı 40 istek (20 Seymen, 10 Karabük, 10 konu dışı) |
+| `veri/` | Üretilmiş dosyalar: 5.000 eğitim, 300 doğrulama, 400 test, 20 ürün istemi. `sinav_istekleri.csv`: Enes'in hazırladığı 40 istek (20 Seymen, 10 Karabük, 10 konu dışı); yaklaşık yarısını kendisi, yarısını bir yapay zekâ asistanı yazdı, bu yüzden gerçek kullanıcı verisi sayılmaz |
 
 ## Veri nereden geliyor?
 
