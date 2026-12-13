@@ -2,7 +2,6 @@
 
     python egitim/dil/sinav.py                                                       kural planı, model gerekmez
     LLM_URL=http://127.0.0.1:8080/v1 python egitim/dil/sinav.py --motor kural yerel  ince ayarlı model, llama.cpp sunucusunda
-    python egitim/dil/sinav.py --motor claude                                        ANTHROPIC_API_KEY gerekir, ücretlidir
 
 Uygulamadaki yedek zinciri burada kapalıdır: başaramayan motorun yerine kural planı geçmez, her motor kendi sonucunu alır.
 "İlk denemede geçen" oranının paydası konu içi isteklerin tamamıdır; iş emri hiç çıkmayan istek de geçememiş sayılır.
@@ -27,7 +26,6 @@ KOK = DIL.parents[1]
 os.environ["YAZILMIS_METIN"] = "0"  # ölçülen, modelin canlı yazmasıdır; hazır metin kullanılmaz
 sys.path[:0] = [str(KOK / "api"), str(DIL)]
 
-from app.agent.canli import canli_kosu, istemci_olustur  # noqa: E402
 from app.agent.kosu import KapsamDisi, Kosu, KosuHatasi  # noqa: E402
 from app.agent.kural import kural_kosusu  # noqa: E402
 from app.agent.yerel import yerel_kosu  # noqa: E402
@@ -35,7 +33,7 @@ from app.config import HAS_YEREL  # noqa: E402
 from veri_uret import insan_oku  # noqa: E402
 
 SAHA_ID = {"Seymen": "seymen", "Karabük": "karabuk"}
-MOTORLAR = {"kural": kural_kosusu, "yerel": yerel_kosu, "claude": lambda kosu: canli_kosu(kosu, istemci_olustur())}
+MOTORLAR = {"kural": kural_kosusu, "yerel": yerel_kosu}
 
 
 @dataclass

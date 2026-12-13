@@ -14,11 +14,5 @@ YEREL_TIMEOUT_S = float(os.getenv("YEREL_TIMEOUT_S", "75"))
 HAS_YEREL = bool(LLM_URL)
 CEVAP_GOREVI = os.getenv("CEVAP_GOREVI") == "1"  # "soruyu cevapla" görevini bilen model bağlanınca açılır
 
-# Yedek dil modeli: Claude API.
-AGENT_MODEL = os.getenv("AGENT_MODEL", "claude-opus-5-5")
-AGENT_EFFORT = os.getenv("AGENT_EFFORT", "low")
-AGENT_TIMEOUT_S = float(os.getenv("AGENT_TIMEOUT_S", "75"))
-HAS_LLM = bool(os.getenv("ANTHROPIC_API_KEY"))
-
-MODEL_ADI = {"yerel": LLM_MODEL, "canli": AGENT_MODEL}  # dil modeli çalıştıran modlar
+MODEL_ADI = {"yerel": LLM_MODEL}  # dil modeli çalıştıran modlar
 DEMO_KEY = os.getenv("DEMO_KEY", "")

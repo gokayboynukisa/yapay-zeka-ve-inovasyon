@@ -15,7 +15,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from app.agent import canli, cumle_denetimi, istek, onbellek, yerel, yurut
+from app.agent import cumle_denetimi, istek, onbellek, yerel, yurut
 from app.agent.kanit_listesi import EN_COK_KANIT, Kanit, doldur, kanit_listesi, kisa_saha, num_goster
 from app.agent.kosu import Kosu, KosuHatasi
 from app.agent.kural import kural_kosusu
@@ -564,29 +564,16 @@ def test_depodaki_metinler_bugunku_denetimden_gecer(monkeypatch):
 
 def test_baska_sahanin_istegi_modele_sorulmadan_geri_cevrilir():
     llama = SahteLlama(karar())
-    kosu = kos(llama, "karabuk", "Zonguldak'taki saha için iş emri yaz", canli_yedek=True)
+    kosu = kos(llama, "karabuk", "Zonguldak'taki saha için iş emri yaz")
     assert not llama.istekler and kosu.is_emri is None and "Zonguldak" in veri(kosu, "error")[0]["message"]
     assert not veri(kosu, "fallback")
 
 
 # --- yedek zinciri --------------------------------------------------------------------------------------------------
 
-@pytest.fixture
-def claude(monkeypatch):
-    """Claude'un yerine geçen sahte koşu; çağrıldığı modları saklar."""
-    cagrilar = []
-
-    async def sahte(kosu, istemci):
-        cagrilar.append(kosu.mod)
-        await kural_kosusu(kosu)
-    monkeypatch.setattr(yurut, "istemci_olustur", lambda: None)
-    monkeypatch.setattr(yurut, "canli_kosu", sahte)
-    return cagrilar
-
-
-def test_yerel_model_yazarsa_claude_cagrilmaz(claude):
-    kosu = kos(SahteLlama(karar(), yakalama_metni()), canli_yedek=True)
-    assert kosu.mod == "yerel" and kosu.is_emri and not claude and not veri(kosu, "fallback")
+def test_yerel_model_yazarsa_yedege_gecilmez():
+    kosu = kos(SahteLlama(karar(), yakalama_metni()))
+    assert kosu.mod == "yerel" and kosu.is_emri and not veri(kosu, "fallback")
     assert veri(kosu, "run_started")[0]["model"] == "SifirKacak-4B"
 
 
@@ -594,35 +581,16 @@ def test_yerel_model_yazarsa_claude_cagrilmaz(claude):
     ([500], SEYMEN, "HTTP 500"),
     ([500], "Seymen için iş emri yaz", "HTTP 500"),
 ])
-def test_yerel_model_yazamazsa_claude_yazar(claude, yanitlar, istem, neden):
-    kosu = kos(SahteLlama(*yanitlar), istem=istem, canli_yedek=True)
+def test_yerel_model_yazamazsa_kural_plani_yazar(yanitlar, istem, neden):
+    kosu = kos(SahteLlama(*yanitlar), istem=istem)
     gecis = veri(kosu, "fallback")
-    assert claude == ["canli"] and kosu.is_emri and [(g["from"], g["to"]) for g in gecis] == [("yerel", "canli")] and neden in gecis[0]["reason"]
-    assert veri(kosu, "done") == [{"mode": "canli", "ok": True}]
+    assert kosu.is_emri and [(g["from"], g["to"]) for g in gecis] == [("yerel", "kural")] and neden in gecis[0]["reason"]
+    assert veri(kosu, "done") == [{"mode": "kural", "ok": True}]
 
 
-def test_butce_yetmiyorsa_claude_denenmez(claude):
-    kosu = kos(SahteLlama(), istem="Seymen için 5 milyon TL bütçeyle iş emri yaz", canli_yedek=True)
-    assert not claude and [g["to"] for g in veri(kosu, "fallback")] == ["kural"] and kosu.is_emri
-
-
-def test_claude_da_yazamazsa_kural_plani_yazar(monkeypatch):
-    async def bozuk(kosu, istemci):
-        raise KosuHatasi("Dil modeline ulaşılamadı.")
-    monkeypatch.setattr(yurut, "istemci_olustur", lambda: None)
-    monkeypatch.setattr(yurut, "canli_kosu", bozuk)
-    kosu = kos(SahteLlama(500), canli_yedek=True)
-    assert [g["to"] for g in veri(kosu, "fallback")] == ["canli", "kural"] and kosu.is_emri and kosu.mod == "kural"
-
-
-def test_yerel_model_kapaliyken_konu_disi_istegi_claude_geri_cevirir(monkeypatch):
-    """Yerel koşunun çağırdığı araçlar Claude'un çağrısı sayılırsa 'şiir yaz' isteğine de iş emri çıkıyordu."""
-    from .test_agent import SahteClaude, sse
-    claude = SahteClaude(*[sse([{"type": "text", "text": "Bu istek konu dışı."}], "end_turn")] * 2)
-    monkeypatch.setattr(yurut, "istemci_olustur", lambda: claude.istemci)
-    kosu = kos(SahteLlama(500), istem="İklim krizi hakkında konuşalım.", canli_yedek=True)
-    assert kosu.is_emri is None and veri(kosu, "error") == [{"message": "Bu istek konu dışı.", "kapsam_disi": True}]
-    assert claude.istekler[1]["messages"][-1]["content"] == canli.KAPSAM_SORUSU and [g["to"] for g in veri(kosu, "fallback")] == ["canli"]
+def test_butce_yetmiyorsa_kural_plani_yazar():
+    kosu = kos(SahteLlama(), istem="Seymen için 5 milyon TL bütçeyle iş emri yaz")
+    assert [g["to"] for g in veri(kosu, "fallback")] == ["kural"] and kosu.is_emri
 
 
 def test_yedekteki_kural_plani_modelin_konu_kararina_uyar():
@@ -642,10 +610,10 @@ def test_plan_dogru_butceyle_kurulur(istem, secilen, beklenen):
     assert all(d["ok"] for d in veri(kosu, "tool_result") if d["name"] == "mudahale_sec")
 
 
-def test_yerel_kosu_toplam_sureyi_asamaz(monkeypatch, claude):
+def test_yerel_kosu_toplam_sureyi_asamaz(monkeypatch):
     monkeypatch.setattr(yurut, "YEREL_TIMEOUT_S", 0.2)
-    kosu = kos(SahteLlama(2.0), canli_yedek=True)
-    assert "süre" in veri(kosu, "fallback")[0]["reason"] and kosu.mod == "canli"
+    kosu = kos(SahteLlama(2.0))
+    assert "süre" in veri(kosu, "fallback")[0]["reason"] and kosu.mod == "kural" and kosu.is_emri
 
 
 def test_istek_satiri_sablonu_bozamaz():

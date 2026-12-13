@@ -10,12 +10,12 @@ Taslağı onaylayan her zaman yetkili kişidir. Sistem hiçbir işlemi kendiliğ
 
 | İş | Kim yapar |
 |---|---|
-| Türkçe metin; konusu açık olmayan isteği yorumlamak | Kendi modelimiz `SifirKacak-4B` (Qwen3-4B ince ayarı); yedeği Claude (`claude-opus-5-5`), sonra kural planı |
+| Türkçe metin; konusu açık olmayan isteği yorumlamak | Kendi modelimiz `SifirKacak-4B` (Qwen3-4B ince ayarı); yedeği modelin önceden yazdığı metinler, kayıt ve kural planı |
 | Bütçeyi ve fiyat tabanını istekten okumak | Kod, `app/agent/istek.py`; belirsiz istekte model önerir, kod istekte geçtiğini denetler |
 | İş emrinin türü (yakalama ya da ölçüm) | Sunucu, konuşan tanık sayısından |
 | İsteğin konu dışı olduğu | Yerel modda kod (`app/agent/istek.py`); yalnızca konusu belirsiz istekte model karar verir |
 | İsteğin soru mu, iş emri mi, geri çevrilecek mi olduğu | Kod, `app/agent/soru.py`. İş emri istenmeyen soruda iş emri yazılmaz; rakamı değiştirme ya da kuralı atlama isteği gerekçesiyle geri çevrilir |
-| Soruyu cevaplamak | Kendi modelimizin modunda ve `CEVAP_GOREVI=1` iken önce model; kod cevabı denetler (`app/agent/cevap_denetimi.py`: biçim, rakam, yer tutucu, başka yapay zekâ adı, soruya uygunluk, İngilizce, yarım cümle, tekrar, çelişki, kanıt etiketiyle uyuşmayan ad, başka yerin adı). Geçmezse ya da model yoksa kod, `app/agent/soru.py`: cevap araç çıktılarından ve rakam kartındaki kaynaklı değerlerden derlenir. Ekranda cevabı kimin yazdığı ve modelin cevabı gösterilmediyse nedeni yazar. Claude soruya cevap yazmaz |
+| Soruyu cevaplamak | Kendi modelimizin modunda ve `CEVAP_GOREVI=1` iken önce model; kod cevabı denetler (`app/agent/cevap_denetimi.py`: biçim, rakam, yer tutucu, başka yapay zekâ adı, soruya uygunluk, İngilizce, yarım cümle, tekrar, çelişki, kanıt etiketiyle uyuşmayan ad, başka yerin adı). Geçmezse ya da model yoksa kod, `app/agent/soru.py`: cevap araç çıktılarından ve rakam kartındaki kaynaklı değerlerden derlenir. Ekranda cevabı kimin yazdığı ve modelin cevabı gösterilmediyse nedeni yazar |
 | Metan, TL ve tCO2e hesabı | `app/evidence.py`, `app/loss.py` |
 | Müdahale seçimi | CP-SAT, `app/optimize.py` |
 | Müdahale kalemleri, toplamlar, ölçüm adımları, uyarılar, güven | Sunucu, araç çıktılarından |
@@ -59,15 +59,14 @@ Reddettikleri:
 | Mod | Ne zaman | Arayüzde |
 |---|---|---|
 | `yerel` | Modelimiz bağlıysa metni o anda yazar; bağlı değilse ya da meşgulse aynı kanıta daha önce yazdığı metin (`data/yazilmis_metinler.json`) yeniden denetlenip kullanılır. Anahtar gerekmez, ekranda hangisi olduğu yazar | kendi modelimiz |
-| `canli` | Yerel model yok ya da yazamadı; sunucuda API anahtarı var ve `X-Demo-Key` doğru | canlı |
 | `kayit` | Aynı istem için gerçek bir dil modeli koşusunun kaydı var | kayıttan |
 | `kural` | Diğer bütün durumlar | dil modeli yok |
 
 Kural modu cümleyi yorumlamaz, yalnızca bütçeyi okur ve bunu ilk satırda söyler. Konu dışı ya da başka bir sahayı soran istekte iş emri yazmaz.
 
-Sunum anahtarıyla saatte en çok 60 dil modeli koşusu yapılır; kota dolunca koşu `kayit` ya da `kural` moduyla sürer.
+Sunum anahtarıyla saatte en çok 60 koşu öncelikli yazılır; kota dolunca koşu ziyaretçi sınırıyla sürer (dakikada en çok 10 canlı yazım, sonrasında modelin önceden yazdığı metinler).
 
-Sıra `yerel` → `canli` → `kayit` → `kural` biçimindedir. Bir mod süre sınırına, rete ya da ağ hatasına takılırsa aynı koşu sıradaki modla sürer; geçiş `fallback` olayıyla bildirilir. Konu dışı ve başka sahayı soran istekte yedeğe geçilmez, istek geri çevrilir.
+Sıra `yerel` → `kayit` → `kural` biçimindedir. Bir mod süre sınırına, rete ya da ağ hatasına takılırsa aynı koşu sıradaki modla sürer; geçiş `fallback` olayıyla bildirilir. Konu dışı ve başka sahayı soran istekte yedeğe geçilmez, istek geri çevrilir.
 
 Yerel modda model **rakam yazmaz**: `{K1}` gibi yer tutucu yazar, kod bunları araç çıktısındaki değerle doldurur ve kaynağını ekler. Üretim biçimi gramerle (GBNF) sınırlıdır; her satır, ekrana düşmeden önce kanıtla çelişki için de denetlenir.
 
@@ -84,7 +83,6 @@ Sayfa numarası PDF sayfasıdır, belgenin altında basılı numara değildir. Y
 ## Sınırlar
 
 - Kendi modelimiz 400 soruluk testte yazmada %97,3, isteğin türünü bilmede %81,1 aldı; tür bu yüzden koda bırakıldı. Ekibin hazırladığı 40 istekte yazdığı 26 iş emrinin 26'sı ([sonuç](../egitim/dil/sonuclar/sinav_yerel.md)), salondaki insanlardan toplanan 13 cümlede 6'sının 6'sı ilk denemede geçti ([sonuç](../egitim/dil/sonuclar/sinav_salon.md)). Model, sorulan sorunun ayrıntısını iş emrinde yanıtlamaz: aynı kanıtla aynı iş emrini yazar. İkinci sürüm (SifirKacak-4B-v2) "soruyu cevapla" görevini öğrendi: 73 ürün sorusunun 48'inde (%66) cevabı tam doğru; zayıf yanı arada anlamsız ya da yanlış adlandırılmış bir cümle kurması. Bu yüzden cevabı kod denetler; denetim desen eşleştirmedir, her anlamsız cümleyi yakalamaz. Yazdığı cümlelerin %95'i eğitimdeki kalıplarla aynıdır.
-- Claude yolu 12.12.2026'da gerçek Claude API'siyle, beklenen sonucu önceden yazılmış 20 istemle ölçüldü (`scripts/ajan_olc.py`). İlk tur 18/20: iki konu dışı isteğe iş emri yazıldı. Düzeltmeden sonra 20/20; iş emri beklenen 16 koşunun 12'sinde doğrulayıcı ilk denemede, 4'ünde tek düzeltmeyle kabul etti. İstemleri ekip yazdı; küme küçüktür ve bağımsız değildir. Birim testleri sahte ağ katmanı kullanır.
 - Koşular bellekte tutulur; sunucu yeniden başlayınca silinir. En çok 200 koşu saklanır.
 - Uydu değerleri anlık taramadır, yıllık envanter değildir. Müdahale maliyet ve etkileri varsayımdır.
 - İstemdeki talimatlar rakamları değiştiremez: bütçe dışındaki istem rakamları kaynak sayılmaz.

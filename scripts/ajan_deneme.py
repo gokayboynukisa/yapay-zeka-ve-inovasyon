@@ -28,7 +28,7 @@ PROMPTS = {
     "karabuk": "Karabük için iş emri hazırla.",
 }
 
-DIL_MODELI = ("canli", "yerel")  # kayit ve kural modlarında dil modeli çalışmaz
+DIL_MODELI = ("yerel",)  # kayit ve kural modlarında dil modeli çalışmaz
 
 
 def post(base: str, path: str, body: dict, headers: dict, timeout: float) -> dict:

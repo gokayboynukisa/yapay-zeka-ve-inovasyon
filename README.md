@@ -75,7 +75,6 @@ Bu yüzden sistem Karabük için TL açığı **yazmaz**. Onun yerine neyin, nas
 | **TüyÖlçer** [`api/tuyolcer`](api/tuyolcer) | Görüntü işleme + **makine öğrenmesi** (kalibre regresyon) | Uydunun metan rasterinden tüyün debisini açık kodla, bantla yeniden hesaplar | Derin öğrenme değildir. Bağımsız ölçüm de değildir: Carbon Mapper'ın rasterini ve rüzgâr verisini kullanır. Uydu tanığı sağlayıcının değeridir; TüyÖlçer onu sınar |
 | **Tüy ağı** [`egitim/goruntu`](egitim/goruntu) | **Derin öğrenme**: ImageNet ön eğitimli ResNet-18 U-Net, **kendi ince ayarımız** (Apple M4) | Uydu görüntüsünde tüyün sınırını bulur; TüyÖlçer'e ikinci görüş verir | Ana ölçüm değildir: Türkiye sınavında ortanca sapması eşik yönteminden yüksek kaldı (%8,4 / %6,2), ama tüyü bulamadığı görüntü yok (0 / 2) |
 | **SifirKacak-4B** [`egitim/dil`](egitim/dil) | **Büyük dil modeli**: Qwen3-4B, **kendi ince ayarımız** (QLoRA, RTX 5060 dizüstü; üç tur: 79 + 36 + 36 dakika) | Kanıta göre Türkçe iş emrini yazar; soruya kısa cevap verir (ikinci ve üçüncü tur); konusu açık olmayan isteği yorumlar. İnternetsiz, dizüstünde çalışır | Rakam yazmaz: yerine yer tutucu koyar, değeri kod doldurur. İş emri tipi, bütçe ve tablolar sunucuda kilitlidir. Cevabını kod denetler; geçmezse kanıttan derlenen cevap gösterilir |
-| **Yedek model** [`canli.py`](api/app/agent/canli.py) | Claude API + araç kullanımı | Yerel model yazamazsa aynı araçlarla iş emrini yazar | Aynı doğrulayıcıya tabidir |
 | **Doğrulayıcı** [`verifier.py`](api/app/agent/verifier.py) | Kural tabanlı kod, YZ değil | İş emrindeki her rakamı bir araç çıktısına bağlar; bağlanmayanı reddeder | Yorumu değil, yalnızca rakamları denetler |
 | **BelgeBul** [`belgebul.py`](api/app/belgebul.py) | Klasik bilgi erişimi (BM25), öğrenen model değil | Resmî Türkçe belgelerde sayfa numarasıyla pasaj bulur | Belge özetlemez, yorumlamaz |
 | **Müdahale seçici** [`optimize.py`](api/app/optimize.py) | **Matematiksel optimizasyon** (OR-Tools CP-SAT), YZ modeli değil | Bütçe ve boş motor kapasitesi içinde en çok ek metanı yakalayan müdahale kümesini bulur | En kârlı planı aramaz. Maliyetler etiketli varsayımdır |
@@ -90,9 +89,6 @@ Dil modeli kaynaksız bir rakam yazarsa doğrulayıcı iş emrini geri çevirir.
 |---|---|
 | İş emri metninde tek hanesi bozulan rakamın reddi | Seymen 733/738, Karabük 374/378 |
 | Kural modu, 20 istem (bütçe, YEKDEM, konu dışı, başka saha, sokuşturulmuş rakam): beklenen sonuç | 20/20 |
-| Claude (yedek), aynı 20 istem: beklenen sonuç | 20/20 (ilk tur 18/20) |
-| Claude: iş emrini doğrulayıcı ilk denemede kabul etti | 12/16; kalan 4'ü tek düzeltmeyle geçti |
-| Claude: yanıt süresi | iş emri 10–27 sn (bir koşu 63 sn), konu dışı ret 2–4 sn |
 
 **Kendi modelimiz, ince ayardan önce ve sonra.** Eğitimde hiç geçmeyen kalıplar ve sahalarla 400 soru; aynı sorular, aynı puanlama:
 
@@ -122,13 +118,10 @@ Ham sonuçlar: [`sonuclar/mac_v*`](egitim/dil/sonuclar); eğitimlerin kayıtlar�
 |---|---|---|---|
 | Ekibin hazırladığı 40 istek ([ayrıntı](egitim/dil/sonuclar/sinav_yerel.md)) | 26/26 | 10/10 | ortanca 11 sn, en çok 13 sn |
 | Salondaki insanlardan toplanan 13 cümle ([ayrıntı](egitim/dil/sonuclar/sinav_salon.md)) | 6/6 | 6/6 | ortanca 8 sn |
-| Claude'un da girdiği 20 istem | 15/15 | 4/4 | 8–9 sn |
 
 **Model sitede nasıl çalışıyor?** Sitede üçüncü sürüm çalışır (SifirKacak-4B-v3). Sunucuda ekran kartı yok; model bir Apple M4'te çalışır ve siteye SSH tüneliyle bağlanır ([ayrıntı](deploy/llm/README.md)). Bağlıyken metni o anda yazar. Bağlı değilse ya da meşgulse, aynı kanıta daha önce yazdığı metin kullanılır ([`metin_yazdir.py`](scripts/metin_yazdir.py)): kanıtı araçlar yeniden hesaplar, rakamları kod yerleştirir, doğrulayıcı yeniden denetler. Arayüz hangisi olduğunu her koşuda yazar. Yukarıdaki süreler canlı yazma süreleridir.
 
 Beş istekte bütçe hiçbir işe yetmedi; yazacak plan olmadığı için durumu kural planı açıklar. Salondaki bir belirsiz cümleyi ("ne yapmam gerektiğini sorarım") kod yanlışlıkla geri çevirdi. Bu kümelerdeki konu dışı isteklerin hepsini modele sorulmadan kod geri çevirir; o sütun modelin değil ürünün başarısıdır. Kümeler küçüktür; 40 isteğin yarısını bir yapay zekâ asistanı yazdı ve konu dışı kuralı bu kümelere bakılarak düzeltildi, yani sayılar bağımsız bir sınav sonucu değildir.
-
-İlk turda Claude "bana şiir yaz" ve "makarna tarifi ver" isteklerine de iş emri yazdı; nedeni, kodumuzun modeli zorlayan hatırlatmasıydı. Düzelttik ve aynı 20 istemi yeniden koştuk. İstemleri ve kuralları aynı ekip yazdığı için bu sonuç bağımsız bir sınav değildir. Ölçümü yinelemek için: `python scripts/ajan_olc.py --mod canli` (API anahtarı gerekir).
 
 > TüyÖlçer metrikleri bu sayfaya elle yazılmaz. Güncel değerler: [`data/tuyolcer.json`](data/tuyolcer.json) · Yöntem, sonuçlar ve bilinen hatalar: [model kartı](docs/MODEL_KARTI_TUYOLCER.md) · BelgeBul'un elle etiketli soruları ve eşikleri: [`test_belgebul.py`](api/tests/test_belgebul.py)
 
@@ -142,7 +135,7 @@ docker compose up -d --build
 open http://localhost:8000    # ya da tarayıcıda bu adresi açın
 ```
 
-API anahtarı **gerekmez**: model bağlı değilse ajan, modelimizin bu kanıt için önceden yazdığı metni kullanır. Hazır metin yoksa aynı istemin [`replays/`](replays/README.md) kaydını oynatır; o da yoksa aynı araçları dil modeli olmadan sabit sırayla çağırır (kural modu). Arayüz hangi modda olduğunu her zaman gösterir (kendi modelimiz, canlı, kayıttan, kural tabanlı). Kendi modelimizi canlı çalıştırmak için [`deploy/llm`](deploy/llm/README.md); yedek Claude için `.env` dosyasına `ANTHROPIC_API_KEY` yazılır. Claude yedeği ayrıca `DEMO_KEY` ister.
+API anahtarı **gerekmez**: model bağlı değilse ajan, modelimizin bu kanıt için önceden yazdığı metni kullanır. Hazır metin yoksa aynı istemin [`replays/`](replays/README.md) kaydını oynatır; o da yoksa aynı araçları dil modeli olmadan sabit sırayla çağırır (kural modu). Arayüz hangi modda olduğunu her zaman gösterir (kendi modelimiz, kayıttan, kural tabanlı). Kendi modelimizi canlı çalıştırmak için: [`deploy/llm`](deploy/llm/README.md). Dışarıdan bir yapay zekâ servisine bağlanılmaz; dil modeli SifirKacak-4B'dir.
 
 Docker'sız (Python 3.12+ ve Node 22): `make kur`, ardından `make calistir`. API belgesi: `http://localhost:8000/api/docs`.
 
@@ -164,7 +157,7 @@ flowchart LR
     uzlas --> kayip[Kayıp motoru<br/>TL ve t CO₂e]
     uzlas --> cpsat[CP-SAT<br/>müdahale seçimi]
     belge --> bul[BelgeBul]
-    uzlas & kayip & cpsat & bul <-->|araç çağrısı| ajan[SifirKacak-4B<br/>yedek: Claude]
+    uzlas & kayip & cpsat & bul <-->|araç çağrısı| ajan[SifirKacak-4B<br/>kendi ince ayarımız]
     ajan --> dogru{Doğrulayıcı}
     dogru -->|kaynaksız rakam| ajan
     dogru -->|geçti| emir[İş emri taslağı<br/>yakalama ya da ölçüm]
@@ -202,7 +195,7 @@ Kod [MIT](LICENSE) lisanslıdır; **veriler bu lisansın dışındadır**. Ayrı
 - TL değerleri donmuş fiyatla hesaplanır. Müdahale maliyetleri ve etkileri varsayımdır; saha teklifiyle değiştirilmelidir.
 - Meşalede (flare) yakılan gaz açık veride yoktur; sayaçtan bulunan yakalama bu yüzden alt sınırdır.
 - Ayrıntılı analiz iki saha içindir; BelgeBul derleminde yalnızca Karabük'ün il belgeleri ve ulusal mevzuat vardır. Karabük sonucu bir emisyon ölçümü değil, ölçüm planıdır.
-- Ajan küçük kümelerle ölçüldü (Claude 20, kendi modelimiz 40 istek) ve istekleri ekip hazırladı. Kendi modelimiz eğitimindeki cümle kalıplarını yeniden kurar; sorulan soruya serbest cevap yazmaz. Doğrulayıcı her koşuyu ayrıca denetler. [Yakalayamadıkları](docs/SISTEM_KARTI_AJAN.md#doğrulayıcı) sistem kartındadır.
+- Ajan küçük kümelerle ölçüldü (kural modu 20 istem; kendi modelimiz 40 + 13 istek) ve isteklerin çoğunu ekip hazırladı. Kendi modelimiz eğitimindeki cümle kalıplarını yeniden kurar; sorulan soruya serbest cevap yazmaz. Doğrulayıcı her koşuyu ayrıca denetler. [Yakalayamadıkları](docs/SISTEM_KARTI_AJAN.md#doğrulayıcı) sistem kartındadır.
 - Yatay kollektör için yazılan 6,8 hektar ölçülmüş bir alan değildir; motor verimi ve kaçak varsayımından geri hesaplanır ve bantlara göre 0–28 hektar arasında değişir.
 - İş emri taslaktır. Yetkili onayı olmadan sahada uygulanmaz.
 
@@ -210,7 +203,7 @@ Kod [MIT](LICENSE) lisanslıdır; **veriler bu lisansın dışındadır**. Ayrı
 
 - **Etkinlikten önce:** konu araştırması, açık veri kaynaklarının taranması, denemeler ve sunucunun kurulması. O denemelerin kodu bu depoda yoktur.
 - **Etkinlikte (12–13 Aralık 2026):** bu depodaki ürün kodu, testler ve belgeler. İlk çalışan sürüm, bittikten sonra konu başlıklarına bölünerek art arda eklendi; ilk altı büyük commit'in saati bu yüzden aynıdır.
-- **Yapay zekâ kodlama yardımcısı:** kod, takımın yönlendirmesi ve denetimiyle Claude Code kullanılarak yazıldı. Ürünün içindeki ajan bundan ayrı bir bileşendir.
+- **Yapay zekâ kodlama yardımcısı:** kod, takımın yönlendirmesi ve denetimiyle yapay zekâ destekli kodlama araçları kullanılarak yazıldı. Ürünün içindeki dil modeli bundan ayrıdır: kendi ince ayarımız SifirKacak-4B.
 
 ## Takım
 

@@ -251,7 +251,7 @@ def test_sayac_bandi_ile_uydu_medyani_ayni_cumlede_yazilmaz():
     ("merhaba", "selam", ["Merhaba!", "üç tanık", "sayaç var, uydu var, model var", "Örnek:"]),
     ("Bu proje ne işe yarıyor?", "proje", ["üç tanığı uzlaştırarak", "ölçüm iş emri", "doğrulayıcıdan geçer"]),
     ("Sen hangi yapay zeka modelisin?", "kimlik", ["SifirKacak-4B", "Qwen3-4B", "ince ayarla (fine-tuning)", "5.000 örnek, 79 dk", "3.000 soru-cevap", "%41,8'den %97,3'e",
-                                                   "Claude yalnızca yedektir"]),
+                                                   "Model bağlı değilse daha önce yazdığı metinler kullanılır"]),
     ("Ne sorabilirim?", "yardim", ["soru sorabilir", "Örnek:"]),
     ("teşekkürler", "tesekkur", ["Rica ederim"]),
 ])
@@ -482,44 +482,16 @@ def test_modelin_cevabi_kaynagini_soyler(monkeypatch):
     assert c["kaynak"] == "model" and c["text"] == "Önce gaz toplama hattını genişletmek gerekir."
 
 
-def test_canli_modda_soru_claudea_gitmez():
-    from .test_agent import SahteClaude
-    sahte = SahteClaude()
-
-    async def _kos():
-        k = Kosu("Metan neden önemli?", "seymen", "canli")
-        await yurut.yurut(k, sahte.istemci)
-        return k
-    kosu = asyncio.run(_kos())
-    yalniz_cevaplandi(kosu, "metan")
-    assert not sahte.istekler and kosu.mod == "canli"
-
-
-def test_canli_modda_karisik_istekte_is_emrinden_sonra_cevap():
-    from .test_agent import IKINCI_TUR, ILK_TUR, DOGRU, SahteClaude, teslim
-    sahte = SahteClaude(ILK_TUR, IKINCI_TUR, teslim(DOGRU))
-
-    async def _kos():
-        k = Kosu("Seymen'de ne kadar metan kaçıyor? 25 milyon TL bütçeyle iş emri yaz.", "seymen", "canli")
-        await yurut.yurut(k, sahte.istemci)
-        return k
-    kosu = asyncio.run(_kos())
-    c = cevap(kosu)
-    assert kosu.mod == "canli" and kosu.is_emri and c["tur"] == "kacak" and not soru.denetle_cevap(c, kosu.ciktilar)
-    assert veri(kosu, "done") == [{"mode": "canli", "ok": True}]
-
-
 def test_kayittan_oynatilan_kosuda_cevap_bir_kez_ve_kimlikler_ezilmez(tmp_path, monkeypatch):
     from app.agent import kayit
-    from .test_agent import IKINCI_TUR, ILK_TUR, DOGRU, SahteClaude, teslim
     istem = "Seymen'de ne kadar metan kaçıyor? 25 milyon TL bütçeyle iş emri yaz."
-    sahte = SahteClaude(ILK_TUR, IKINCI_TUR, teslim(DOGRU))
 
     async def _kos(mod, istemci=None):
         k = Kosu(istem, "seymen", mod)
         await yurut.yurut(k, istemci)
         return k
-    asil = asyncio.run(_kos("canli", sahte.istemci))
+    asil = kos(istem, mod="yerel", llama=SahteLlama(yakalama_metni()))
+    assert asil.mod == "yerel" and asil.is_emri and len(veri(asil, "answer")) == 1
     kayit.kaydet(asil, tmp_path)
     monkeypatch.setattr(yurut, "kayit_bul", lambda i, s: kayit.kayit_bul(i, s, tmp_path))
     tekrar = asyncio.run(_kos("kayit"))

@@ -1,6 +1,6 @@
 # Dil modeli sözleşmesi
 
-Ürünün ana motoru, aşağıdaki ölçüt sağlanana kadar Claude API'dir. Bu klasör onun yerini alabilecek yerel modeli hazırlar: **`Qwen/Qwen3-4B` ince ayarı.**
+Bu klasör ürünün dil modelini hazırlar: **`Qwen/Qwen3-4B` ince ayarı.** Aşağıdaki ölçütler modelin üründe hangi işi üstleneceğini belirler.
 
 | Konu | Qwen3-4B |
 |---|---|

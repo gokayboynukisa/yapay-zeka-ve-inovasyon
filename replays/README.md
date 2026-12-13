@@ -4,7 +4,7 @@ Burada yalnızca **gerçek dil modeli koşularının** kayıtları durur. Klasö
 
 ## Kayıt almak
 
-Sunucu `AGENT_KAYDET=1` ve `DEMO_KEY` ile, ayrıca `LLM_URL` (kendi modelimiz) ya da `ANTHROPIC_API_KEY` (Claude) tanımlıyken başlatılır. Arayüzden anahtarla koşu yapılır. Doğrulayıcıdan geçen koşu bu klasöre yazılır; yedek moda düşen koşu yazılmaz.
+Sunucu `AGENT_KAYDET=1` ve `DEMO_KEY` ile, ayrıca `LLM_URL` (kendi modelimiz) tanımlıyken başlatılır. Arayüzden anahtarla koşu yapılır. Doğrulayıcıdan geçen koşu bu klasöre yazılır; yedek moda düşen koşu yazılmaz.
 
 Arayüzdeki dört hazır cümle tek komutla da kaydedilir: `LLM_URL=http://127.0.0.1:8080/v1 python scripts/ajan_olc.py --hazir`.
 

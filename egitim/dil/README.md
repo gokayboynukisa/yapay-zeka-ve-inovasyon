@@ -9,7 +9,7 @@ Biçim ve kurallar [SOZLESME.md](SOZLESME.md) dosyasındadır. Bu klasör, dil m
 | `degerlendir.py` | Modeli çalıştırır, sözleşmedeki ölçütleri %95 aralıkla raporlar |
 | `basit_taban.py` | Yönlendirmenin dil modelsiz karşılığı (kural + TF-IDF); sonucu `sonuclar/basit_taban.json` |
 | `kor_degerlendirme.py` | İnsanların, hangi modelin yazdığını bilmeden puanladığı form |
-| `sinav.py` | Ekibin hazırladığı 40 isteği ürünün gerçek araçları ve doğrulayıcısıyla uçtan uca koşar; motorları (kural, yerel model, Claude) karşılaştırır |
+| `sinav.py` | Ekibin hazırladığı 40 isteği ürünün gerçek araçları ve doğrulayıcısıyla uçtan uca koşar; motorları (kural, kendi modelimiz) karşılaştırır |
 | `test_sinav.py` | Sınav betiğini ve 40 isteğin eğitim verisinde geçmediğini sınar |
 | `test_veri.py` | Verinin kurallara uyduğunu ve bölümlerin ayrık olduğunu sınar |
 | `paketle.py` | Windows dizüstüne gidecek zip dosyasını yazar |

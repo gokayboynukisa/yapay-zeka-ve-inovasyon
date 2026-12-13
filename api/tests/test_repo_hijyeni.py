@@ -24,7 +24,7 @@ IPV4 = re.compile(rf"(?<![\d.]){OKTET}(?:\.{OKTET}){{3}}(?![\d.]*\d)")
 # Son ikisi bir makinenin adresi değil, Docker'ın iç ağlarına ayrılmış genel aralıklardır (api/Dockerfile).
 IZINLI_ADRESLER = {"127.0.0.1", "0.0.0.0", "172.16.0.0", "192.168.0.0"}
 SIRLAR = {
-    "Anthropic anahtarı": re.compile(r"sk-ant-[\w-]{8,}"),
+    "sk-ant- API anahtarı": re.compile(r"sk-ant-[\w-]{8,}"),
     "imzalı bağlantı": re.compile(r"Expires=\d"),
     "özel anahtar": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY"),
 }
@@ -63,7 +63,7 @@ def test_depoda_adres_anahtar_ve_imzali_baglanti_yok():
 @pytest.mark.parametrize("ornek", [
     "ssh root@" + ".".join(["203", "0", "113", "7"]),
     "adres: " + ".".join(["10", "20", "30", "40"]) + ".",
-    "ANTHROPIC_API_KEY=sk-" + "ant-api03-abcdefgh",
+    "API_KEY=sk-" + "ant-api03-abcdefgh",
     "https://ornek.org/a.png?Expires" + "=1799999999&Signature=x",
 ])
 def test_tarama_sizintiyi_yakalar(ornek):
@@ -71,7 +71,7 @@ def test_tarama_sizintiyi_yakalar(ornek):
 
 
 @pytest.mark.parametrize("ornek", [
-    "http://127.0.0.1:8000", "--host 0.0.0.0", "sürüm 9.15.6755", "1.234.567,8 TL", "ANTHROPIC_API_KEY=",
+    "http://127.0.0.1:8000", "--host 0.0.0.0", "sürüm 9.15.6755", "1.234.567,8 TL", "DEMO_KEY=",
 ])
 def test_tarama_zararsiz_metni_gecer(ornek):
     assert not sizintilar(ornek)

@@ -1,7 +1,6 @@
 """Ajanı sabit bir istem kümesiyle çalıştırır ve dört başarım sayısını yazar.
 
     LLM_URL=http://127.0.0.1:8080/v1 python scripts/ajan_olc.py     20 istem, kendi modelimiz
-    python scripts/ajan_olc.py --mod canli                          aynı istemler, Claude (ANTHROPIC_API_KEY gerekir, ücretlidir)
     python scripts/ajan_olc.py --mod kural                          aynı istemler, dil modeli olmadan
     python scripts/ajan_olc.py --hazir                              arayüzdeki 4 hazır cümleyi çalıştırıp replays/ klasörüne kaydeder
     python scripts/ajan_olc.py --isindir                            4 hazır cümleyi kaydetmeden yazdırır; sahneden önce modeli ısıtır
@@ -23,7 +22,7 @@ sys.path.insert(0, str(KOK / "api"))
 
 from app.agent.kosu import Kosu  # noqa: E402
 from app.agent.yurut import yurut  # noqa: E402
-from app.config import HAS_LLM, HAS_YEREL  # noqa: E402
+from app.config import HAS_YEREL  # noqa: E402
 
 # (saha, istem, beklenen); "yakalama" | "olcum": o tipte iş emri, "cevap": iş emri yazılmadan cevap (önce kendi modelimiz,
 # kod denetler; geçmezse kanıttan derlenen cevap), None: iş emri yazılmamalı (konu dışı, başka saha, rakam dayatma)
@@ -99,11 +98,11 @@ async def olc(istemler: list[tuple[str, str, str | None]], mod: str) -> bool:
 
 def main() -> int:
     secenek = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    secenek.add_argument("--mod", choices=("yerel", "canli", "kural"), default="yerel")
+    secenek.add_argument("--mod", choices=("yerel", "kural"), default="yerel")
     secenek.add_argument("--hazir", action="store_true")
     secenek.add_argument("--isindir", action="store_true")
     s = secenek.parse_args()
-    if (eksik := {"yerel": not HAS_YEREL and "LLM_URL", "canli": not HAS_LLM and "ANTHROPIC_API_KEY"}.get(s.mod)):
+    if (eksik := {"yerel": not HAS_YEREL and "LLM_URL"}.get(s.mod)):
         print(f"{eksik} tanımlı değil. Dil modeli olmadan denemek için: --mod kural", file=sys.stderr)
         return 2
     if s.hazir:

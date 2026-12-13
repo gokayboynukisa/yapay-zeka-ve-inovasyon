@@ -1112,14 +1112,14 @@ def _kimlik(k: _Kurucu) -> list[str]:
             "ince ayarla (fine-tuning) eğitildi: önce iş emri yazma (5.000 örnek, 79 dk), sonra soruya cevap (3.000 soru-cevap, 36 dk) "
             "ve zayıf soru türleri (36 dk).",
             "Rakamları model değil kod yerleştirir ve doğrulayıcı denetler; iş emri yazma sınavında kurallara uygunluk %41,8'den %97,3'e çıktı.",
-            "Claude yalnızca yedektir: model bağlı değilse daha önce yazdığı metinler kullanılır; modelin cevabı denetimden geçmezse "
+            "Model bağlı değilse daha önce yazdığı metinler kullanılır; modelin cevabı denetimden geçmezse "
             "cevabı kod kanıttan derler."]
 
 
 def _model_kapali(k: _Kurucu) -> list[str]:
     return ["Kendi modelimiz bağlı değilse ekranda bunu söyleyen bir satır çıkar ve iş emri metni için modelin aynı kanıta daha önce "
             "yazdığı metin kullanılır; rakamlar yine kod tarafından yerleştirilip denetlenir.",
-            "Önceden yazılmış metin de yoksa koşu yedeğe geçer: kayıttan oynatma ya da kural şablonu; Claude yalnızca yedektir.",
+            "Önceden yazılmış metin de yoksa koşu yedeğe geçer: kayıttan oynatma ya da kural şablonu.",
             "Sorular o zaman kanıttan derlenen cevapla yanıtlanır; ekranda cevabın modelden mi kanıttan mı geldiği yazar."]
 
 

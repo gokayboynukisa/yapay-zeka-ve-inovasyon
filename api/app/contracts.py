@@ -170,7 +170,7 @@ class AgentRunRequest(BaseModel):
 
 class AgentRunCreated(BaseModel):
     run_id: str
-    mode: Literal["yerel", "canli", "kayit", "kural"]
+    mode: Literal["yerel", "kayit", "kural"]
 
 
 class AgentEvent(BaseModel):

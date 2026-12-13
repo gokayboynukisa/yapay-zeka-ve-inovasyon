@@ -7,7 +7,7 @@ Sabit rakamlar yalnızca `data/rakam_karti.json`'dan okunur; koda rakam gömülm
 
 | Yol | Dönüş | Dosya |
 |---|---|---|
-| `GET /api/health` | `{ok, model, llm, canli_yerel, yazilmis}`: ilk denenecek dil modeli, canlı yazabilen bir dil modeli var mı, kendi modelimiz şu an bağlı mı, hazır metni olan kanıt sayısı | `app/main.py` |
+| `GET /api/health` | `{ok, model, llm, canli_yerel, yazilmis}`: kendi dil modelimizin adı, model şu an bağlı mı (`llm` ve `canli_yerel` aynı değerdir; `llm` arayüzle uyum için durur), hazır metni olan kanıt sayısı | `app/main.py` |
 | `GET /api/sites` | `SiteSummary[]` | `routers/sahalar.py` |
 | `GET /api/sites/{id}` | `SiteDetail` (`seymen`, `karabuk`) | `routers/sahalar.py` |
 | `POST /api/loss` | `LossRequest` → `LossResult` | `routers/sahalar.py` |
@@ -49,4 +49,4 @@ def verify(wo: WorkOrder, tool_outputs: dict[str, dict]) -> VerifyResult
 - Araçlar: `saha_kaniti`, `kayip_fiyatla`, `mudahale_sec`, `olcum_planla`, `belge_ara`, `is_emri_gonder`.
 - 2'den az `ok` tanık varsa yakalama iş emri ve TL açığı üretilmez; `tip = "olcum"` olur.
 - Dil modeli rakam hesaplamaz. Metindeki her rakam bir araç çıktısına bağlanır; bağlanmayanı doğrulayıcı reddeder.
-- Modlar, denenme sırasıyla: `yerel` (kendi ince ayarlı modelimiz), `canli` (Claude), `kayit` (önceki gerçek koşunun tekrarı), `kural` (dil modeli yok; aynı araçlar sabit sırayla). Arayüz modu her zaman gösterir.
+- Modlar, denenme sırasıyla: `yerel` (kendi ince ayarlı modelimiz), `kayit` (önceki gerçek koşunun tekrarı), `kural` (dil modeli yok; aynı araçlar sabit sırayla). Arayüz modu her zaman gösterir.

@@ -1,4 +1,4 @@
-"""Ajanın altı aracı. Girdi şemaları pydantic'ten üretilir; modele giden şema ile denetim aynıdır."""
+"""Ajanın altı aracı. Girdi şemaları pydantic'ten üretilir ve her çağrıda denetlenir."""
 from __future__ import annotations
 
 import json
@@ -81,31 +81,8 @@ class UyduKayitlari(Girdi):
     ad: str
 
 
-# Dil modeline sunulmayan, yalnızca kodun çağırdığı araçlar; arac_semalari() bunları içermez.
+# Dil modeline sunulmayan, yalnızca kodun çağırdığı araçlar.
 KOD_ARACLARI: dict[str, type[Girdi]] = {"uydu_kayitlari": UyduKayitlari}
-
-
-def _sade_sema(dugum: Any, tanimlar: dict) -> Any:
-    """Pydantic şemasındaki $ref'leri açar ve başlıkları atar."""
-    if isinstance(dugum, list):
-        return [_sade_sema(d, tanimlar) for d in dugum]
-    if not isinstance(dugum, dict):
-        return dugum
-    if ref := dugum.get("$ref"):
-        dugum = tanimlar[ref.rsplit("/", 1)[-1]] | {k: v for k, v in dugum.items() if k != "$ref"}
-    return {k: _sade_sema(v, tanimlar) for k, v in dugum.items() if k not in ("title", "$defs")}
-
-
-@lru_cache(maxsize=1)
-def arac_semalari() -> list[dict]:
-    """Claude API araç tanımları. Sıra ve içerik sabittir; istem önbelleği buna dayanır."""
-    semalar = []
-    for ad, sinif in ARACLAR.items():
-        ham = sinif.model_json_schema()
-        sema = _sade_sema(ham, ham.get("$defs", {}))
-        semalar.append({"name": ad, "description": sema.pop("description"), "strict": True,
-                        "eager_input_streaming": True, "input_schema": sema})
-    return semalar
 
 
 @lru_cache(maxsize=1)

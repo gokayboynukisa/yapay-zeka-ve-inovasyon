@@ -35,7 +35,6 @@ const SORULAR: Record<string, string[]> = {
 
 export const MOD: Record<AgentRunCreated["mode"], { ad: string; aciklama: string }> = {
   yerel: { ad: "kendi modelimiz", aciklama: "SifirKacak-4B canlı yazıyor" },
-  canli: { ad: "canlı", aciklama: "Claude API" },
   kayit: { ad: "kayıttan", aciklama: "önceki gerçek bir koşunun tekrarı" },
   kural: { ad: "kural tabanlı", aciklama: "dil modeli yok, aynı araçlar sabit sırayla" },
 };

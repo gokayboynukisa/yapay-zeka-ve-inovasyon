@@ -2,7 +2,7 @@
 import type { AgentEvent, AgentRunCreated, WorkOrder } from "./contracts";
 import { isEmriCikar, izeEkle, type IzSatiri } from "./olaylar";
 
-const MODLAR: AgentRunCreated["mode"][] = ["yerel", "canli", "kayit", "kural"];
+const MODLAR: AgentRunCreated["mode"][] = ["yerel", "kayit", "kural"];
 
 /** Cevabı kim yazdı: "kanit" kodun araç çıktılarından derlediği, "model" dil modelinin yazdığı cevap. */
 export type CevapKaynagi = "kanit" | "model" | "";

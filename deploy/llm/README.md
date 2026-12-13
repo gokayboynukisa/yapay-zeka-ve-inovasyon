@@ -1,6 +1,6 @@
 # Yerel dil modeli sunucusu
 
-İnce ayarlı model (`SifirKacak-4B`, tabanı Qwen3-4B), GGUF dosyası olarak [llama.cpp](https://github.com/ggml-org/llama.cpp) sunucusunda çalışır. API ona OpenAI uyumlu adresten bağlanır; yerel modelin isteği makineden dışarı çıkmaz. Model kapalıysa ya da yazamazsa ajan sıradaki moda geçer (`ANTHROPIC_API_KEY` tanımlıysa Claude, sonra kayıt, sonra kural planı) ve arayüz bunu gösterir.
+İnce ayarlı model (`SifirKacak-4B`, tabanı Qwen3-4B), GGUF dosyası olarak [llama.cpp](https://github.com/ggml-org/llama.cpp) sunucusunda çalışır. API ona OpenAI uyumlu adresten bağlanır; yerel modelin isteği makineden dışarı çıkmaz. Model kapalıysa modelin aynı kanıta daha önce yazdığı metin kullanılır; o da yoksa ya da model yazamazsa ajan sıradaki moda geçer (kayıt, sonra kural planı) ve arayüz bunu gösterir.
 
 ## GGUF dosyası
 

@@ -11,7 +11,7 @@ from sse_starlette import EventSourceResponse
 from ..agent import onbellek
 from ..agent.kosu import Depo, Kosu
 from ..agent.yurut import mod_sec, yurut
-from ..config import DEMO_KEY, HAS_LLM, HAS_YEREL
+from ..config import DEMO_KEY, HAS_YEREL
 from ..contracts import AgentRunCreated, AgentRunRequest, VerifyResult, WorkOrder
 
 router = APIRouter(prefix="/agent/runs")
@@ -23,7 +23,7 @@ EN_COK_IDDIA = 30
 EN_COK_KARAKTER = 20_000
 EN_COK_REF = 200
 EN_COK_KALEM = 100
-SAATTE_MODEL = 60  # anahtar sızsa bile fatura ve sunucu yükü sınırlı kalır; dolunca koşu kayıt ya da kural moduyla sürer
+SAATTE_MODEL = 60  # anahtar sızsa bile sunucu yükü sınırlı kalır; dolunca koşu öncelik almadan sürer
 DAKIKADA_CANLI = 10  # anahtarsız ziyaretçilerin toplam canlı yazımı; dolunca daha önce yazılmış metinler kullanılır
 _model_zamanlar: deque[float] = deque()
 _ziyaretci_zamanlar: deque[float] = deque()
@@ -58,8 +58,8 @@ def _kotada(zamanlar: deque[float], sure_s: float, en_cok: int) -> bool:
 
 
 def _model_izinli(anahtar: str | None) -> bool:
-    """Sunum anahtarı: Claude yedeğini açar ve kendi modelimizde öncelik verir."""
-    return (HAS_YEREL or HAS_LLM) and _anahtar_dogru(anahtar) and _kotada(_model_zamanlar, 3600, SAATTE_MODEL)
+    """Sunum anahtarı: kendi modelimizde öncelik verir."""
+    return HAS_YEREL and _anahtar_dogru(anahtar) and _kotada(_model_zamanlar, 3600, SAATTE_MODEL)
 
 
 def _kosu(kosu_id: str) -> Kosu:
@@ -87,12 +87,12 @@ async def baslat(istek: AgentRunRequest, request: Request,
         raise HTTPException(404, "Bu saha için ayrıntılı kanıt yok.")
     izin = _model_izinli(x_demo_key)
     # Kendi modelimiz herkese açıktır: bağlıysa canlı yazar, değilse daha önce yazdığı metin kullanılır.
-    mod = mod_sec(istek.prompt, istek.site_id, yerel=HAS_YEREL or bool(onbellek.metinler), canli=izin and HAS_LLM)
+    mod = mod_sec(istek.prompt, istek.site_id, yerel=HAS_YEREL or bool(onbellek.metinler))
     kosu = Kosu(istek.prompt.strip(), istek.site_id, mod)
     kosu.oncelikli = izin
     kosu.model_izinli = HAS_YEREL and (izin or _kotada(_ziyaretci_zamanlar, 60, DAKIKADA_CANLI))
     depo.ekle(kosu)
-    gorev = asyncio.create_task(yurut(kosu, canli_yedek=izin and HAS_LLM))
+    gorev = asyncio.create_task(yurut(kosu))
     _gorevler.add(gorev)  # referans tutulmazsa görev yarıda toplanabilir
     gorev.add_done_callback(_gorevler.discard)
     return AgentRunCreated(run_id=kosu.id, mode=kosu.mod)

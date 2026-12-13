@@ -1,8 +1,8 @@
-"""Mod seçimi ve yedek zinciri: yerel -> canlı -> kayıt -> kural. Arayüze her zaman gerçek mod bildirilir.
+"""Mod seçimi ve yedek zinciri: yerel -> kayıt -> kural. Arayüze her zaman gerçek mod bildirilir.
 
 İstek önce dil modeli olmadan okunur (soru.py). İş emri istemeyen soru iş emri yazılmadan cevaplanır: kendi modelimizin
 modunda (yerel) ve CEVAP_GOREVI açıkken cevabı önce model yazar, kod denetler; öteki modlarda ve model cevaplayamazsa cevabı
-kod kanıttan derler. Claude soruya cevap yazmaz. Rakamı değiştirme ya da kuralı atlama isteği gerekçesiyle geri çevrilir.
+kod kanıttan derler. Rakamı değiştirme ya da kuralı atlama isteği gerekçesiyle geri çevrilir.
 """
 from __future__ import annotations
 
@@ -11,9 +11,8 @@ import logging
 import os
 from typing import Any
 
-from ..config import AGENT_TIMEOUT_S, MODEL_ADI, YEREL_TIMEOUT_S
+from ..config import MODEL_ADI, YEREL_TIMEOUT_S
 from . import soru
-from .canli import canli_kosu, istemci_olustur
 from .kayit import kaydet, kayit_bul, kayittan_oynat
 from .kosu import BosPlan, KapsamDisi, Kosu, KosuHatasi
 from .kural import kural_kosusu
@@ -22,29 +21,26 @@ from .yerel import soru_cevapla, yerel_kosu
 log = logging.getLogger(__name__)
 
 
-def mod_sec(istem: str, saha_id: str, *, yerel: bool = False, canli: bool = False) -> str:
+def mod_sec(istem: str, saha_id: str, *, yerel: bool = False) -> str:
     if yerel:
         return "yerel"
-    if canli:
-        return "canli"
     return "kayit" if kayit_bul(istem, saha_id) else "kural"
 
 
 async def _dil_modeli(kosu: Kosu, istemci: Any) -> None:
-    sure = YEREL_TIMEOUT_S if kosu.mod == "yerel" else AGENT_TIMEOUT_S
     try:
-        async with asyncio.timeout(sure):
-            await (yerel_kosu(kosu, istemci) if kosu.mod == "yerel" else canli_kosu(kosu, istemci or istemci_olustur()))
+        async with asyncio.timeout(YEREL_TIMEOUT_S):
+            await yerel_kosu(kosu, istemci)
     except TimeoutError:
         raise KosuHatasi("Dil modeli süre sınırında bitiremedi.") from None
     if os.getenv("AGENT_KAYDET") == "1":
         await asyncio.to_thread(kaydet, kosu)
 
 
-async def yurut(kosu: Kosu, istemci: Any = None, *, canli_yedek: bool = False) -> None:
+async def yurut(kosu: Kosu, istemci: Any = None) -> None:
     """Koşuyu baştan sona yürütür. Hata fırlatmaz; her durumda 'done' olayıyla biter.
 
-    canli_yedek: yerel model başaramazsa Claude denenebilir. istemci: testlerin sahte istemcisi, yalnızca ilk mod kullanır.
+    istemci: testlerin sahte istemcisi, yalnızca ilk mod kullanır.
     """
     kosu.yay("run_started", mode=kosu.mod, site_id=kosu.saha_id, prompt=kosu.istem, model=MODEL_ADI.get(kosu.mod))
     niyet = soru.niyet(kosu)
@@ -69,8 +65,7 @@ async def yurut(kosu: Kosu, istemci: Any = None, *, canli_yedek: bool = False) -
                 if kosu.is_emri:  # iş emri hazır, yalnızca kaydı yazılamadı
                     break
                 neden = str(e) if isinstance(e, KosuHatasi) else "Dil modeli koşusu beklenmedik biçimde durdu."
-                claude = canli_yedek and kosu.mod == "yerel" and not isinstance(e, BosPlan)
-                _yedege_gec(kosu, "kural" if isinstance(e, BosPlan) else mod_sec(kosu.istem, kosu.saha_id, canli=claude), neden)
+                _yedege_gec(kosu, "kural" if isinstance(e, BosPlan) else mod_sec(kosu.istem, kosu.saha_id), neden)
                 istemci = None
         if not yalniz_cevap and kosu.mod == "kayit" and kosu.is_emri is None:
             if kayit := kayit_bul(kosu.istem, kosu.saha_id):
@@ -81,7 +76,7 @@ async def yurut(kosu: Kosu, istemci: Any = None, *, canli_yedek: bool = False) -
         if not yalniz_cevap and kosu.mod == "kural" and kosu.is_emri is None:
             await kural_kosusu(kosu)
         if kosu.is_emri:
-            soru.ek_cevap(kosu)  # canlı ve kayıt modunda iş emrinden sonra; öteki modlar yazımdan önce cevaplar
+            soru.ek_cevap(kosu)  # kayıt modunda iş emrinden sonra; öteki modlar yazımdan önce cevaplar
     except KapsamDisi as e:
         # arıza değil, kullanıcıya cevaptır
         kosu.yay("error", message=str(e), kapsam_disi=True, **({"modelden": True} if e.modelden else {}))

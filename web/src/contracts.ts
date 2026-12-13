@@ -17,6 +17,6 @@ export interface Claim { text: string; refs: NumRef[] }
 export interface WorkOrder { tip: IsEmriTipi; saha_id: string; saha: string; baslik: string; ozet: Claim; gerekce: Claim[]; kalemler: PlanItem[]; olcum_adimlari: string[]; uyarilar: string[]; guven: Guven; durum: string; tarih: string; toplamlar: Record<string, Num> }
 export interface VerifyIssue { where: string; number: string; problem: string }
 export interface VerifyResult { ok: boolean; checked: number; issues: VerifyIssue[] }
-export interface AgentRunCreated { run_id: string; mode: "yerel" | "canli" | "kayit" | "kural" }
+export interface AgentRunCreated { run_id: string; mode: "yerel" | "kayit" | "kural" }
 export type AgentEventType = "run_started" | "progress" | "tool_call" | "tool_result" | "validator" | "answer" | "work_order" | "fallback" | "done" | "error";
 export interface AgentEvent { id: number; type: AgentEventType; t: number; data: any }
