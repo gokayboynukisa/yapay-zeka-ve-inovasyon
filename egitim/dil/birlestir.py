@@ -2,6 +2,7 @@
 
     python birlestir.py                    ince ayarlı model -> teslim klasörü
     python birlestir.py --ek               Görev 3'ü de bilen ikinci sürüm -> teslim2 klasörü, SifirKacak-4B-v2
+    python birlestir.py --ek --cikti cikti3 --surum 3     üçüncü sürüm (BASLAT3.ps1) -> cikti3/teslim3, SifirKacak-4B-v3
     python birlestir.py --yalniz-taban     ince ayarsız modelin GGUF'u (önce/sonra karşılaştırması için)
 """
 from __future__ import annotations
@@ -188,6 +189,7 @@ def main() -> None:
     p.add_argument("--taban", default=TABAN, help="model klasörü ya da Hugging Face adı")
     p.add_argument("--adaptor", type=Path, help="varsayılan: cikti/egitim/adaptor")
     p.add_argument("--ek", action="store_true", help="cikti/egitim_ek adaptörü (ikinci sürüm)")
+    p.add_argument("--surum", type=int, help="sürüm numarası; dosya adını ve teslim klasörünü belirler (3 -> SifirKacak-4B-v3, teslim3)")
     p.add_argument("--yalniz-taban", action="store_true", help="ince ayarsız modeli GGUF'a çevir")
     p.add_argument("--birlesik", type=Path, help="zaten birleştirilmiş model klasörü (mlx_lm.fuse çıktısı)")
     p.add_argument("--veri", type=Path, default=KOK / "veri")
@@ -202,8 +204,8 @@ def main() -> None:
         dur(f"Diskte {bos:.0f} GB boş yer var, {gerekli:.0f} GB gerekli.")
     a.cikti.mkdir(parents=True, exist_ok=True)
     (a.cikti / ".gitignore").write_text("*\n")
-    ad = "Taban-" + taban.name if a.yalniz_taban else AD + ("-v2" if a.ek else "")
-    teslim = a.cikti / ("taban" if a.yalniz_taban else "teslim2" if a.ek else "teslim")
+    ad = "Taban-" + taban.name if a.yalniz_taban else AD + (f"-v{a.surum}" if a.surum else "-v2" if a.ek else "")
+    teslim = a.cikti / ("taban" if a.yalniz_taban else f"teslim{a.surum}" if a.surum else "teslim2" if a.ek else "teslim")
     teslim.mkdir(exist_ok=True)
 
     belirtecleyici = belirtecleyici_yukle(taban)

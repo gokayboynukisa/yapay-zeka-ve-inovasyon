@@ -1,0 +1,18 @@
+{
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "ogrenme_hizi": 0.0001,
+  "isinma_orani": 0.05,
+  "agirlik_sonumu": 0.01,
+  "etkin_yigin": 16,
+  "en_cok_tur": 2,
+  "turda_olcum": 4,
+  "sabir": 3,
+  "tohum": 2053,
+  "taban": "Qwen/Qwen3-4B",
+  "veri_sha256": "5c0c26bdf1e0aa63a6903d1a8f488f597fd5288759bbde5ebbc666a45305f9ab",
+  "baslangic_adaptoru_sha256": "3c7cd312d68c82f0c2c6c37812dffa1d9f3fbaca00ee76893331f41487767d93",
+  "adim": 205,
+  "olcum": 41
+}

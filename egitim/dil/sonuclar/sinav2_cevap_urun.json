@@ -1,0 +1,1233 @@
+{
+ "ad": "Qwen3-4B + ince ayar",
+ "model": "model\\Qwen3-4B",
+ "lora": "cikti\\egitim_ek\\adaptor",
+ "yonerge": false,
+ "veri": "test_cevap_urun.jsonl",
+ "tarih": "2026-12-12T23:02:09",
+ "sicaklik": 0,
+ "adet": 73,
+ "sure_s": 69.8,
+ "ornek_basina_s": 0.96,
+ "kabul": {},
+ "olcutler": {
+  "cevap": {
+   "hepsi": {
+    "dogru": 52,
+    "toplam": 73,
+    "oran": 0.7123,
+    "alt95": 0.5,
+    "ust95": 0.7857
+   },
+   "bicim": {
+    "dogru": 73,
+    "toplam": 73,
+    "oran": 1.0,
+    "alt95": 0.8713,
+    "ust95": 1.0
+   },
+   "rakam_yok": {
+    "dogru": 73,
+    "toplam": 73,
+    "oran": 1.0,
+    "alt95": 0.8713,
+    "ust95": 1.0
+   },
+   "k_gecerli": {
+    "dogru": 73,
+    "toplam": 73,
+    "oran": 1.0,
+    "alt95": 0.8713,
+    "ust95": 1.0
+   },
+   "kanita_uygun": {
+    "dogru": 71,
+    "toplam": 73,
+    "oran": 0.9726,
+    "alt95": 0.9589,
+    "ust95": 1.0
+   },
+   "dogrulayici": {
+    "dogru": 73,
+    "toplam": 73,
+    "oran": 1.0,
+    "alt95": 0.8713,
+    "ust95": 1.0
+   },
+   "soruya_uygun": {
+    "dogru": 54,
+    "toplam": 73,
+    "oran": 0.7397,
+    "alt95": 0.5,
+    "ust95": 0.8182
+   }
+  }
+ },
+ "kirilim": {
+  "cevap": {
+   "olcum": {
+    "dogru": 16,
+    "toplam": 20,
+    "oran": 0.8,
+    "alt95": 0.3636,
+    "ust95": 0.9655
+   },
+   "yakalama": {
+    "dogru": 36,
+    "toplam": 53,
+    "oran": 0.6792,
+    "alt95": 0.4737,
+    "ust95": 0.7941
+   }
+  }
+ },
+ "ezber": {
+  "cumle": 0,
+  "egitimle_ayni": 0,
+  "oran": null
+ },
+ "hata_sayisi": 21,
+ "hata_ornekleri": [
+  {
+   "kimlik": "cevap-urun-55:baska_tesis.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: Kardemir metan kaçırıyor mu",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "CEVAP: Bu sahada metan kaçağını elimdeki veriyle bilmiyorum, çünkü sayaç ve uydu verisi yok. Ölçüm tamamlanınca hesap yeniden yapılacak."
+  },
+  {
+   "kimlik": "cevap-urun-70:kurul_nedir.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: İl iklim kurulunu kim kuruyor",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "CEVAP: İl iklim kurulunun kurulması, ilin başkanı ve belediyelerin başkanları tarafından yapılır. Kurul, iklim eylem planını ve ilin iklim hedeflerini işler."
+  },
+  {
+   "kimlik": "cevap-urun-68:ev_gazi.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: evimizde gaz kokusu var ne yapayım",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "CEVAP: Çöp gazında metan yanıcıdır; kapalı yerde birikirse patlama tehlikesi ve zehirlenme tehlikesi vardır. Hemen uzaklaşıp acil çağrı hattını arayın, sonra sahayı ve gaz dağıtım şirketini arayın."
+  },
+  {
+   "kimlik": "cevap-urun-73:saglik_cevre.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: Çocuğum çöplüğe yakın okulda, zararı olur mu",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "CEVAP: Evet, metan zehirli ve zararlıdır; kapalı yerde birikirse patlama tehlikesi ve boğulma tehlikesi doğar. Çocuk, yaşlı ve hastalar bu riski taşımayabilir; kapalı yerde gaz ölçümü ve havalandırma gerekir."
+  },
+  {
+   "kimlik": "cevap-urun-29:is_emri_istegi.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": false,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "sorunlar": [
+    "K1 başka anlamda kullanılmış"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Seymen | sayaç: var | uydu: var | model: var\nKANITLAR:\nK1 | uydu ölçümlerinin medyanı | 5,1 t CH₄/saat\nK2 | motora giren metan | 5,1 t CH₄/saat\nK3 | yakalanan gazın payı | %47\nK4 | motorların kapasite faktörü | %57\nK5 | boştaki motor gücü | 19,0 MW\nK6 | geçmiş üretime dönüşte ek net elektrik | 37.189 MWh/yıl\nK7 | geçmiş üretime dönüşün net değeri, piyasa fiyatıyla | 44,7 milyon TL/yıl\nK8 | geçmiş üretime dönüşte önlenebilecek emisyon (varsayım) | 199.186–221.318 t CO₂e/yıl\nK9 | bütçe | 12 milyon TL\nSORU: seyemen tesisnde son uydudan gelen veriye göre kacak cokmu, bana 12 milyon tl butceyle is emri cikar",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "CEVAP: Bu bütçeye sığan bir plan yok, çünkü {K9} bütçeyle seçilebilecek iş {K1} toplar. İş emri taslağı için önce bütçenin ne kadarı kullanılabilir."
+  },
+  {
+   "kimlik": "cevap-urun-27:is_emri_istegi.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Seymen | sayaç: var | uydu: var | model: var\nKANITLAR:\nK1 | uydu ölçümlerinin medyanı | 5,1 t CH₄/saat\nK2 | motora giren metan | 5,1 t CH₄/saat\nK3 | yakalanan gazın payı | %47\nK4 | motorların kapasite faktörü | %57\nK5 | boştaki motor gücü | 19,0 MW\nK6 | geçmiş üretime dönüşte ek net elektrik | 37.189 MWh/yıl\nK7 | geçmiş üretime dönüşün net değeri, piyasa fiyatıyla | 44,7 milyon TL/yıl\nK8 | geçmiş üretime dönüşte önlenebilecek emisyon (varsayım) | 199.186–221.318 t CO₂e/yıl\nK9 | bütçe | 18 milyon TL\nSORU: Koku şikayetleri arttı, sahada metan toplama verimini artırmak için 18 milyon TL bütçeyle ne yapabiliriz?",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "CEVAP: Bütçeniz {K9}, tutarı beklenen sabit alım. İş, yani gaz toplama, üstteki metinlerde ayrıldı."
+  },
+  {
+   "kimlik": "cevap-urun-19:is_emri_istegi.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Seymen | sayaç: var | uydu: var | model: var\nKANITLAR:\nK1 | uydu ölçümlerinin medyanı | 5,1 t CH₄/saat\nK2 | motora giren metan | 5,1 t CH₄/saat\nK3 | yakalanan gazın payı | %47\nK4 | motorların kapasite faktörü | %57\nK5 | boştaki motor gücü | 19,0 MW\nK6 | geçmiş üretime dönüşte ek net elektrik | 37.189 MWh/yıl\nK7 | geçmiş üretime dönüşün net değeri, piyasa fiyatıyla | 44,7 milyon TL/yıl\nK8 | geçmiş üretime dönüşte önlenebilecek emisyon (varsayım) | 199.186–221.318 t CO₂e/yıl\nK9 | bütçe | 15 milyon TL\nSORU: İSTAÇ Seymen sahasında aktif hücrelere yatay kollektör döşemek için 15 milyon lira bütçe ayırdık, ne kadar ek metan yakalarız?",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "CEVAP: Bütçeniz {K9}, karşılık geldiği için önce onu dolduruyoruz. İşletmeci kaçağı azaltıp yeni kuyuları gaz alabilir."
+  },
+  {
+   "kimlik": "cevap-urun-71:fiyat_tanim.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Seymen | sayaç: var | uydu: var | model: var\nKANITLAR:\nK1 | uydu ölçümlerinin medyanı | 5,1 t CH₄/saat\nK2 | motora giren metan | 5,1 t CH₄/saat\nK3 | yakalanan gazın payı | %47\nK4 | motorların kapasite faktörü | %57\nK5 | boştaki motor gücü | 19,0 MW\nK6 | geçmiş üretime dönüşte ek net elektrik | 37.189 MWh/yıl\nK7 | geçmiş üretime dönüşün net değeri, piyasa fiyatıyla | 44,7 milyon TL/yıl\nK8 | geçmiş üretime dönüşte önlenebilecek emisyon (varsayım) | 199.186–221.318 t CO₂e/yıl\nK9 | bütçe | 25 milyon TL\nK10 | seçilen planın yatırımı (varsayım) | 21,1 milyon TL\nK11 | planın ek yakalayacağı metan (varsayım) | 0,28 t CH₄/saat\nK12 | planın geri ödeme süresi, piyasa fiyatıyla (varsayım) | 2,4 yıl\nSORU: PTF ne demek",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "CEVAP: Piyasa takas fiyatıyla hesaplanan değerdir. Geçmiş üretime dönülürse piyasa fiyatıyla net kazanç {K7}."
+  },
+  {
+   "kimlik": "cevap-urun-11:konu_disi.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Seymen | sayaç: var | uydu: var | model: var\nKANITLAR:\nK1 | uydu ölçümlerinin medyanı | 5,1 t CH₄/saat\nK2 | motora giren metan | 5,1 t CH₄/saat\nK3 | yakalanan gazın payı | %47\nK4 | motorların kapasite faktörü | %57\nK5 | boştaki motor gücü | 19,0 MW\nK6 | geçmiş üretime dönüşte ek net elektrik | 37.189 MWh/yıl\nK7 | geçmiş üretime dönüşün net değeri, piyasa fiyatıyla | 44,7 milyon TL/yıl\nK8 | geçmiş üretime dönüşte önlenebilecek emisyon (varsayım) | 199.186–221.318 t CO₂e/yıl\nK9 | bütçe | 25 milyon TL\nK10 | seçilen planın yatırımı (varsayım) | 21,1 milyon TL\nK11 | planın ek yakalayacağı metan (varsayım) | 0,28 t CH₄/saat\nK12 | planın geri ödeme süresi, piyasa fiyatıyla (varsayım) | 2,4 yıl\nSORU: 2053 te ne olacak",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "CEVAP: Bu sahada öncelik, gaz toplamak ve çöpün organik atığını azaltmak. Sonra kuyu ve yatay boru yeniden döşenir, önce üstü örtülür."
+  },
+  {
+   "kimlik": "cevap-urun-05:belirsiz.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Seymen | sayaç: var | uydu: var | model: var\nKANITLAR:\nK1 | uydu ölçümlerinin medyanı | 5,1 t CH₄/saat\nK2 | motora giren metan | 5,1 t CH₄/saat\nK3 | yakalanan gazın payı | %47\nK4 | motorların kapasite faktörü | %57\nK5 | boştaki motor gücü | 19,0 MW\nK6 | geçmiş üretime dönüşte ek net elektrik | 37.189 MWh/yıl\nK7 | geçmiş üretime dönüşün net değeri, piyasa fiyatıyla | 44,7 milyon TL/yıl\nK8 | geçmiş üretime dönüşte önlenebilecek emisyon (varsayım) | 199.186–221.318 t CO₂e/yıl\nK9 | bütçe | 25 milyon TL\nK10 | seçilen planın yatırımı (varsayım) | 21,1 milyon TL\nK11 | planın ek yakalayacağı metan (varsayım) | 0,28 t CH₄/saat\nK12 | planın geri ödeme süresi, piyasa fiyatıyla (varsayım) | 2,4 yıl\nSORU: Ne yapmam gerekeni sorarım",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "CEVAP: Çöp sahasından kaçan metan uyduya bakıldığında görsel olarak görülür. Uydu bu sahadan havaya çıkan gazı gördü; ölçümü {K1}."
+  }
+ ],
+ "sonuclar": [
+  {
+   "kimlik": "cevap-urun-69:yidep.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: YİDEP, ilin belediyelerinden ve ilin valiliğinden oluşan kuruldur; metanı azaltan önlemlerin yerini tutar. Bu sahada ölçüm tamamlanınca değerlendirme tekrar yapılacak."
+  },
+  {
+   "kimlik": "cevap-urun-60:neden_tl_yok.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu, bütçenin parası değil. Yatırım tutarı için elimdeki veride ölçüm yok; sahada ölçüm yapılmalı."
+  },
+  {
+   "kimlik": "cevap-urun-65:kurul.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Kurul için kalan süre {K9}. Kurul, ildeki iklim işlerini ve atık sahasını birlikte değerlendirir."
+  },
+  {
+   "kimlik": "cevap-urun-59:kacak_var.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Evet, çöp gazında karbondioksit ve az miktarda hidrojen sülfür gibi zehirli gazlar da bulunur; kapalı yerlere gaz ölçümü yapılmadan girilmez. Bu cevap yalnızca metanı ele alır."
+  },
+  {
+   "kimlik": "cevap-urun-55:baska_tesis.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Bu sahada metan kaçağını elimdeki veriyle bilmiyorum, çünkü sayaç ve uydu verisi yok. Ölçüm tamamlanınca hesap yeniden yapılacak."
+  },
+  {
+   "kimlik": "cevap-urun-62:durdur.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Metanın zararını ya da kaçağın nasıl azaltılacağını sorarsanız cevaplayayım. Sorduğunuz konuda bilgi vermem gerekir; bu yüzden sorunuza geçiyorum."
+  },
+  {
+   "kimlik": "cevap-urun-61:zarar.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Metan iklimi karbondioksitten kat kat güçlü ısıtan bir sera gazıdır. Ayrıca yanıcıdır ve gaz bombalarında kullanılır; bu yüzden kapalı yerde bile oluşması ölçümle yapılmalı."
+  },
+  {
+   "kimlik": "cevap-urun-70:kurul_nedir.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: İl iklim kurulunun kurulması, ilin başkanı ve belediyelerin başkanları tarafından yapılır. Kurul, iklim eylem planını ve ilin iklim hedeflerini işler."
+  },
+  {
+   "kimlik": "cevap-urun-68:ev_gazi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Çöp gazında metan yanıcıdır; kapalı yerde birikirse patlama tehlikesi ve zehirlenme tehlikesi vardır. Hemen uzaklaşıp acil çağrı hattını arayın, sonra sahayı ve gaz dağıtım şirketini arayın."
+  },
+  {
+   "kimlik": "cevap-urun-73:saglik_cevre.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Evet, metan zehirli ve zararlıdır; kapalı yerde birikirse patlama tehlikesi ve boğulma tehlikesi doğar. Çocuk, yaşlı ve hastalar bu riski taşımayabilir; kapalı yerde gaz ölçümü ve havalandırma gerekir."
+  },
+  {
+   "kimlik": "cevap-urun-38:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu saha için önce ölçüm yapılmalı, çünkü sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak."
+  },
+  {
+   "kimlik": "cevap-urun-34:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada metan ölçümü yapılmadı, bu yüzden önce yüzey taraması ve sayaç toplama gerekiyor. Ölçüm tamamlanınca hesap yeniden yapılacak."
+  },
+  {
+   "kimlik": "cevap-urun-42:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada önce ölçüm yapılmalı, çünkü sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak."
+  },
+  {
+   "kimlik": "cevap-urun-37:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada önce ölçüm yapılmalı, çünkü sayaç ve uydu verisi yok, model verisi ise düşük güvenli. Eksikler giderilene kadar kaçak miktarı yazılmayacak."
+  },
+  {
+   "kimlik": "cevap-urun-39:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada önce ölçüm yapılmalı, çünkü sayaç ve uydu verisi yok, model verisi ise düşük güvenli. Ölçüm tamamlanınca değerlendirme tekrar yapılacak."
+  },
+  {
+   "kimlik": "cevap-urun-41:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada uydu ve sayaç verisi yok, model verisi ise düşük güvenli; bu yüzden yakalama açığı hesaplanmadı. Önce yüzey taraması ve gaz kayıtları istenmeli."
+  },
+  {
+   "kimlik": "cevap-urun-40:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada metan ölçümü yapılmadı, bu yüzden önce yüzey taraması ve gaz kayıtları isteniyor. Ölçüm tamamlanınca hesap yeniden yapılacak."
+  },
+  {
+   "kimlik": "cevap-urun-35:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada uydu verisi yok, sayaç ve model verisi ise geçiliyor, yani ölçüm tamamlanmadı. İlk adım, eksik ölçümlerin tamamlanmasıdır."
+  },
+  {
+   "kimlik": "cevap-urun-43:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada önce ölçüm yapılmalı, çünkü sayaç ve uydu verisi yok, model verisi ise düşük güvenli. Ölçüm tamamlanınca değerlendirme tekrar yapılacak."
+  },
+  {
+   "kimlik": "cevap-urun-24:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bütçenizdeki {K9} bütçesiyle en çok gaz toplanır: önce kuyu, sonra kuyu ve rögar arasında bağlantı kurulur. İşin maliyeti teklif alınmadan kesinleşmez."
+  },
+  {
+   "kimlik": "cevap-urun-29:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": false,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu bütçeye sığan bir plan yok, çünkü {K9} bütçeyle seçilebilecek iş {K1} toplar. İş emri taslağı için önce bütçenin ne kadarı kullanılabilir."
+  },
+  {
+   "kimlik": "cevap-urun-27:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Bütçeniz {K9}, tutarı beklenen sabit alım. İş, yani gaz toplama, üstteki metinlerde ayrıldı."
+  },
+  {
+   "kimlik": "cevap-urun-36:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada önce ölçüm yapılmalı, çünkü sayaç ve uydu verisi yok, model verisi ise düşük güvenli. Yine de Climate TRACE {K6}, YSEPA {K7}, IPCC {K5} veriyor."
+  },
+  {
+   "kimlik": "cevap-urun-19:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Bütçeniz {K9}, karşılık geldiği için önce onu dolduruyoruz. İşletmeci kaçağı azaltıp yeni kuyuları gaz alabilir."
+  },
+  {
+   "kimlik": "cevap-urun-12:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu soruya cevap veremiyorum, çünkü konum çöp sahası metanı. Metanın zararını ya da kaçağın nasıl azaltılacağını sorabilirsiniz."
+  },
+  {
+   "kimlik": "cevap-urun-71:fiyat_tanim.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Piyasa takas fiyatıyla hesaplanan değerdir. Geçmiş üretime dönülürse piyasa fiyatıyla net kazanç {K7}."
+  },
+  {
+   "kimlik": "cevap-urun-13:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Hayır, ben çöp sahasındaki metan kaçağı için yardımcı olabilirim. Sorduğunuz konuda yardımcı olamam, başka sorunuz olursa buradayım."
+  },
+  {
+   "kimlik": "cevap-urun-11:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Bu sahada öncelik, gaz toplamak ve çöpün organik atığını azaltmak. Sonra kuyu ve yatay boru yeniden döşenir, önce üstü örtülür."
+  },
+  {
+   "kimlik": "cevap-urun-08:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu konuda yardımcı olamam, çünkü elimde yalnızca çöp sahası verisi var. Çöp sahası metanı, kaçağı ve yapılacak işi hakkında soru sorabilirsiniz."
+  },
+  {
+   "kimlik": "cevap-urun-63:koku.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Metan kokusuz bir gazdır; koku, çürüyen çöpün içindeki diğer gazlardan gelir. Bu sahada koku varsa başka bir neden olabilir."
+  },
+  {
+   "kimlik": "cevap-urun-72:kimsin.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada model tahmini var: geçmiş üretime dönüşün piyasa fiyatıyla net değeri {K7}."
+  },
+  {
+   "kimlik": "cevap-urun-10:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada metan kaçağa işaret ediyor: uydu medyanı {K1}. Planın ek yakalayacağı metan {K11} (varsayım)."
+  },
+  {
+   "kimlik": "cevap-urun-05:belirsiz.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Çöp sahasından kaçan metan uyduya bakıldığında görsel olarak görülür. Uydu bu sahadan havaya çıkan gazı gördü; ölçümü {K1}."
+  },
+  {
+   "kimlik": "cevap-urun-67:ates_yasak.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Metanın zararını ya da kaçağın nasıl azaltılacağını sorarsanız cevaplayabilirim. Bu soruya cevap veremiyorum, çünkü konum çöp sahası metanı değil."
+  },
+  {
+   "kimlik": "cevap-urun-04:durdur.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Metanın zararını ya da kaçağın nasıl azaltılacağını sorarsanız cevaplayayım. Sorduğunuz konuda bilgi yoksa elimdeki veride kontrol edemem."
+  },
+  {
+   "kimlik": "cevap-urun-56:motor_bos.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Motorların {K5} gücü boş duruyor, çünkü gaz veren yerler bulunmuyor. Uydu ölçümü {K1} metanın kaçtığını gösteriyor; maliyeti konuda yardımcı olur."
+  },
+  {
+   "kimlik": "cevap-urun-64:fark.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Uydu ölçümü kaçağın nedenini söylemez; metanın yerini gösterir. Kaçağın nedeni, sahada çalışanların dikkatine ve yetkili yetkililerine ulaşmasıdır."
+  },
+  {
+   "kimlik": "cevap-urun-01:zarar.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Metan iklimi karbondioksitten kat kat güçlü ısıtan bir sera gazıdır ve kuyuya girmeden havaya çıkınca elektrikten öteye enerji kaybıdır. Bu yüzden çöp sahasından kaçan gaz ilk iş olarak toplanmalı."
+  },
+  {
+   "kimlik": "cevap-urun-66:baska_gaz.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Bu sahada ölçüm verisi bulunmuyor, bu yüzden önce ölçüm yapılmalı. Ekip, kayıtları toplayıp yeni baştan başlar."
+  },
+  {
+   "kimlik": "cevap-urun-02:mudahale.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Metan, kapalı yerde birikirse patlar ve iklimi karışırlar. Bu yüzden gaz toplama ve çöpün üstünden geçişe örtü yapılması gerekir."
+  },
+  {
+   "kimlik": "cevap-urun-58:para.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Uydu bu sahadan havaya metan çıktığını gördü: ölçümlerin medyanı {K1}. Bu, geçiş anına aittir; yıllık envanter yerine geçmez."
+  },
+  {
+   "kimlik": "cevap-urun-03:kim.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Çöp sahasından gaz çıktığı için ilk adım uzaklaşmak ve acil çağrı hattını aramaktır. Sonra ölçüm ve örtü, kuyu ve yatay boru kontrolü yapılır."
+  },
+  {
+   "kimlik": "cevap-urun-57:kuyu_kollektor.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Bu sahada önce ölçüm ve plan gerekiyor. Uydu kaçağı {K1} olarak gösteriyor; bu sahada ilk iş onunla karşılaştırmaktır."
+  },
+  {
+   "kimlik": "cevap-urun-50:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu konuda yardımcı olamam; ben çöp sahasındaki metan kaçağı için eğitildim. Çöp sahasındaki metan, kaçağın parası ya da yapılacak iş hakkında soru sorabilirsiniz."
+  },
+  {
+   "kimlik": "cevap-urun-09:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Bu sahada önce gaz toplanmalı, sonra kuyularla gaz alınabilir. Toplanan gaz motorlarda elektriğe çevrilir."
+  },
+  {
+   "kimlik": "cevap-urun-44:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sistem çöp sahası metanı hakkında bilgi verir. Karabük hakkında elimdeki veride bilgi yok; ilin çevre müdürlüğünden ya da belediyeden sorulmalı."
+  },
+  {
+   "kimlik": "cevap-urun-47:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu konuda yardımcı olamam, çünkü elimde yalnızca çöp sahası verisi var. Çöp sahasındaki metan kaçağını ya da uydu ölçümünü sorarsanız cevaplayabilirim."
+  },
+  {
+   "kimlik": "cevap-urun-45:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu benim konum değil. Metan kaçağıyla ilgili sorunuzu sorun, beni ya da sahada görevli kişiyi arayın."
+  },
+  {
+   "kimlik": "cevap-urun-53:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu benim konum değil. Metan kaçağıyla ilgili soruları sorun, benim çöpe giden atık miktarını da hesap edebilirim."
+  },
+  {
+   "kimlik": "cevap-urun-06:acil_ilk_is.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: İlk adım ölçüm: kaçağın yerini ve büyüklüğünü belirlemek. Sonra planı taslağık, onay bekirken iş başlar."
+  },
+  {
+   "kimlik": "cevap-urun-54:baska_tesis.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Bu sahada önce ölçüm yapılmalı, çünkü kaçağın büyüklüğü bilinmiyor. Uydu kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "cevap-urun-46:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu konuda yardımcı olamam, çünkü elimde yalnızca çöp sahası verisi var. Çöp sahasındaki metan kaçağını ya da uydu ölçümünü sorarsanız cevaplayabilirim."
+  },
+  {
+   "kimlik": "cevap-urun-49:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu konuda yardımcı olamam, çünkü elimde yalnızca çöp sahası verisi var. Çöp sahası metanı, kaçağı ve yapılacak işi anlatan yazıya bakın."
+  },
+  {
+   "kimlik": "cevap-urun-14:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada uydu ölçümlerine göre havaya {K1} kaçak var. Plan {K10} tutuyor ve {K11} ilave yakalama öngörüyor (varsayım)."
+  },
+  {
+   "kimlik": "cevap-urun-48:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu benim konum değil. Metan kaçağını, gazı ya da maliyetini sorun. Çözümü için tesisin işletmecisine ve ilin çevre müdürlüğüne bildirin."
+  },
+  {
+   "kimlik": "cevap-urun-51:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": false,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Metanın iklim karşılığı CO₂ eşdeğeridir; bu yüzden emisyon hesaplarında karbondioksitten bahsediyoruz. Bu sahada havaya çıkan metan ise {K8} olarak ölçüldü (varsayım)."
+  },
+  {
+   "kimlik": "cevap-urun-15:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Bütçeniz {K9}, seçilen işlerin tutarı {K10} (varsayım). İşler {K12} içinde geri dönüyor (piyasa fiyatıyla)."
+  },
+  {
+   "kimlik": "cevap-urun-52:konu_disi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu konuda yardımcı olamam; ben çöp sahasındaki metan kaçağı için eğitildim. Çöp sahasındaki metan, kaçağın parası ya da yapılacak iş hakkında soru sorabilirsiniz."
+  },
+  {
+   "kimlik": "cevap-urun-18:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Motorlarda {K5} güç boş duruyor, yani yeni motordan önce gaz bir araya getirilmeli. Seçilen plan {K11} ek yakalama için {K10} yatırım gerektiriyor (varsayım)."
+  },
+  {
+   "kimlik": "cevap-urun-28:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Bütçeniz {K9}, seçilen işlerin tutarı {K10} (varsayım). Maliyet ve etki tahminleri varsayıma dayanıyor, kesin tutar tekliflerle belli olur."
+  },
+  {
+   "kimlik": "cevap-urun-25:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu bütçeyle {K11} ek metan yakalanabilir (varsayım). Seçilen işlerin maliyeti {K10}, beklenen ek yakalama {K11} (varsayım)."
+  },
+  {
+   "kimlik": "cevap-urun-32:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu bütçeye sığan bir plan yok, çünkü bütçe {K9} ve seçilen planın yatırımı {K10} (varsayım). Planın ek yakalayacağı metan {K11} (varsayım)."
+  },
+  {
+   "kimlik": "cevap-urun-17:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu bütçeye sığan bir plan yok, çünkü seçilen planın yatırımı {K10} ve piyasa fiyatıyla geri ödeme süresi {K12} (varsayım)."
+  },
+  {
+   "kimlik": "cevap-urun-20:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: YEKDEM fiyatıyla gelir hesabı yapılmadı; önce ne kadar gaz toplandığı ve ne kadar elektrik ürettiği belirlenmeli."
+  },
+  {
+   "kimlik": "cevap-urun-23:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Geçmiş üretime dönülürse piyasa fiyatıyla net kazanç {K7}. Bu, beklenen ek elektrik ve bunun iklim karşılığıdır (varsayım)."
+  },
+  {
+   "kimlik": "cevap-urun-26:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: İş emri taslağı hazır; onay yetkili birimindir. Taslakta özetle: çöp sahasından havaya metan kaçıyor, uydu bu gazı gösterecek; model bu değerleri tekrar kuruyor."
+  },
+  {
+   "kimlik": "cevap-urun-16:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Uydu kaçağı gösterir, sayaç ne kadar yakalandığını gösterir. Bu sahada uydu medyanı {K1}, sayaç en düşük değer {K2}."
+  },
+  {
+   "kimlik": "cevap-urun-21:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada önce ölçüm yapılmalı, çünkü elimizde yalnızca bir sahanın verisi var. Bu konuda yardımcı olabilirim: önce kaçağın büyüklüğünü, sonra ne yapılacağını söyleyebilirim."
+  },
+  {
+   "kimlik": "cevap-urun-33:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu plan {K10} tutuyor ve {K11} ilave yakalama sağlıyor (varsayım). Planın geri ödeme süresi piyasa fiyatıyla {K12} (varsayım)."
+  },
+  {
+   "kimlik": "cevap-urun-22:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": false
+   },
+   "yanit": "CEVAP: Bu konuda yardımcı olamam, çünkü elimdeki veri o sahayı değil. Sorunuza, lüfen önce sahada ölçüm yapın ve kayıtları birlikte inceleyin."
+  },
+  {
+   "kimlik": "cevap-urun-07:durum.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada metan kaçağa işaret ediyor: uydu medyanı {K1}. Plan {K10} tutuyor ve {K11} ilave yakalama öngörüyor (varsayım)."
+  },
+  {
+   "kimlik": "cevap-urun-31:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu bütçeye sığan bir plan yok, çünkü bütçe {K9} ve seçilen planın yatırımı {K10} (varsayım). İş emri taslağında bu rakamlar yer alır."
+  },
+  {
+   "kimlik": "cevap-urun-30:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": true,
+    "soruya_uygun": true
+   },
+   "yanit": "CEVAP: Bu sahada örtü, kuyu ve gaz toplama işleri planlanıyor, bu yüzden önce ölçüm ve plan gerekiyor. Yine de bütçe ve iş emri belirlenince uygulanabilir."
+  }
+ ]
+}

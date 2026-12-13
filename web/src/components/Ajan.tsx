@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import type { AgentRunCreated, SiteSummary, WorkOrder } from "../contracts";
+import type { AgentRunCreated, SiteSummary } from "../contracts";
 import type { Kaynak, Saglik } from "../api";
-import { isEmriCikar, izeEkle, type IzSatiri } from "../olaylar";
+import { BOS_KOSU, kosuyaEkle, yalnizCevap, type CevapKaynagi, type CevapNotlari, type Kosu } from "../kosu";
 import { sayi } from "../bicim";
 import { IsEmriFormu } from "./IsEmriFormu";
 import { Metin } from "./Ortak";
@@ -34,33 +34,33 @@ function dilModeli(s: Saglik | null): string {
 
 const ANAHTAR_YERI = "sifir-kacak-demo-anahtari";
 
-interface Kosu {
-  durum: "bos" | "calisiyor" | "bitti" | "hata";
-  mod: AgentRunCreated["mode"] | null;
-  runId: string | null;
-  iz: IzSatiri[];
-  isEmri: WorkOrder | null;
-  hata: string;
-  /** Hata değil: istek bu sahayla ilgili olmadığı için yalnızca cevap verildi. */
-  cevap: boolean;
-  /** İş emrinin üstünde görünen, sorunun kendisine verilen cevap. */
-  soruCevabi: string;
-}
-const BOS_KOSU: Kosu = { durum: "bos", mod: null, runId: null, iz: [], isEmri: null, hata: "", cevap: false, soruCevabi: "" };
-
 /** Kendi modelimizin modunda ekrandaki metni kim, ne zaman yazdı? */
 function kimYazdi(k: Kosu): string {
   const var_ = (alan: string) => k.iz.some((s) => (s.ham as Record<string, unknown> | null)?.[alan]);
+  if (yalnizCevap(k) && k.cevapKaynagi === "kanit")
+    return k.cevapNotlari.model ? "modelin cevabı gösterilmedi; cevabı kod, araç çıktılarından derledi" : "soruyu dil modeli kullanmadan kod, araç çıktılarından cevapladı";
+  if (yalnizCevap(k) && k.cevapKaynagi === "model") return "soruyu SifirKacak-4B cevapladı; rakamları kod yerleştirdi ve denetledi";
   if (var_("hazir")) return "SifirKacak-4B bu metni önceden yazdı; hesap, rakamlar ve denetim şimdi yapıldı";
   if (k.cevap && !var_("modelden")) return "bu isteği modele gerek kalmadan kod yanıtladı";
   return k.durum === "calisiyor" ? MOD.yerel.aciklama : "SifirKacak-4B bu metni şimdi yazdı";
 }
 
-function SoruCevabi({ children }: { children: string }) {
+/** Cevabı kim yazdı: "model" kendi modelimiz (kod denetledi), "kanit" kodun araç çıktılarından derlediği cevap. */
+const KIM_CEVAPLADI: Record<CevapKaynagi, string> = {
+  model: "Modelimiz soruyu cevapladı: metni SifirKacak-4B yazdı, rakamları kod yerleştirdi ve denetledi.",
+  kanit: "Cevap kanıttan derlendi: rakamlar araç çıktılarından geldi.",
+  "": "",
+};
+
+function SoruCevabi({ children, kaynak = "", notlar }: { children: string; kaynak?: CevapKaynagi; notlar?: CevapNotlari }) {
   return (
     <section className="soru-cevabi" role="status">
       <h3>Sorunuzun cevabı</h3>
       <p><Metin>{children}</Metin></p>
+      {notlar?.ornekButce && <p className="soru-cevabi-notu"><Metin>{notlar.ornekButce}</Metin></p>}
+      {notlar?.yonlendirme && <p className="soru-cevabi-yonlendirme"><Metin>{notlar.yonlendirme}</Metin></p>}
+      {KIM_CEVAPLADI[kaynak] && <p className={`soru-cevabi-notu kaynak-${kaynak}`}>{KIM_CEVAPLADI[kaynak]}</p>}
+      {notlar?.model && <p className="soru-cevabi-notu model-notu">{notlar.model}</p>}
     </section>
   );
 }
@@ -119,13 +119,7 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
         run_id,
         (e) => {
           if (no !== kosuNo.current) return;
-          setKosu((k) => {
-            const isEmri = isEmriCikar(e) ?? k.isEmri;
-            const yeniMod = e.data?.mode in MOD ? e.data.mode : k.mod;
-            const durum = e.type === "done" ? (isEmri ? "bitti" : "hata") : k.durum;
-            const hata = e.type === "error" ? String(e.data?.message ?? "") : e.type === "done" && !isEmri ? k.hata || "Koşu iş emri üretmeden bitti." : k.hata;
-            return { ...k, isEmri, mod: yeniMod, durum, hata, cevap: k.cevap || !!e.data?.kapsam_disi, soruCevabi: e.type === "answer" ? String(e.data?.answer?.text ?? "") : k.soruCevabi, iz: izeEkle(k.iz, e) };
-          });
+          setKosu((k) => kosuyaEkle(k, e));
         },
         () => no === kosuNo.current && setKosu((k) => (k.durum === "calisiyor" ? { ...k, durum: k.isEmri ? "bitti" : "hata", hata: "Bağlantı koptu." } : k)),
       );
@@ -139,7 +133,9 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
     if (istem.trim()) void baslat(istem.trim());
   };
 
-  const mod = kosu.mod && { ...MOD[kosu.mod], ...(kosu.mod === "yerel" && { aciklama: kimYazdi(kosu) }) };
+  const kodCevapladi = yalnizCevap(kosu) && kosu.cevapKaynagi === "kanit";
+  const mod = kosu.mod && { ...MOD[kosu.mod], ...((kosu.mod === "yerel" || kodCevapladi) && { aciklama: kimYazdi(kosu) }) };
+  const cevapKutusu = (metin: string) => <SoruCevabi kaynak={kosu.cevapKaynagi} notlar={kosu.cevapNotlari}>{metin}</SoruCevabi>;
   return (
     <section className="bolum ajan" aria-labelledby="ajan-baslik">
       <div className="ajan-ust">
@@ -198,7 +194,7 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
           )}
         </div>
         <div className="ajan-sag" ref={sag}>
-          {kosu.soruCevabi && <SoruCevabi>{kosu.soruCevabi}</SoruCevabi>}
+          {kosu.soruCevabi && !yalnizCevap(kosu) && cevapKutusu(kosu.soruCevabi)}
           {kosu.isEmri && kosu.runId ? (
             <IsEmriFormu
               key={kosu.runId}
@@ -206,6 +202,11 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
               pdf={api.pdfYolu(kosu.runId)}
               dogrula={(wo) => api.dogrula(kosu.runId!, wo)}
             />
+          ) : yalnizCevap(kosu) ? (
+            <div className="kagit kagit-cevap">
+              {cevapKutusu(kosu.soruCevabi)}
+              <p className="cevap-notu">Soru cevaplandı; iş emri istenmediği için yazılmadı.</p>
+            </div>
           ) : (
             <div className="kagit kagit-bos">
               {kosu.cevap ? <SoruCevabi>{kosu.hata}</SoruCevabi> : <p>{kosu.durum === "calisiyor" ? "İş emri hazırlanıyor…" : "İş emri taslağı burada açılacak."}</p>}

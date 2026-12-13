@@ -34,7 +34,9 @@ _PARCA = re.compile(
     r"(?<!\w)\d{1,2}[./]\d{1,2}[./]\d{4}|(?<![\w.,])\d{1,3}(?: \d{3})+(?![\d.,])|\d+(?:[.,]\d+)*"
     rf"|(?:{_ONLUK})(?=(?:{_ONLUK}|{_BIRLIK})+\b)|(?:milyar|milyon|bin)(?=(?:tl|lira)\w*)"  # "yüzelli", "40milyonTL"
     r"|[^\W\d_]+|[$€₺]")
-_OLCEK = re.compile(r"(?:(milyar|milyon|bin)(?:[iu]|[ae]|l[ae]|l[iu]k\w*)?|(mlr|mr)|(mln|mio|mn|m|miliyon|milyn|mlyon)|(k|b))")
+# İngilizce istekteki "10 million TL" de okunur.
+_OLCEK = re.compile(r"(?:(milyar|milyon|bin)(?:[iu]|[ae]|l[ae]|l[iu]k\w*)?|(mlr|mr|billion|bn)|(mln|mio|mn|m|miliyon|milyn|mlyon|million)"
+                    r"|(k|b|thousand))")
 _OLCEK_DEGERI = {"milyar": 10**9, "milyon": 10**6, "bin": 1000}
 _DUZ_TUTAR = re.compile(r"[1-9]\d{0,2}(?:[., ]\d{3})+|[1-9]\d{4,}")  # ölçek sözcüğü olmadan yazılmış tutar
 _TL = re.compile(r"tl|try|₺|lira\w*|turk")
@@ -188,7 +190,8 @@ def fiyat(istem: str) -> str:
 _KONU = re.compile(
     r"\bmetan|\bch4\b|\bis ?em[ie]?ri?\w*|\bmudahale|\bcop(?:lu[kg]\w*|\b|un|u|e|ten|ler\w*)\b|\bsaha(?!ne|f)|\batik|\batig|\bdepolama|\bdeponi|\bdolgu|\bemisyon|\bsalim"
     r"|\bsera ?gaz|\bkaca[kg]\w*|\bgaz(?:\b|[ia]\b|in\w*|im\w*|dan\b|lar\w*)|\bolcum|\bsizinti|\btani[kg]|\bkollektor|\bkuyu (?:ag|ac|say)|\bbiyogaz"
-    r"|\bcevre (?:bir|mud)|\bmotor(?!siklet|lu )|\bjenerator|\buydu(?!\w* (?:kanal|yayin|anten|alici))|\bkoku(?!l)|\bkapasite fakt|\bkanit|\bsayac")
+    r"|\bcevre (?:bir|mud)|\bmotor(?!siklet|lu )|\bjenerator|\buydu(?!\w* (?:kanal|yayin|anten|alici))|\bkoku(?!l)|\bkapasite fakt|\bkanit|\bsayac"
+    r"|\bwork ?orders?\b|\blandfill|\bmethane")  # İngilizce istek de konu içidir; cevap ve iş emri Türkçe yazılır
 # Konuya yakın söz: karar modelindir. Bunlardan biri de yoksa istek konu dışıdır.
 _KONUYA_YAKIN = re.compile(
     r"\bbutce|\bkayip|\bkayb(?!et)|\bzarar(?!li)|\byekdem|\bptf\b|\bepias|\bpiyasa|\bkuyu|\bsantral|\btesis|\bkurul\b"
@@ -240,11 +243,18 @@ def konu(istem: str, saha_id: str) -> Literal["acik", "belirsiz", "disi"]:
     return "belirsiz" if _KONUYA_YAKIN.search(metin) or butce(istem) else "disi"
 
 
+# Soru eki: "musun", "misiniz", "mıyız". Türkçe karaktersiz yazılan "Muş'un" ile aynı harflerdir; "Claude musun?" Muş sorusu değildir.
+_SORU_EKI = re.compile(r"m[iıuü](?:s[iıuü]n(?:[iıuü]z)?|y[iıuü][mz]|d[iıuü]r)?")
+
+
 def _geciyor(ad: str, istem: str, ek: str = _HAL_EKI + r"\b") -> bool:
     """Ad istekte doğru yazımla ya da Türkçe karaktersiz geçiyor mu? "karşı" Kars, "karsi" de Kars değildir."""
     for m in re.finditer(rf"\b{re.escape(duz(ad))}(?!{'i' if ad == 'Kars' else '!'}){ek}", duz(istem)):
         yazilan = istem[m.start():m.start() + len(ad)].replace("İ", "i").replace("I", "ı").lower()
         dogru = ad.replace("İ", "i").replace("I", "ı").lower()
+        kelime = re.match(r"\w*", istem[m.start():]).group().replace("İ", "i").replace("I", "ı").lower()
+        if _SORU_EKI.fullmatch(kelime):
+            continue
         if all(y in (d, duz(d)) or (y, d) == ("ı", "i") for y, d in zip(yazilan, dogru)):
             return True
     return False
@@ -270,4 +280,5 @@ def baska_saha(istem: str, saha_id: str) -> str | None:
         return None
     sekmeli = {ad for s in sahalar if s.has_detail for ad in (s.name.split()[0], s.province)}
     yol = f"{baska} için üstteki sekmeyi açın." if baska in sekmeli else f"{baska} için ayrıntılı kanıt yok."
-    return f"Bu ekran {secili.name.split()[0]} içindir; {yol}"
+    ad = secili.name.split()[0]
+    return f"Bu ekran {ad} içindir; {yol} Burada {ad} için soru sorabilirsiniz, örneğin “Ne kadar metan kaçıyor?”"

@@ -202,8 +202,9 @@ def test_yekdem_secimi_kanita_yansir():
 # --- güvenlik kuralları -------------------------------------------------------------------------------------------
 
 def test_karabuk_yakalamaya_yonlendirilse_de_olcum_yazilir():
+    # Konusu belirsiz istek modele yönlendirtilir ("ne yapalım?" gibi öneri isteğini kod okur, modele sorulmaz).
     llama = SahteLlama(karar("yakalama"), olcum_metni())
-    kosu = kos(llama, "karabuk", "2027 için 25 milyon lira ayırdık, ne yapalım?")
+    kosu = kos(llama, "karabuk", "2027 için 25 milyon lira ayırdık.")
     assert kosu.mod == "yerel" and kosu.is_emri.tip == "olcum" and "mudahale_sec" not in araclar(kosu)
     assert "TÜR: olcum" in llama.kullanici(1) and "ölçüm iş emri olarak düzeltti" in metinler(kosu)
     assert veri(kosu, "tool_call")[2]["input"]["sorgu"]  # model sorgu vermedi, kod tamamladı
@@ -355,7 +356,7 @@ def test_sunucu_hatasi_ve_kapali_sunucu():
 
 @pytest.mark.parametrize("istem, sorulan", [
     ("Yarın hava nasıl olacak?", 0),  # konuya yakın hiçbir söz yok: modele sorulmaz
-    ("İklim krizi kaç yılında başladı?", 1),  # yakın bir söz var: model karar verir
+    ("İklim krizi hakkında konuşalım.", 1),  # soru değil, yakın bir söz var: model karar verir (soru olsaydı soru yolu)
 ])
 def test_kapsam_disi_istek_kibarca_geri_cevrilir(istem, sorulan):
     llama = SahteLlama(karar("kapsam_disi", None))
@@ -530,17 +531,13 @@ def test_denetimden_gecmeyen_cevap_gosterilmez_is_emri_surer(cevapli, bozuk):
 
 @pytest.mark.parametrize("istem", [
     "Karabük Kardemirde metan kaçağı mevcut, çözüm önerin nedir?", "Karabük için iş emri yaz", "Yarın hava nasıl olacak?"])
-def test_geri_cevrilen_istegi_de_model_cevaplar(cevapli, istem):
+def test_geri_cevirmeyi_cevap_gorevi_acikken_de_kod_yazar(cevapli, istem):
+    """Modelin yazdığı geri çevirmeler denemede yanlış iddia içeriyordu ("yalnızca Seymen için kuruldu"); açıklama kodundur."""
     llama = SahteLlama("CEVAP: Ben yalnızca seçili çöp sahasının metanıyla ilgileniyorum; sorduğunuz konu bunun dışında kalıyor.")
     kosu = kos(llama, istem=istem)
     [hata] = veri(kosu, "error")
-    assert hata["modelden"] and hata["kapsam_disi"] and "çöp sahasının metanıyla" in hata["message"] and kosu.is_emri is None
-    assert "KANITLAR:" in llama.kullanici(0) and araclar(kosu) == ["saha_kaniti"]
-
-
-def test_geri_cevirme_cevabi_bozuksa_kodun_metni(cevapli):
-    kosu = kos(SahteLlama("CEVAP: 112'yi arayın."), istem="Karabük Kardemirde metan kaçağı mevcut")
-    assert veri(kosu, "error") == [{"message": istek.baska_tesis("Karabük Kardemirde metan kaçağı mevcut"), "kapsam_disi": True}]
+    assert hata["kapsam_disi"] and "modelden" not in hata and "çöp sahasının metanıyla" not in hata["message"] and kosu.is_emri is None
+    assert not llama.istekler
 
 
 def test_izinsiz_kosu_model_sunucusuna_istek_gondermez(monkeypatch):
@@ -623,7 +620,7 @@ def test_yerel_model_kapaliyken_konu_disi_istegi_claude_geri_cevirir(monkeypatch
     from .test_agent import SahteClaude, sse
     claude = SahteClaude(*[sse([{"type": "text", "text": "Bu istek konu dışı."}], "end_turn")] * 2)
     monkeypatch.setattr(yurut, "istemci_olustur", lambda: claude.istemci)
-    kosu = kos(SahteLlama(500), istem="İklim krizi kaç yılında başladı?", canli_yedek=True)
+    kosu = kos(SahteLlama(500), istem="İklim krizi hakkında konuşalım.", canli_yedek=True)
     assert kosu.is_emri is None and veri(kosu, "error") == [{"message": "Bu istek konu dışı.", "kapsam_disi": True}]
     assert claude.istekler[1]["messages"][-1]["content"] == canli.KAPSAM_SORUSU and [g["to"] for g in veri(kosu, "fallback")] == ["canli"]
 

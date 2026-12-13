@@ -124,6 +124,8 @@ export function izeEkle(iz: IzSatiri[], e: AgentEvent): IzSatiri[] {
     }
     case "progress": {
       const m = metin(d.text ?? d.message ?? d.mesaj);
+      // Modelin denetimden geçmeyen cevabı: ne yazdığı ve neden gösterilmediği izde görünür.
+      if (m && metin(d.model_yaniti)) return [...iz, satir({ tur: "uyari", baslik: m, ayrinti: `Modelin yazdığı: ${metin(d.model_yaniti)}` })];
       return m ? [...iz, satir({ baslik: m })] : iz;
     }
     case "validator": {
@@ -132,8 +134,14 @@ export function izeEkle(iz: IzSatiri[], e: AgentEvent): IzSatiri[] {
       if (d.ok) return [...iz, satir({ tur: "denetim", baslik: n === null ? "Doğrulayıcı onayladı" : `Doğrulayıcı onayladı: ${n} rakam denetlendi` })];
       return [...iz, satir({ tur: "ret", baslik: "Doğrulayıcı geri çevirdi", ayrinti: sorunlar.map((s) => `${s.number}: ${s.problem}`).join(" · ") })];
     }
-    case "answer":
-      return [...iz, satir({ baslik: "Model soruyu cevapladı", ayrinti: metin(d.answer?.text) })];
+    case "answer": {
+      // kaynak "model": cevabı kendi modelimiz yazdı, kod denetledi; "kanit": kod araç çıktılarından derledi.
+      // Modelin cevabı gösterilmediyse nedeni (model_notu) cevabın yanında görünür.
+      const c = d.answer ?? {};
+      const kanittan = c.kaynak === "kanit";
+      const ayrinti = [metin(c.text), metin(c.model_notu)].filter(Boolean).join(" · ");
+      return [...iz, satir({ baslik: kanittan ? "Cevap kanıttan derlendi" : "Modelimiz soruyu cevapladı", ayrinti })];
+    }
     case "fallback":
       return [...iz, satir({ tur: "uyari", baslik: "Yedek moda geçildi", ayrinti: metin(d.reason ?? d.message ?? d.neden) })];
     case "error":

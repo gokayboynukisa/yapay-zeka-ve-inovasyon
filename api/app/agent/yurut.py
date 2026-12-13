@@ -1,4 +1,9 @@
-"""Mod seçimi ve yedek zinciri: yerel -> canlı -> kayıt -> kural. Arayüze her zaman gerçek mod bildirilir."""
+"""Mod seçimi ve yedek zinciri: yerel -> canlı -> kayıt -> kural. Arayüze her zaman gerçek mod bildirilir.
+
+İstek önce dil modeli olmadan okunur (soru.py). İş emri istemeyen soru iş emri yazılmadan cevaplanır: kendi modelimizin
+modunda (yerel) ve CEVAP_GOREVI açıkken cevabı önce model yazar, kod denetler; öteki modlarda ve model cevaplayamazsa cevabı
+kod kanıttan derler. Claude soruya cevap yazmaz. Rakamı değiştirme ya da kuralı atlama isteği gerekçesiyle geri çevrilir.
+"""
 from __future__ import annotations
 
 import asyncio
@@ -7,11 +12,12 @@ import os
 from typing import Any
 
 from ..config import AGENT_TIMEOUT_S, MODEL_ADI, YEREL_TIMEOUT_S
+from . import soru
 from .canli import canli_kosu, istemci_olustur
 from .kayit import kaydet, kayit_bul, kayittan_oynat
 from .kosu import BosPlan, KapsamDisi, Kosu, KosuHatasi
 from .kural import kural_kosusu
-from .yerel import yerel_kosu
+from .yerel import soru_cevapla, yerel_kosu
 
 log = logging.getLogger(__name__)
 
@@ -41,8 +47,16 @@ async def yurut(kosu: Kosu, istemci: Any = None, *, canli_yedek: bool = False) -
     canli_yedek: yerel model başaramazsa Claude denenebilir. istemci: testlerin sahte istemcisi, yalnızca ilk mod kullanır.
     """
     kosu.yay("run_started", mode=kosu.mod, site_id=kosu.saha_id, prompt=kosu.istem, model=MODEL_ADI.get(kosu.mod))
+    niyet = soru.niyet(kosu)
+    yalniz_cevap = niyet.yalniz_cevap
+    if niyet.ingilizce and not yalniz_cevap:
+        kosu.yay("progress", text="İstek İngilizce; iş emri Türkçe yazılıyor (I work in Turkish).")
     try:
-        while kosu.mod in MODEL_ADI:
+        if niyet.reddet:
+            await soru.reddet(kosu)  # KapsamDisi yükseltir: gerekçesiyle geri çevirme
+        if yalniz_cevap:
+            await (soru_cevapla(kosu, istemci) if kosu.mod == "yerel" else soru.yalniz_cevapla(kosu))
+        while not yalniz_cevap and kosu.mod in MODEL_ADI:
             try:
                 await _dil_modeli(kosu, istemci)
                 break
@@ -57,14 +71,16 @@ async def yurut(kosu: Kosu, istemci: Any = None, *, canli_yedek: bool = False) -
                 claude = canli_yedek and kosu.mod == "yerel" and not isinstance(e, BosPlan)
                 _yedege_gec(kosu, "kural" if isinstance(e, BosPlan) else mod_sec(kosu.istem, kosu.saha_id, canli=claude), neden)
                 istemci = None
-        if kosu.mod == "kayit" and kosu.is_emri is None:
+        if not yalniz_cevap and kosu.mod == "kayit" and kosu.is_emri is None:
             if kayit := kayit_bul(kosu.istem, kosu.saha_id):
                 kosu.yay("progress", text=f"Kayıttan oynatılıyor ({kayit['kayit_zamani'][:10]}, {kayit['model']}).")
                 await kayittan_oynat(kosu, kayit)
             else:
                 _yedege_gec(kosu, "kural", "Kayıt okunamadı.")
-        if kosu.mod == "kural" and kosu.is_emri is None:
+        if not yalniz_cevap and kosu.mod == "kural" and kosu.is_emri is None:
             await kural_kosusu(kosu)
+        if kosu.is_emri:
+            soru.ek_cevap(kosu)  # canlı ve kayıt modunda iş emrinden sonra; öteki modlar yazımdan önce cevaplar
     except KapsamDisi as e:
         # arıza değil, kullanıcıya cevaptır
         kosu.yay("error", message=str(e), kapsam_disi=True, **({"modelden": True} if e.modelden else {}))
@@ -73,7 +89,7 @@ async def yurut(kosu: Kosu, istemci: Any = None, *, canli_yedek: bool = False) -
     except Exception:
         log.exception("Koşu tamamlanamadı")
         kosu.yay("error", message="Koşu tamamlanamadı.")
-    kosu.yay("done", mode=kosu.mod, ok=kosu.is_emri is not None)
+    kosu.yay("done", mode=kosu.mod, ok=kosu.is_emri is not None or (yalniz_cevap and kosu.cevap is not None))
 
 
 def _yedege_gec(kosu: Kosu, yeni_mod: str, neden: str) -> None:

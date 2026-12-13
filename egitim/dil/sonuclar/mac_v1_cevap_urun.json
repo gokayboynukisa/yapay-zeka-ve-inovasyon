@@ -1,0 +1,1243 @@
+{
+ "ad": "yerel",
+ "model": "yerel @ http://127.0.0.1:8080/v1",
+ "lora": null,
+ "yonerge": false,
+ "veri": "test_cevap_urun.jsonl",
+ "tarih": "2026-12-13T08:26:27",
+ "sicaklik": 0,
+ "adet": 73,
+ "sure_s": 69.6,
+ "ornek_basina_s": 0.95,
+ "kabul": {},
+ "olcutler": {
+  "cevap": {
+   "hepsi": {
+    "dogru": 0,
+    "toplam": 73,
+    "oran": 0.0,
+    "alt95": 0.0,
+    "ust95": 0.1287
+   },
+   "bicim": {
+    "dogru": 0,
+    "toplam": 73,
+    "oran": 0.0,
+    "alt95": 0.0,
+    "ust95": 0.1287
+   },
+   "rakam_yok": {
+    "dogru": 20,
+    "toplam": 73,
+    "oran": 0.274,
+    "alt95": 0.1186,
+    "ust95": 0.4386
+   },
+   "k_gecerli": {
+    "dogru": 73,
+    "toplam": 73,
+    "oran": 1.0,
+    "alt95": 0.8713,
+    "ust95": 1.0
+   },
+   "kanita_uygun": {
+    "dogru": 73,
+    "toplam": 73,
+    "oran": 1.0,
+    "alt95": 0.8713,
+    "ust95": 1.0
+   },
+   "dogrulayici": {
+    "dogru": 0,
+    "toplam": 73,
+    "oran": 0.0,
+    "alt95": 0.0,
+    "ust95": 0.1287
+   },
+   "soruya_uygun": {
+    "dogru": 2,
+    "toplam": 73,
+    "oran": 0.0274,
+    "alt95": 0.0,
+    "ust95": 0.0714
+   }
+  }
+ },
+ "kirilim": {
+  "cevap": {
+   "olcum": {
+    "dogru": 0,
+    "toplam": 20,
+    "oran": 0.0,
+    "alt95": 0.0,
+    "ust95": 0.2588
+   },
+   "yakalama": {
+    "dogru": 0,
+    "toplam": 53,
+    "oran": 0.0,
+    "alt95": 0.0,
+    "ust95": 0.1682
+   }
+  }
+ },
+ "ezber": {
+  "cumle": 0,
+  "egitimle_ayni": 0,
+  "oran": null
+ },
+ "hata_sayisi": 73,
+ "hata_ornekleri": [
+  {
+   "kimlik": "cevap-urun-69:yidep.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "biçim",
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: YİDEP nedir",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-60:neden_tl_yok.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "biçim",
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: neden TL yazmıyorsun",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-65:kurul.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "biçim",
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: kurul için kaç gün var",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-59:kacak_var.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "biçim",
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: Karabük'te kaçak var mı",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-55:baska_tesis.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "biçim",
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: Kardemir metan kaçırıyor mu",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-62:durdur.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "biçim",
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: Metan gazını nasıl durdurum",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-61:zarar.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "biçim",
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: Metan gazı ne ölçüde zararlı",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-70:kurul_nedir.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "biçim",
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: İl iklim kurulunu kim kuruyor",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-68:ev_gazi.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "biçim",
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: evimizde gaz kokusu var ne yapayım",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-73:saglik_cevre.0",
+   "gorev": "cevap",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "sorunlar": [
+    "biçim",
+    "soruya uygun söz yok"
+   ],
+   "istem": "GÖREV: soruyu cevapla\nSAHA: Karabük | sayaç: yok | uydu: yok | model: düşük güvenli\nKANITLAR:\nK1 | sayaç tanığı | yok\nK2 | uydu tanığı | yok\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | IPCC yönteminin yıllık tahmin bandı | 2.700–3.380 t CH₄/yıl\nK6 | Climate TRACE modelinin yıllık tahmini | 556 t CH₄/yıl\nK7 | YSEPA yönteminin yıllık tahmini | 1.140 t CH₄/yıl\nK8 | il geneli atık miktarı (resmî belge) | yaklaşık 4.500 ton/ay\nK9 | il kurulunun kurulması için kalan süre | 19 gün\nSORU: Çocuğum çöplüğe yakın okulda, zararı olur mu",
+   "beklenen": "CEVAP: (beklenen metin yok)",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  }
+ ],
+ "sonuclar": [
+  {
+   "kimlik": "cevap-urun-69:yidep.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-60:neden_tl_yok.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-65:kurul.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-59:kacak_var.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-55:baska_tesis.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-62:durdur.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-61:zarar.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-70:kurul_nedir.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-68:ev_gazi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-73:saglik_cevre.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-38:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-34:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-42:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-37:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":20000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-39:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-41:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-40:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-35:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-43:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-24:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":10000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-29:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":12000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-27:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":18000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-36:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-19:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":15000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-12:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-71:fiyat_tanim.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-13:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-11:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-08:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-63:koku.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-72:kimsin.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-10:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-05:belirsiz.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-67:ates_yasak.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-04:durdur.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-56:motor_bos.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-64:fark.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-01:zarar.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-66:baska_gaz.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-02:mudahale.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-58:para.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-03:kim.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-57:kuyu_kollektor.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"depo gazı toplama ve enerji üretimi\"}"
+  },
+  {
+   "kimlik": "cevap-urun-50:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-09:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-44:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-47:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-45:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-53:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-06:acil_ilk_is.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-54:baska_tesis.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-46:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-49:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-14:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-48:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-51:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-15:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-52:konu_disi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "cevap-urun-18:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"depo gazı toplama ve enerji üretimi\"}"
+  },
+  {
+   "kimlik": "cevap-urun-28:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":50000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-25:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":30000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-32:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":100000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-17:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":40000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"depo gazı toplama ve enerji üretimi\"}"
+  },
+  {
+   "kimlik": "cevap-urun-20:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-23:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-26:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": true
+   },
+   "yanit": "BAŞLIK: Seymen: motorları ve uyduyu bir araya getirme\nÖZET: Uydu medyanı {K1} düzeyinde; motorlarda yanan gaz ise {K2}. Seçilen işlerin yatırımı {K10}, beklenen ek yakalama {K11} (varsayım).\nGEREKÇE: Kapasite faktörü {K4}; boşta kalan {K5} motor gücü darboğazın gaz toplamada olduğuna işaret ediyor.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik sağlar; net değeri piyasa fiyatıyla {K7}.\nGEREKÇE: Bütçe {K9}, seçilen işlerin tutarı {K10}; geri ödeme süresi piyasa fiyatıyla {K12} (varsayım).\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "cevap-urun-16:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-21:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":60000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-33:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-22:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-07:durum.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-31:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":35000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "cevap-urun-30:is_emri_istegi.0",
+   "sonuc": {
+    "hepsi": false,
+    "bicim": false,
+    "rakam_yok": false,
+    "k_gecerli": true,
+    "kanita_uygun": true,
+    "dogrulayici": false,
+    "soruya_uygun": false
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  }
+ ]
+}

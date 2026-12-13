@@ -35,7 +35,20 @@ Salondaki insanlar iş emri istemek yerine soru sordu ("metan zararlı mı", "ki
 .venv/bin/python egitim/dil/paketle.py ek_egitim.zip --ek
 ```
 
-Puan, cevapta niyete uygun bir sözün geçtiğini denetler; cevabın yararlı olduğunu kanıtlamaz. **Bu model henüz eğitilmedi, sonuç yok.**
+Puan, cevapta niyete uygun bir sözün geçtiğini denetler; cevabın yararlı olduğunu kanıtlamaz.
+
+**Sonuç (12.12.2026 gecesi, RTX 5060, 36,4 dk, 210 adım; kayıt `sonuclar/egitim2_ozet.json`).** 73 ürün sorusunda 52/73, eğitimde geçmeyen kalıplarla 256 soruda 128/256; iş emri yazma ilk 100 görevde 96/100 (`sonuclar/sinav2_*`). Sitede çalışan 4 bitlik dosyayla Mac'te: 48/73, 124/256, yazma 90/100 (`sonuclar/mac_v2_*`). İlk model aynı 73 soruda 0/73 aldı (`sonuclar/mac_v1_cevap_urun.json`).
+
+## Üçüncü eğitim: zayıf soru türleri
+
+İkinci model, eğitimde görmediği kalıplarda 63 türün 38'inde en az yarı yarıya yanıldı. `odak_veri.py` yeni cümle üretmez: ikinci modelin sınavına bakar, bu türlerin eğitim örneklerini bir kez daha, öteki türlerden %30'unu ve eski iki görevden 550 örneği seçer (2.667 örnek, `veri3/`). `BASLAT3.ps1` ikinci adaptörün üstüne, bitiş saatine sığacak kadar eğitir ve `birlestir.py --surum 3` ile `cikti3/teslim3` klasörüne yazar.
+
+```bash
+.venv/bin/python egitim/dil/odak_veri.py                     # veri3/ (ikinci modelin sınavına göre)
+.venv/bin/python egitim/dil/paketle.py qwen_ucuncu_egitim.zip --uc
+```
+
+**Sonuç (13.12.2026, RTX 5060, 36,1 dk, 205 adım, seçilen kontrol noktası 82; `sonuclar/egitim3_ozet.json`).** Ekran kartında 53/73, 147/256, yazma 98/100 (`sonuclar/sinav3_*`); Mac'te 4 bitlik dosyayla 54/73, 137/256, yazma 91/100, tür 93/100 (`sonuclar/mac_v3_*`). Sitede bu sürüm çalışır. Aynı yöntemle üçüncü modelin hatalarına bakan bir tur daha hazırdır: `odak_veri.py --sinav sinav3 --hedef veri4 --oteki-pay 0.25 --eski 500` ve `BASLAT4.ps1` (öğrenme hızı 5e-05).
 
 ## Sözleşmede yazmayan etiket kararları
 

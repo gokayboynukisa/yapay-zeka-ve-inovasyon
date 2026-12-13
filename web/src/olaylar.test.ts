@@ -21,8 +21,21 @@ describe("izeEkle", () => {
       olay(1, "answer", { answer: { text: "Önce gaz toplama hattı genişletilir.", refs: [] } }),
       olay(2, "error", { message: "Orası çöp sahası değil.", kapsam_disi: true }),
     );
-    expect(s[0]).toMatchObject({ tur: "not", ayrinti: "Önce gaz toplama hattı genişletilir." });
+    expect(s[0]).toMatchObject({ tur: "not", baslik: "Modelimiz soruyu cevapladı", ayrinti: "Önce gaz toplama hattı genişletilir." });
     expect(s[1]).toMatchObject({ tur: "not", baslik: "Cevap verildi" });
+  });
+  it("kanıttan derlenen cevabı modelin yazmış gibi göstermez", () => {
+    const [s] = iz(olay(1, "answer", { answer: { text: "Kaçak 4–6 t CH₄/saat.", refs: [], kaynak: "kanit" } }));
+    expect(s).toMatchObject({ tur: "not", baslik: "Cevap kanıttan derlendi", ayrinti: "Kaçak 4–6 t CH₄/saat." });
+  });
+  it("modelin gösterilmeyen cevabını izde uyarı olarak gösterir", () => {
+    const [s] = iz(olay(1, "progress", { text: "Modelin cevabı denetimden geçmedi (yarım cümle var); kanıttan derlenen cevap gösteriliyor.", model_yaniti: "CEVAP: Gaz toplama hattı ve" }));
+    expect(s).toMatchObject({ tur: "uyari", ayrinti: "Modelin yazdığı: CEVAP: Gaz toplama hattı ve" });
+  });
+  it("modelin cevabı denetimden geçmediyse nedenini cevabın yanında gösterir", () => {
+    const not = "Modelin cevabı denetimden geçmedi (cevap soruyla ilgili görünmüyor); kanıttan derlenen cevap gösteriliyor.";
+    const [s] = iz(olay(1, "answer", { answer: { text: "Kaçak 4–6 t CH₄/saat.", refs: [], kaynak: "kanit", model_reddi: "cevap soruyla ilgili görünmüyor", model_notu: not } }));
+    expect(s).toMatchObject({ baslik: "Cevap kanıttan derlendi", ayrinti: `Kaçak 4–6 t CH₄/saat. · ${not}` });
   });
   it("başarısız aracı ve doğrulayıcı reddini gerekçesiyle gösterir", () => {
     const s = iz(

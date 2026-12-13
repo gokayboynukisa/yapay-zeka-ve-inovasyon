@@ -7,9 +7,9 @@ from __future__ import annotations
 import re
 from typing import Literal
 
-from . import istek
+from . import istek, soru
 from .araclar import VARSAYILAN_BUTCE_TL
-from .kosu import KapsamDisi, Kosu, KosuHatasi
+from .kosu import KapsamDisi, Kosu, KosuHatasi, ornek_butce_notu
 from .sayilar import hane_sec, sayilari_bul, tr_para, tr_sayi
 from .verifier import yol_coz
 
@@ -62,7 +62,9 @@ async def _zorunlu(kosu: Kosu, ad: str, **girdi) -> tuple[str, dict]:
 
 async def _yakalama(kosu: Kosu, kanit_id: str, kanit: dict) -> dict:
     butce = istek.butce_tl(kosu.istem)
-    butce = VARSAYILAN_BUTCE_TL if butce is None else butce
+    if butce is None:
+        butce = VARSAYILAN_BUTCE_TL
+        kosu.yay("progress", text=ornek_butce_notu(butce))
     ptf, kayip = await _zorunlu(kosu, "kayip_fiyatla", scenario="geri_donus_2023", price_basis="ptf")
     yekdem, _ = await _zorunlu(kosu, "kayip_fiyatla", scenario="geri_donus_2023", price_basis="yekdem")
     plan_id, plan = await _zorunlu(kosu, "mudahale_sec", budget_tl=butce, idle_case="kullanilabilir")
@@ -139,11 +141,14 @@ async def kural_kosusu(kosu: Kosu) -> None:
         raise KapsamDisi(aciklama)
     butce = istek.butce(kosu.istem)
     # Yedek olarak çalışıyorsa isteğin konuyla ilgili olduğuna dil modeli karar vermiştir.
-    if not kosu.konu_ici and istek.konu(kosu.istem, kosu.saha_id) == "disi":
-        raise KapsamDisi("İstek çöp sahası metanıyla ilgili görünmüyor; iş emri yazılmadı.")
+    if not (kosu.konu_ici or soru.konu_ici(kosu)) and istek.konu(kosu.istem, kosu.saha_id) == "disi":
+        raise KapsamDisi("Bu istek çöp sahası metanıyla ilgili görünmüyor; iş emri yazılmadı. Seçili saha hakkında soru sorabilir "
+                         "(örneğin “Ne kadar metan kaçıyor?”) ya da bütçenizle iş emri isteyebilirsiniz.")
     yok_sayilan = [s.gorunum for s in sayilari_bul(kosu.istem) if not s.yil and not (butce and butce.bas < s.konum <= butce.son)]
     if yok_sayilan:
         kosu.yay("progress", text=f"İstemdeki {', '.join(yok_sayilan)} kaynak sayılmaz; rakamlar yalnızca araçlardan alınır.")
     kanit_id, kanit = await _zorunlu(kosu, "saha_kaniti")
     dal = _yakalama if kanit["work_order_type"] == "yakalama" else _olcum
-    await _zorunlu(kosu, "is_emri_gonder", **await dal(kosu, kanit_id, kanit))
+    taslak = await dal(kosu, kanit_id, kanit)
+    soru.ek_cevap(kosu)  # istekte tanınan bir soru varsa cevabı da yayılır
+    await _zorunlu(kosu, "is_emri_gonder", **taslak)

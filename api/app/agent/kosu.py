@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import secrets
 import time
 from collections import OrderedDict
@@ -14,6 +15,7 @@ from pydantic import ValidationError
 
 from ..contracts import AgentEvent, Claim, Num, PlanItem, VerifyIssue, VerifyResult, WorkOrder
 from .araclar import ARACLAR, AracHatasi, IsEmriGonder, calistir
+from .sayilar import tr_para
 from .verifier import TASLAK, verify, yol_coz
 
 log = logging.getLogger(__name__)
@@ -49,6 +51,8 @@ class Kosu:
         self.oncelikli = False  # sunum anahtarıyla başlatıldı: model meşgulse sıraya girer, ziyaretçi gibi hazır metne düşmez
         self.once_hazir = False  # kanıtın hazır metni varsa modele yeniden yazdırma (scripts/metin_yazdir.py)
         self.hazir_nedeni = ""  # canlı yazım neden kullanılamadı
+        self.niyet: Any = None  # soru.Niyet: istek soru mu, eylem mi (soru.py)
+        self.cevap: dict | None = None  # yayılan soru cevabı
         self.bitti = False
         self._cagri = 0
         self._basla = time.monotonic()
@@ -78,6 +82,8 @@ class Kosu:
     async def arac(self, ad: str, ham_girdi: Any) -> tuple[str, dict, bool]:
         """Aracı çalıştırır. (kaynak_id, çıktı, başarılı mı) döner; hatalar da çıktıdır."""
         self._cagri += 1
+        while f"t{self._cagri}" in self.ciktilar:  # kayıttan oynatılan koşunun kimlikleri ezilmesin
+            self._cagri += 1
         kimlik = f"t{self._cagri}"
         self.yay("tool_call", tool_call_id=kimlik, name=ad, input=ham_girdi)
         basla = time.monotonic()
@@ -137,6 +143,25 @@ def _son(ciktilar: dict[str, dict], alan: str) -> dict | None:
     return next((c for c in reversed(ciktilar.values()) if alan in c), None)
 
 
+ORNEK_BUTCE_UYARISI = ("Örnek bütçe: istemde bütçe yazmıyordu; plan örnek olarak seçilen bütçeyle kuruldu. Kendi bütçenizi yazarsanız "
+                       "plan ona göre kurulur.")
+
+
+def ornek_butce_notu(butce: float) -> str:
+    """İstekte bütçe yokken koşu satırında gösterilen açıklama: bütçe uydurulmuş gibi görünmesin."""
+    return (f"İstekte bütçe yok; plan örnek olarak {tr_para(butce)} bütçeyle kuruluyor ve iş emrinde “örnek bütçe” diye yazılıyor. "
+            "Kendi bütçenizi yazarsanız plan ona göre kurulur.")
+
+
+def _ornek_butce(iddia: Claim, plan_id: str | None) -> Claim:
+    """Varsayılan bütçeye dayanan cümlede bütçe "örnek bütçe" diye yazılır ("25 milyon TL örnek bütçeyle seçilen plan ...")."""
+    if plan_id is None or "örnek" in iddia.text.lower() or not any(
+            r.tool_call_id == plan_id and r.json_path.startswith("butce") for r in iddia.refs):
+        return iddia
+    metin = re.sub(r"\b([Bb])ütçe", lambda m: f"{'Ö' if m[1] == 'B' else 'ö'}rnek bütçe", iddia.text, count=1)
+    return iddia.model_copy(update={"text": metin})
+
+
 def _guven(tip: str, ozet: Claim, plan: dict | None, ciktilar: dict[str, dict]) -> str:
     """Özetin ve planın dayandığı en zayıf rakam kadar güven; ölçüm iş emrinde her zaman düşük."""
     if tip == "olcum":
@@ -164,7 +189,7 @@ def is_emri_kur(saha_id: str, girdi: IsEmriGonder, ciktilar: dict[str, dict]) ->
         uyarilar.append("Müdahale maliyetleri ve etkileri varsayımdır; siparişten önce teklif ve pilot ölçüm gerekir.")
         uyarilar += plan.get("notlar", [])
         if plan.get("butce_varsayim"):
-            uyarilar.append("İstemde bütçe yazmıyordu; tutar varsayım olarak seçildi.")
+            uyarilar.insert(0, ORNEK_BUTCE_UYARISI)
     else:
         if olcum is None:
             raise AracHatasi("Ölçüm iş emrinden önce olcum_planla çağrılmalı.")
@@ -172,9 +197,15 @@ def is_emri_kur(saha_id: str, girdi: IsEmriGonder, ciktilar: dict[str, dict]) ->
         uyarilar += ["Katalogda tüy görünmemesi sahada kaçak olmadığı anlamına gelmez.",
                      "Ölçüm tamamlanmadan yakalama açığı ve TL değeri hesaplanmaz."]
     ozet = Claim.model_validate(girdi.ozet.model_dump())
+    gerekce = [Claim.model_validate(g.model_dump()) for g in girdi.gerekce]
+    baslik = girdi.baslik
+    if girdi.tip == "yakalama" and plan.get("butce_varsayim"):
+        plan_id = next((k for k, c in reversed(ciktilar.items()) if "items" in c), None)
+        ozet, gerekce = _ornek_butce(ozet, plan_id), [_ornek_butce(g, plan_id) for g in gerekce]
+        baslik = baslik if "örnek bütçe" in baslik.lower() else f"{baslik} (örnek bütçe)"
     return WorkOrder(
-        tip=girdi.tip, saha_id=saha_id, saha=kanit["saha"], baslik=girdi.baslik, ozet=ozet,
-        gerekce=[Claim.model_validate(g.model_dump()) for g in girdi.gerekce],
+        tip=girdi.tip, saha_id=saha_id, saha=kanit["saha"], baslik=baslik, ozet=ozet,
+        gerekce=gerekce,
         kalemler=kalemler, toplamlar=toplamlar, olcum_adimlari=adimlar, uyarilar=uyarilar,
         guven=_guven(girdi.tip, ozet, plan, ciktilar), durum=TASLAK, tarih=date.today().strftime("%d.%m.%Y"))
 

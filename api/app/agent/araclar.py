@@ -141,8 +141,12 @@ def mudahale_sec(saha_id: str, girdi: MudahaleSec, istem: str) -> dict:
     plan = optimize.optimize(talep)
     butce = Num(id="girdi.butce", value=girdi.budget_tl, unit="TL", confidence="yuksek",
                 source="İstemdeki bütçe" if istenen is not None else "Varsayım: istemde bütçe yok")
-    return {**plan.model_dump(), "notlar": optimize.plan_notlari(talep) if plan.items else [],
-            "butce": butce.model_dump(), "butce_varsayim": istenen is None}
+    sonuc = {**plan.model_dump(), "notlar": optimize.plan_notlari(talep) if plan.items else [],
+             "butce": butce.model_dump(), "butce_varsayim": istenen is None}
+    if istenen is None and "budget_tl" in sonuc.get("totals", {}):
+        # Toplamlar tablosunda varsayılan bütçe "kullanıcının girdiği bütçe" diye görünmesin.
+        sonuc["totals"]["budget_tl"]["source"] = "Örnek bütçe: istemde bütçe yazmıyordu (varsayım)"
+    return sonuc
 
 
 _KOORDINAT_ADIMI = "Saha koordinatını işletmeciyle doğrulayın; ölçüm doğru alanda yapılsın."

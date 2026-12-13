@@ -74,7 +74,7 @@ Bu yüzden sistem Karabük için TL açığı **yazmaz**. Onun yerine neyin, nas
 |---|---|---|---|
 | **TüyÖlçer** [`api/tuyolcer`](api/tuyolcer) | Görüntü işleme + **makine öğrenmesi** (kalibre regresyon) | Uydunun metan rasterinden tüyün debisini açık kodla, bantla yeniden hesaplar | Derin öğrenme değildir. Bağımsız ölçüm de değildir: Carbon Mapper'ın rasterini ve rüzgâr verisini kullanır. Uydu tanığı sağlayıcının değeridir; TüyÖlçer onu sınar |
 | **Tüy ağı** [`egitim/goruntu`](egitim/goruntu) | **Derin öğrenme**: ImageNet ön eğitimli ResNet-18 U-Net, **kendi ince ayarımız** (Apple M4) | Uydu görüntüsünde tüyün sınırını bulur; TüyÖlçer'e ikinci görüş verir | Ana ölçüm değildir: Türkiye sınavında ortanca sapması eşik yönteminden yüksek kaldı (%8,4 / %6,2), ama tüyü bulamadığı görüntü yok (0 / 2) |
-| **SifirKacak-4B** [`egitim/dil`](egitim/dil) | **Büyük dil modeli**: Qwen3-4B, **kendi ince ayarımız** (QLoRA, RTX 5060 dizüstü, 79 dakika) | Kanıta göre Türkçe iş emrini yazar; konusu açık olmayan isteği yorumlar. İnternetsiz, dizüstünde çalışır | Rakam yazmaz: yerine yer tutucu koyar, değeri kod doldurur. İş emri tipi, bütçe ve tablolar sunucuda kilitlidir |
+| **SifirKacak-4B** [`egitim/dil`](egitim/dil) | **Büyük dil modeli**: Qwen3-4B, **kendi ince ayarımız** (QLoRA, RTX 5060 dizüstü; üç tur: 79 + 36 + 36 dakika) | Kanıta göre Türkçe iş emrini yazar; soruya kısa cevap verir (ikinci ve üçüncü tur); konusu açık olmayan isteği yorumlar. İnternetsiz, dizüstünde çalışır | Rakam yazmaz: yerine yer tutucu koyar, değeri kod doldurur. İş emri tipi, bütçe ve tablolar sunucuda kilitlidir. Cevabını kod denetler; geçmezse kanıttan derlenen cevap gösterilir |
 | **Yedek model** [`canli.py`](api/app/agent/canli.py) | Claude API + araç kullanımı | Yerel model yazamazsa aynı araçlarla iş emrini yazar | Aynı doğrulayıcıya tabidir |
 | **Doğrulayıcı** [`verifier.py`](api/app/agent/verifier.py) | Kural tabanlı kod, YZ değil | İş emrindeki her rakamı bir araç çıktısına bağlar; bağlanmayanı reddeder | Yorumu değil, yalnızca rakamları denetler |
 | **BelgeBul** [`belgebul.py`](api/app/belgebul.py) | Klasik bilgi erişimi (BM25), öğrenen model değil | Resmî Türkçe belgelerde sayfa numarasıyla pasaj bulur | Belge özetlemez, yorumlamaz |
@@ -103,6 +103,17 @@ Dil modeli kaynaksız bir rakam yazarsa doğrulayıcı iş emrini geri çevirir.
 
 Yazma barajını (%90) geçti, tür barajını (%95) geçemedi. Bu yüzden iş emrinin türünü model değil, konuşan tanık sayısına bakan kod belirler. Konusu açık isteği kod okur ([`istek.py`](api/app/agent/istek.py)); konusu belirsiz istekte kararı model verir.
 
+**Soruya cevap: ikinci ve üçüncü tur (13.12.2026).** Salondaki insanlar iş emri değil soru sordu ("metan nedir", "ne kadar kaçıyor"); ilk model buna hiç cevap veremiyordu. İkinci tur 63 soru türünden 3.000 soru-cevap örneğiyle ilk modelin üstüne eğitildi (36 dk); üçüncü tur, ikinci modelin sınavda yanıldığı 38 türün örneklerini bir kez daha gösterdi (36 dk, [`odak_veri.py`](egitim/dil/odak_veri.py)). Örnekler elle yazılmış kalıplardan kodla kuruldu; sınav cümleleri eğitime girmez. Sınavlar, sitede çalışan 4 bitlik dosyayla Mac'te:
+
+| Mac'te, aynı sorular ve aynı puanlama | 1. model | 2. model | **3. model (sitede)** |
+|---|---|---|---|
+| 73 ürün sorusu: cevap soruya uygun ve kanıtla çelişmiyor | 0/73 | 48/73 | **54/73** |
+| Eğitimde hiç geçmeyen kalıplarla 256 soru | – | 124/256 | **137/256** |
+| İş emri yazma, ilk 100 görev | 97/100 | 90/100 | 91/100 |
+| İsteğin türü, ilk 100 istek | 68/100 | 91/100 | 93/100 |
+
+Ham sonuçlar: [`sonuclar/mac_v*`](egitim/dil/sonuclar); eğitimlerin kayıtları: `egitim1_ozet.json`, `egitim2_ozet.json`, `egitim3_ozet.json`; ekran kartındaki sınavlar (4 bitlik yükleme, Mac'tekinden biraz yüksek): `sinav2_*`, `sinav3_*` (3. model: 53/73, 147/256, yazma 98/100). Puan, cevapta soru türüne uygun bir sözün geçtiğini ve kanıtla çelişmediğini ölçer; cevabın yararlı olduğunu kanıtlamaz. Sınavları ekip hazırladı. Bu yüzden üründe modelin cevabını kod denetler: yasak ad, yanlış konu ya da kanıtla çelişki varsa kanıttan derlenen cevap gösterilir ve ekranda hangisinin gösterildiği yazar.
+
 Ürünün içinde, gerçek araçlarla uçtan uca:
 
 | İstek kümesi | Yazdığı iş emri, ilk denemede kabul | Konu dışını geri çevirme | Süre (Apple M4) |
@@ -111,7 +122,7 @@ Yazma barajını (%90) geçti, tür barajını (%95) geçemedi. Bu yüzden iş e
 | Salondaki insanlardan toplanan 13 cümle ([ayrıntı](egitim/dil/sonuclar/sinav_salon.md)) | 6/6 | 6/6 | ortanca 8 sn |
 | Claude'un da girdiği 20 istem | 15/15 | 4/4 | 8–9 sn |
 
-**Model sitede nasıl çalışıyor?** Sunucuda ekran kartı yok; model bir Apple M4'te çalışır ve siteye SSH tüneliyle bağlanır ([ayrıntı](deploy/llm/README.md)). Bağlıyken metni o anda yazar. Bağlı değilse ya da meşgulse, aynı kanıta daha önce yazdığı metin kullanılır ([`metin_yazdir.py`](scripts/metin_yazdir.py)): kanıtı araçlar yeniden hesaplar, rakamları kod yerleştirir, doğrulayıcı yeniden denetler. Arayüz hangisi olduğunu her koşuda yazar. Yukarıdaki süreler canlı yazma süreleridir.
+**Model sitede nasıl çalışıyor?** Sitede üçüncü sürüm çalışır (SifirKacak-4B-v3). Sunucuda ekran kartı yok; model bir Apple M4'te çalışır ve siteye SSH tüneliyle bağlanır ([ayrıntı](deploy/llm/README.md)). Bağlıyken metni o anda yazar. Bağlı değilse ya da meşgulse, aynı kanıta daha önce yazdığı metin kullanılır ([`metin_yazdir.py`](scripts/metin_yazdir.py)): kanıtı araçlar yeniden hesaplar, rakamları kod yerleştirir, doğrulayıcı yeniden denetler. Arayüz hangisi olduğunu her koşuda yazar. Yukarıdaki süreler canlı yazma süreleridir.
 
 Beş istekte bütçe hiçbir işe yetmedi; yazacak plan olmadığı için durumu kural planı açıklar. Salondaki bir belirsiz cümleyi ("ne yapmam gerektiğini sorarım") kod yanlışlıkla geri çevirdi. Bu kümelerdeki konu dışı isteklerin hepsini modele sorulmadan kod geri çevirir; o sütun modelin değil ürünün başarısıdır. Kümeler küçüktür; 40 isteğin yarısını bir yapay zekâ asistanı yazdı ve konu dışı kuralı bu kümelere bakılarak düzeltildi, yani sayılar bağımsız bir sınav sonucu değildir.
 

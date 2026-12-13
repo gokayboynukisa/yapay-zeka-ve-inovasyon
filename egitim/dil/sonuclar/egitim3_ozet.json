@@ -1,0 +1,51 @@
+{
+  "en_iyi_dogrulama_kaybi": 1.4519033432006836,
+  "kontrol_noktalari": [
+    {
+      "nokta": "checkpoint-82",
+      "yonlendir": 0.9,
+      "yaz": 1.0,
+      "cevap": 0.6,
+      "dogrulama_kaybi": 1.4519,
+      "ezber": 0.8664,
+      "secildi": true
+    },
+    {
+      "nokta": "checkpoint-164",
+      "yonlendir": 0.9,
+      "yaz": 0.9667,
+      "cevap": 0.5,
+      "dogrulama_kaybi": 1.4874,
+      "ezber": 0.9252
+    },
+    {
+      "nokta": "checkpoint-205",
+      "yonlendir": 0.9,
+      "yaz": 0.9667,
+      "cevap": 0.5333,
+      "dogrulama_kaybi": 1.5064,
+      "ezber": 0.9302
+    }
+  ],
+  "adim": 205,
+  "bu_oturum_dakika": 36.1,
+  "egitim_ornegi": 2667,
+  "dogrulama_ornegi": 200,
+  "yigin": "4x4",
+  "cihaz": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "ogrenme_hizi": 0.0001,
+  "isinma_orani": 0.05,
+  "agirlik_sonumu": 0.01,
+  "etkin_yigin": 16,
+  "en_cok_tur": 2,
+  "turda_olcum": 4,
+  "sabir": 3,
+  "tohum": 2053,
+  "taban": "Qwen/Qwen3-4B",
+  "veri_sha256": "5c0c26bdf1e0aa63a6903d1a8f488f597fd5288759bbde5ebbc666a45305f9ab",
+  "baslangic_adaptoru_sha256": "3c7cd312d68c82f0c2c6c37812dffa1d9f3fbaca00ee76893331f41487767d93",
+  "tepe_vram_gb": 5.23
+}

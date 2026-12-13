@@ -105,7 +105,8 @@ Bir koşuda iki çağrı vardır: yönlendirme (yaklaşık 80 belirteç okur, 40
 |---|---|---|
 | `LLM_URL` | boş: yerel model kullanılmaz | Sunucu adresi, ör. `http://127.0.0.1:8080/v1`; compose bunu `http://llm:8080/v1` yapar |
 | `LLM_SOKET` | boş | Adres yerine unix soketi; `compose.tunel.yml` verir |
-| `CEVAP_GOREVI` | `0` | `1` ise model, iş emrinden önce sorunun kendisini de cevaplar (Görev 3). Yalnızca bu görevle eğitilmiş modelde açılır |
+| `CEVAP_GOREVI` | `0` | `1` ise soruyu önce kendi modelimiz cevaplar (Görev 3): iş emri istenmeyen soruda tek cevap, iş emri isteğindeki soruda iş emrinden önce. Kod cevabı denetler (`app/agent/cevap_denetimi.py`); geçmezse, model bağlı değilse ya da süresinde yanıt vermezse kodun kanıttan derlediği cevap gösterilir ve ekranda nedeni yazar. `0` iken soruları her zaman kod cevaplar. Yalnızca bu görevle eğitilmiş modelde (SifirKacak-4B-v2) açılır; sunucuda `.env` dosyasına `CEVAP_GOREVI=1` yazılır |
+| `LLM_CEVAP_S` | `25` | Soru cevabı için süre sınırı (saniye); aşılırsa kodun cevabı gösterilir |
 | `YEREL_TIMEOUT_S` | `75` | Yerel koşunun toplam süresi (saniye): yönlendirme, araçlar, en çok iki taslak |
 | `LLM_MODEL` | `SifirKacak-4B` | `--alias` ile aynı ad |
 | `LLM_GRAMER` | `1` | Yanıt biçimini GBNF ile zorlar. llama.cpp dışındaki sunucuda `0` |

@@ -274,6 +274,12 @@ textarea, .anahtar input { width: 100%; padding: 0.7rem 0.8rem; background: #fff
 .soru-cevabi h3 { margin: 0 0 0.3rem; font: 600 1.15rem var(--dar); color: var(--murekkep-2); }
 .soru-cevabi p { max-width: 42rem; font-size: 1.1rem; }
 .kagit-bos .soru-cevabi { margin: 0; color: var(--murekkep); }
+.soru-cevabi .soru-cevabi-notu { margin-top: 0.5rem; font-size: 0.9rem; color: var(--murekkep-2); }
+.soru-cevabi .soru-cevabi-yonlendirme { margin-top: 0.5rem; font-size: 1rem; }
+.soru-cevabi .kaynak-model { font-weight: 600; }
+.soru-cevabi .model-notu { margin-top: 0.25rem; font-style: italic; }
+.kagit-cevap .soru-cevabi { margin: 0; border: 0; padding: 0; }
+.kagit-cevap .cevap-notu { margin-top: 1rem; padding-top: 0.7rem; border-top: 1px solid var(--cizgi); font-size: 0.95rem; color: var(--murekkep-2); }
 .kagit-bos { display: grid; place-items: center; min-height: 26rem; background: none; border: 3px dashed var(--murekkep-2); box-shadow: none; color: var(--murekkep-2); font-size: 1.1rem; }
 .kagit-ust { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-bottom: 1rem; border-bottom: 3px double var(--murekkep); }
 .kagit-tur { font-weight: 600; color: var(--murekkep-2); }

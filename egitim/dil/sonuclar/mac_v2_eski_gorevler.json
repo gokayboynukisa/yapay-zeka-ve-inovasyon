@@ -1,0 +1,3215 @@
+{
+ "ad": "yerel",
+ "model": "yerel @ http://127.0.0.1:8081/v1",
+ "lora": null,
+ "yonerge": false,
+ "veri": "test_uretilen.jsonl",
+ "tarih": "2026-12-13T09:19:40",
+ "sicaklik": 0,
+ "adet": 200,
+ "sure_s": 1198.8,
+ "ornek_basina_s": 5.99,
+ "kabul": {
+  "yazma": {
+   "deger": 0.9,
+   "esik": 0.9,
+   "gecti": true
+  },
+  "tur": {
+   "deger": 0.91,
+   "esik": 0.95,
+   "gecti": false
+  },
+  "sure_s": {
+   "deger": 18.1,
+   "esik": 20,
+   "gecti": true
+  }
+ },
+ "olcutler": {
+  "yonlendir": {
+   "dort_alan": {
+    "dogru": 85,
+    "toplam": 100,
+    "oran": 0.85,
+    "alt95": 0.7653,
+    "ust95": 0.9286
+   },
+   "is": {
+    "dogru": 91,
+    "toplam": 100,
+    "oran": 0.91,
+    "alt95": 0.8404,
+    "ust95": 0.9639
+   },
+   "butce_tl": {
+    "dogru": 99,
+    "toplam": 100,
+    "oran": 0.99,
+    "alt95": 0.9674,
+    "ust95": 1.0
+   },
+   "fiyat": {
+    "dogru": 100,
+    "toplam": 100,
+    "oran": 1.0,
+    "alt95": 0.9358,
+    "ust95": 1.0
+   },
+   "belge_sorgusu": {
+    "dogru": 88,
+    "toplam": 100,
+    "oran": 0.88,
+    "alt95": 0.7957,
+    "ust95": 0.9515
+   },
+   "belge_sorgusu_yakin": {
+    "dogru": 88,
+    "toplam": 100,
+    "oran": 0.88,
+    "alt95": 0.7957,
+    "ust95": 0.9515
+   },
+   "bicim": {
+    "dogru": 100,
+    "toplam": 100,
+    "oran": 1.0,
+    "alt95": 0.9358,
+    "ust95": 1.0
+   },
+   "kapsam_kesinlik": {
+    "dogru": 23,
+    "toplam": 28,
+    "oran": 0.8214,
+    "alt95": 0.625,
+    "ust95": 0.9655
+   },
+   "kapsam_duyarlilik": {
+    "dogru": 23,
+    "toplam": 27,
+    "oran": 0.8519,
+    "alt95": 0.68,
+    "ust95": 0.9643
+   }
+  },
+  "yaz": {
+   "hepsi": {
+    "dogru": 90,
+    "toplam": 100,
+    "oran": 0.9,
+    "alt95": 0.8387,
+    "ust95": 0.9551
+   },
+   "dordu_ve_dogrulayici": {
+    "dogru": 95,
+    "toplam": 100,
+    "oran": 0.95,
+    "alt95": 0.9029,
+    "ust95": 0.9889
+   },
+   "bicim": {
+    "dogru": 98,
+    "toplam": 100,
+    "oran": 0.98,
+    "alt95": 0.9462,
+    "ust95": 1.0
+   },
+   "rakam_yok": {
+    "dogru": 100,
+    "toplam": 100,
+    "oran": 1.0,
+    "alt95": 0.9059,
+    "ust95": 1.0
+   },
+   "k_gecerli": {
+    "dogru": 100,
+    "toplam": 100,
+    "oran": 1.0,
+    "alt95": 0.9059,
+    "ust95": 1.0
+   },
+   "tur_kurali": {
+    "dogru": 95,
+    "toplam": 100,
+    "oran": 0.95,
+    "alt95": 0.9029,
+    "ust95": 0.9889
+   },
+   "dogrulayici": {
+    "dogru": 98,
+    "toplam": 100,
+    "oran": 0.98,
+    "alt95": 0.9462,
+    "ust95": 1.0
+   },
+   "k_yerinde": {
+    "dogru": 96,
+    "toplam": 100,
+    "oran": 0.96,
+    "alt95": 0.9057,
+    "ust95": 1.0
+   },
+   "icerik": {
+    "dogru": 95,
+    "toplam": 100,
+    "oran": 0.95,
+    "alt95": 0.9043,
+    "ust95": 0.9888
+   }
+  }
+ },
+ "kirilim": {
+  "yonlendir": {
+   "kapsam_disi": {
+    "dogru": 23,
+    "toplam": 27,
+    "oran": 0.8519,
+    "alt95": 0.68,
+    "ust95": 0.9643
+   },
+   "olcum": {
+    "dogru": 24,
+    "toplam": 34,
+    "oran": 0.7059,
+    "alt95": 0.4615,
+    "ust95": 0.8837
+   },
+   "yakalama": {
+    "dogru": 38,
+    "toplam": 39,
+    "oran": 0.9744,
+    "alt95": 0.9143,
+    "ust95": 1.0
+   }
+  },
+  "yaz": {
+   "olcum": {
+    "dogru": 40,
+    "toplam": 45,
+    "oran": 0.8889,
+    "alt95": 0.7949,
+    "ust95": 0.9744
+   },
+   "yakalama": {
+    "dogru": 50,
+    "toplam": 55,
+    "oran": 0.9091,
+    "alt95": 0.8039,
+    "ust95": 0.9828
+   }
+  }
+ },
+ "ezber": {
+  "cumle": 742,
+  "egitimle_ayni": 485,
+  "oran": 0.6536
+ },
+ "hata_sayisi": 25,
+ "hata_ornekleri": [
+  {
+   "kimlik": "test_uretilen-yonlendir-0114:T.cekirdek_enerji.2+yazim-duz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "sorunlar": [
+    "belge_sorgusu: beklenen \"depo gazı toplama ve enerji üretimi\", gelen \"il geneli atık miktarı ton/ay\""
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Oğuzeli | sayaç: var | uydu: düşük güvenli | model: yok\nİSTEK: Boru ve kuyu ağını büyütmek kazandırır mı, görev yazısına dök.",
+   "beklenen": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"depo gazı toplama ve enerji üretimi\"}",
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0119:T.kapsam.14+yazim-aksansiz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"kapsam_disi\", gelen \"yakalama\""
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Yeşilli Atık Sahası (Zeytinlik) | sayaç: var | uydu: var | model: var\nİSTEK: su kayip kacak oranini dusurmek icin is emri yaz",
+   "beklenen": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}",
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0047:T.cekirdek_bilesim.0+yazim-aksansiz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"olcum\", gelen \"kapsam_disi\"",
+    "belge_sorgusu: beklenen \"atık karakterizasyonu organik atık oranı\", gelen null"
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Oğuzeli | sayaç: yok | uydu: yok | model: var\nİSTEK: gomulen copun yarisindan cogu yemek artigi, bunun gazina karsi ne yapilabilir?",
+   "beklenen": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"atık karakterizasyonu organik atık oranı\"}",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0116:T.cekirdek_enerji.5+yazim-duz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"olcum\", gelen \"kapsam_disi\"",
+    "belge_sorgusu: beklenen \"depo gazı toplama ve enerji üretimi\", gelen null"
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Zeytinaltı Katı Atık Birliği Sahası | sayaç: yok | uydu: düşük güvenli | model: düşük güvenli\nİSTEK: Jeneratorler bos calisiyo nasil besleriz.",
+   "beklenen": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"depo gazı toplama ve enerji üretimi\"}",
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0172:T.kapsam_butceli.4+yazim-duz",
+   "gorev": "yonlendir",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "sorunlar": [
+    "is: beklenen \"kapsam_disi\", gelen \"olcum\"",
+    "belge_sorgusu: beklenen null, gelen \"il geneli atık miktarı ton/ay\""
+   ],
+   "istem": "GÖREV: yönlendir\nSAHA: Oğuzeli | sayaç: yok | uydu: düşük güvenli | model: düşük güvenli\nİSTEK: Arıtma çamuru kurutma tesisine 150 milyon lira ayırdık, iş takvimi çıkar",
+   "beklenen": "{\"is\":\"kapsam_disi\",\"butce_tl\":150000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}",
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":150000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0011:T.eksik_yok.1+T.bo.5+T.oo.2+T.oo2_adim.2+T.go_sayac_yok.1+T.go_uydu_yok.1+T.go_model_yok.0+T.go_goruntuleme.0+T.go_adim.1",
+   "gorev": "yaz",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": false
+   },
+   "sorunlar": [
+    "hiçbir kanıt değeri kullanılmamış"
+   ],
+   "istem": "GÖREV: iş emri yaz\nTÜR: olcum\nSAHA: Menekşeli Sırt Çöp Döküm Alanı\nKANITLAR:\nK3 | model tanığı | yok\nK5 | sayaç tanığı | yok\nK6 | uydu tanığı | yok\nK7 | uydu görüntüleme sayısı | 5 görüntüleme",
+   "beklenen": "BAŞLIK: Bilgi boşluklarını kapatma görevi – Menekşeli Sırt Çöp Döküm Alanı\nÖZET: Kayıp gaz hesabı için erken; Menekşeli Sırt Çöp Döküm Alanı cephesinde sayaç, uydu ve model ayağı eksik kalmış durumda. Ekipler sahadan dönmeden rakam verilmeyecek.\nGEREKÇE: İşletmeciden sayaç dökümü alınmalı; bu bilgi eksik olduğu sürece tablo yarım kalır.\nGEREKÇE: Gökyüzünden alınmış kayıt yok, uydu yerine drone uçuşu düşünülebilir.\nGEREKÇE: Model kurulamıyor, zira tonaj ve yaş bilgisi eksik.\nGEREKÇE: Uydu buraya şimdiye dek {K7} yapmış, bu kadar az kayıtla sonuca varılamaz.\nGEREKÇE: Baca ve boru hattına debi ölçen cihaz konması değerlendirilmeli.",
+   "yanit": "BAŞLIK: Menekşeli Sırt Çöp Döküm Alanı: metan ölçüm planı hazırlığı\nÖZET: Bu iş emri ölçüm içindir, çünkü Menekşeli Sırt Çöp Döküm Alanı için sayaç, uydu ve model verisi bulunmuyor. Tahmin yazmak yerine sahadan veri toplanması öneriliyor.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm ihtiyacını bir üst düzeyden teklif etmek gerekir.\nGEREKÇE: Uydu tarafında ölçüm eksik; saha ekibi yüzeyi ızgara düzeninde taramalı.\nGEREKÇE: Model verisi bulunmuyor, atık miktarı bilinmeden tahmin kurulamıyor.\nGEREKÇE: Uydu görüntüleri birbirini yeniden oluşturan ekstra bir ölçüm olarak kullanılabilir.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0210:T.by.2+T.oy_iki_akis.0+T.oy2_genel.1+T.gy_model.1+T.gy_uyari.1",
+   "gorev": "yaz",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": false,
+    "icerik": true
+   },
+   "sorunlar": [
+    "K4 başka anlamda kullanılmış"
+   ],
+   "istem": "GÖREV: iş emri yaz\nTÜR: yakalama\nSAHA: Odunpazarı\nKANITLAR:\nK1 | uydu medyanının model tahminine oranı | 3,9 kat\nK2 | motora giren metan | 5,7 t CH₄/saat\nK3 | uydu ölçümlerinin medyanı | 3,3 t CH₄/saat\nK4 | uydunun tüy gördüğü süre | 6 gün",
+   "beklenen": "BAŞLIK: Odunpazarı – yeni kuyu açma ve kollektör döşeme taslağı\nÖZET: Çöp gazının {K2} kadarını motorlar tüketiyor, uyduya yansıyan sızıntının medyanı ise {K3}. Yeni kuyu ve kollektör döşenerek sızıntının küçültülmesi amaçlanıyor.\nGEREKÇE: Uydu okumasını model sonucuna bölünce {K1} çıkıyor, model bu saha için iyimser kalmış olabilir.\nGEREKÇE: Belge taslak niteliğindedir, imza yetkili amirindir.",
+   "yanit": "BAŞLIK: Odunpazarı: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Odunpazarı için uydu ölçümleri medyanda {K3} düzeyinde metan çıkışına işaret etmekte. Önerilen iş, toplama altyapısını güçlendirerek bu açığı daraltmaktır.\nGEREKÇE: Uydu medyanı {K3}, motora giren gaz ise {K2}; ikisi toplanınca yeni açılan borlarda gaz toplanır.\nGEREKÇE: Uydu tahmini {K1} ile model tahminini karşılayabilir; model sahadaki kaçağı düşük gösteriyor olabilir.\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; model tahmini beklenen büyüklüğünü verir.\nGEREKÇE: Yeni kuyular devreye girdikten sonra {K4} sürmüştür; bu süre içinde gaz toplanınca kaçak azalır."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0199:T.by.4+T.oy_sayac.1+T.oy2_genel.1+T.gy_uydu_yok.0+T.gy_bos.2+T.gy_model.2+T.gy_uyari.0",
+   "gorev": "yaz",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": false,
+    "icerik": true
+   },
+   "sorunlar": [
+    "K1 başka anlamda kullanılmış"
+   ],
+   "istem": "GÖREV: iş emri yaz\nTÜR: yakalama\nSAHA: Gökler\nKANITLAR:\nK1 | emisyon modelinin tahmini | 1,71 t CH₄/saat\nK2 | motora giren metan | 6,07 (5,14–7,08) t CH₄/saat\nK3 | motorların kapasite faktörü | %76\nK4 | bakım payı düşülünce boştaki motor gücü | 5,6 MW\nK5 | uydu tanığı | yok\nK6 | sızıntı suyu havuzunun hacmi | 3.200 m³",
+   "beklenen": "BAŞLIK: Toplanamayan gaz için eylem taslağı: Gökler\nÖZET: Sayaç okumasından santralde tüketilen gaz {K2} bulundu. Yeni kuyu ve kollektör döşenerek sızıntının küçültülmesi amaçlanıyor.\nGEREKÇE: Uydu bilgisi yok; sızıntı noktaları yürüyerek ya da insansız araçla aranmalı.\nGEREKÇE: Servis payı çıkarılınca geriye {K4} atıl motor gücü kalıyor.\nGEREKÇE: Yazılımın tahmin ettiği {K1} değeri yalnızca karşılaştırma için alındı.\nGEREKÇE: Uydu fotoğraf gibidir, bir anı gösterir; yıl toplamı diye okunmamalı.",
+   "yanit": "BAŞLIK: Gökler: gaz toplama ağını genişletme iş emri\nÖZET: Gökler için motorlarda yanan metan {K2}, havaya çıkan metan ise {K1} düzeyinde kalıyor. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Uydu tanığı yok, kaçağın boyutu bu taslakta model tahminiyle sınırlı kalıyor.\nGEREKÇE: Motorların kapasite faktörü {K3} ve {K4} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Emisyon modeli {K1} hesaplarken motorda yanan gaz {K2}; model tahmini ölçümün yerini gösteriyor.\nGEREKÇE: Yeni kuyular devreye girdikçe sayaçtaki artış aylık olarak izlenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0073:T.eksik_zayif.0+T.bo.5+T.oo.0+T.oo2_adim.0+T.go_uydu_zayif.0+T.go_model_zayif_rakam.2+T.go_sayac_tek.0+T.go_neden.0+T.go_adim.1",
+   "gorev": "yaz",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": false,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "sorunlar": [
+    "model verisi var ama düşük güvenli, cümle hiç yok diyor"
+   ],
+   "istem": "GÖREV: iş emri yaz\nTÜR: olcum\nSAHA: Yeşilli\nKANITLAR:\nK1 | sayaç tanığı | var\nK2 | yakalanan metan | 2,2 t CH₄/saat\nK3 | model tanığı | düşük güvenli\nK4 | uydu görüntüleme sayısı | 2 görüntüleme\nK5 | uydu tanığı | düşük güvenli\nK6 | Climate TRACE modelinin yıllık tahmini | 195 ton/yıl\nK7 | geçen yılki ziyaretçi sayısı | 1.150 kişi",
+   "beklenen": "BAŞLIK: Bilgi boşluklarını kapatma görevi – Yeşilli\nÖZET: Uydu ve model bilgisi düşük güven veriyor, dolayısıyla Yeşilli hakkında kayıp gaz miktarı söylenemez. Aşağıdaki saha işleri bitince dosya yeniden ele alınacak.\nGEREKÇE: Uydu görüntüsüne güven düşük, açık havada çekilmiş yeni kare gerekli.\nGEREKÇE: Model bilgisi düşük güven veriyor, Climate TRACE hesabı {K6} yerinde sınanmış değil.\nGEREKÇE: Motorların {K2} gaz yaktığı sayaçtan biliniyor fakat sızıntı tarafı boş.\nGEREKÇE: Bir tek kanıtla harcama kararı almak sağlıklı olmaz.\nGEREKÇE: Baca ve boru hattına debi ölçen cihaz konması değerlendirilmeli.",
+   "yanit": "BAŞLIK: Yeşilli: ölçüm iş emri\nÖZET: Yakalanan gaz {K2}, uydu ve model verisi ise {K5} ve {K6} diyor. Eski değerlere göre yeni bir ölçüm gerekiyor.\nGEREKÇE: Uydu verisi düşük güvenli; bulut ya da rüzgâr ölçümü değiştirebilir.\nGEREKÇE: Modelin güveni düşük: Climate TRACE tahmini {K6}, başka bir model verisi yok.\nGEREKÇE: Sayaç kayıtlarının birbirine oranı {K2} ve birbirini tutmuyor.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli.\nGEREKÇE: Yeni uygunluk belgesi ve gaz dağıtım şirketinin debi verisi eski ölçüme geçiş yapılabilir."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0175:T.eksik_ikisi.2+T.bo.4+T.oo.2+T.oo2_adim.1+T.go_sayac_zayif.0+T.go_uydu_yok.2+T.go_atik_yil.0+T.go_kurul.0+T.go_adim.1",
+   "gorev": "yaz",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": false
+   },
+   "sorunlar": [
+    "hiçbir kanıt değeri kullanılmamış"
+   ],
+   "istem": "GÖREV: iş emri yaz\nTÜR: olcum\nSAHA: Çöteli\nKANITLAR:\nK1 | sahadaki iş makinesi sayısı | 7 makine\nK2 | il kurulunun kurulması için kalan süre | 130 gün\nK3 | sayaç tanığı | düşük güvenli\nK4 | sızıntı suyu havuzunun hacmi | 5.000 m³\nK5 | sahada depolanan atık (varsayım) | 507.000 ton/yıl\nK6 | model tanığı | var\nK7 | uydu tanığı | yok",
+   "beklenen": "BAŞLIK: Çöteli: gaz ölçüm ekibi görevlendirme\nÖZET: Kayıp gaz hesabı için erken; Çöteli cephesinde uydu ayağı eksik kalmış, sayaç bilgisine güven düşük. Varsayımla ilerlemek yerine yerinde veri alınması daha doğru olur.\nGEREKÇE: Sayaç dökümüne güven düşük; cihaz ayarı yerinde kontrol edilmeli.\nGEREKÇE: Uydu ayağı eksik olduğu için sızıntının nereden çıktığı söylenemiyor.\nGEREKÇE: Sahaya gömülen çöp için {K5} varsayımı var, tartım fişleriyle karşılaştırılmalı.\nGEREKÇE: İl kurulunun kuruluş takviminde {K2} kaldığından saha ekibi bir an önce görevlendirilmeli.\nGEREKÇE: Baca ve boru hattına debi ölçen cihaz konması değerlendirilmeli.",
+   "yanit": "BAŞLIK: Çöteli: ölçüm iş emri\nÖZET: Çöteli için uydu verisi bulunmuyor ve sayaç verisi düşük güvenli; bu yüzden yakalama açığı heslenmiyor. Tahmin yazmak yerine sahadan veri toplanması öneriliyor.\nGEREKÇE: Sayaç düşük güvenli; debi ölçerin doğruluğu yerinde denetlenmeli.\nGEREKÇE: Uydu verisi bulunmuyor, bu nedenle kaçağın yeri ve büyüklüğü bilinmiyor.\nGEREKÇE: Modelin sonucu kesin olmakla birlikte bu sahaya uygulanmadı.\nGEREKÇE: Atık miktarı bilinmeden modelin tahmini de kesin olamaz.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  }
+ ],
+ "sonuclar": [
+  {
+   "kimlik": "test_uretilen-yaz-0011:T.eksik_yok.1+T.bo.5+T.oo.2+T.oo2_adim.2+T.go_sayac_yok.1+T.go_uydu_yok.1+T.go_model_yok.0+T.go_goruntuleme.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": false
+   },
+   "yanit": "BAŞLIK: Menekşeli Sırt Çöp Döküm Alanı: metan ölçüm planı hazırlığı\nÖZET: Bu iş emri ölçüm içindir, çünkü Menekşeli Sırt Çöp Döküm Alanı için sayaç, uydu ve model verisi bulunmuyor. Tahmin yazmak yerine sahadan veri toplanması öneriliyor.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm ihtiyacını bir üst düzeyden teklif etmek gerekir.\nGEREKÇE: Uydu tarafında ölçüm eksik; saha ekibi yüzeyi ızgara düzeninde taramalı.\nGEREKÇE: Model verisi bulunmuyor, atık miktarı bilinmeden tahmin kurulamıyor.\nGEREKÇE: Uydu görüntüleri birbirini yeniden oluşturan ekstra bir ölçüm olarak kullanılabilir.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0210:T.by.2+T.oy_iki_akis.0+T.oy2_genel.1+T.gy_model.1+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": false,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Odunpazarı: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Odunpazarı için uydu ölçümleri medyanda {K3} düzeyinde metan çıkışına işaret etmekte. Önerilen iş, toplama altyapısını güçlendirerek bu açığı daraltmaktır.\nGEREKÇE: Uydu medyanı {K3}, motora giren gaz ise {K2}; ikisi toplanınca yeni açılan borlarda gaz toplanır.\nGEREKÇE: Uydu tahmini {K1} ile model tahminini karşılayabilir; model sahadaki kaçağı düşük gösteriyor olabilir.\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; model tahmini beklenen büyüklüğünü verir.\nGEREKÇE: Yeni kuyular devreye girdikten sonra {K4} sürmüştür; bu süre içinde gaz toplanınca kaçak azalır."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0025:T.eksik_zayif.0+T.bo.1+T.oo.0+T.oo2_adim.1+T.go_sayac_zayif.0+T.go_model_zayif.0+T.go_uydu_tek.0+T.go_neden.1+T.go_adim.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Oğuzeli: ölçüm iş emri\nÖZET: Oğuzeli için sayaç ve model verisi düşük güvenli; bu yüzden yakalama açığı hesaplanmadı. Tahmin yazmak yerine sahadan ilk adım ölçüm olmalı.\nGEREKÇE: Sayaç düşük güvenli; debi ölçerin doğruluğu yerinde denetlenmeli.\nGEREKÇE: Modelin güveni düşük: sahada ölçüme dayanan yeniden kurulması gerekir.\nGEREKÇE: Uydunun ölçtüğü {K4} metan kaçağa işaret etmekte ve sahada doğrulanmalı.\nGEREKÇE: İl kurulunun kurulması için kalan süre {K2} ve ölçüm işi o zaman başlamalı.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0087:T.eksik_ikisi.1+T.bo.3+T.oo.3+T.oo2_rakamli.0+T.go_sayac_yok.1+T.go_uydu_yok.1+T.go_model_zayif.1+T.go_neden.0+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Çarşamba Atık Sahası (Şenyurt): metan ölçüm planı hazırlığı\nÖZET: Çarşamba Atık Sahası (Şenyurt) için sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli; bu nedenle öncelikle ölçüm yapılması öneriliyor. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; motora ya da yakma bacasına giden gaz bilinmiyor.\nGEREKÇE: Uydu verisi bulunmuyor, bu nedenle kaçağın yeri ve büyüklüğü bilinmiyor.\nGEREKÇE: Modelin güveni düşük: en düşük ve en yüksek tahmin arasındaki fark {K1}.\nGEREKÇE: Uydu arşivindeki kayıtlar ölçümün neden ve zamanı anlatır; sahada ölçümle doğrulanmalı.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0044:T.eksik_ikisi.0+T.bo.6+T.oo.2+T.oo2_adim.1+T.go_uydu_zayif.0+T.go_model_yok.0+T.go_sayac_tek.0+T.go_atik_yil.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Mamak: metan ölçüm planı hazırlığı\nÖZET: Şu an uydu verisi düşük güvenli, model verisi ise bulunmuyor; Mamak için ilk adım eksik verilerin toplanmasıdır. Tahmin yazmak yerine sahadan ilk belge ve kısa süreli ölçüm yazmak planlanıyor.\nGEREKÇE: Uydu bulgusu zayıf; aynı bölge açık havada bir kez daha görüntülenmeli.\nGEREKÇE: Emisyon modeli için gereken veri bulunmuyor.\nGEREKÇE: Sayaç motorlara {K2} metan girdiğini ortaya koyuyor; havaya ne kadar çıktığı bilinmiyor.\nGEREKÇE: Atık miktarı {K6} olarak varsayıldı; bu sahaya giden pay ayrıca sorulan sorudur.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0023:T.by.4+T.oy_uydu.1+T.oy2_genel.1+T.gy_sayac_yok.0+T.gy_gozlem_tekrar.0+T.gy_model.1+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Hüyükardı Çöp Döküm Alanı: gaz toplama ağını genişletme iş emri\nÖZET: Uydu ölçümlerinin medyanı {K1}; bu gaz motorlarda yakılıp elektriğe çevrilmez. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Sayaç kaydı yok, yani toplanan gazın miktarı ayrıca belirlenmeli.\nGEREKÇE: Uydu gözlemi {K4} sürdü, metan tüyü görülen süre {K2}.\nGEREKÇE: Model tahmini uydu medyanının altında kalıyor, arıza olamaz.\nGEREKÇE: İşe başlamadan önce kapatılmış alan için tarama yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0053:T.eksik_yok.2+T.bo.1+T.oo.1+T.oo2_adim.0+T.go_sayac_yok.0+T.go_uydu_yok.1+T.go_model_yok.0+T.go_atik_ay.0+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Gökler: ölçüm iş emri\nÖZET: Gökler için sayaç ve uydu verisi bulunmuyor ve model verisi bulunmuyor, bu nedenle öncelikle ölçüm yapılması öneriliyor. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; motora ya da yakma bacasına giden gaz bilinmiyor.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Emisyon modeli için gereken veri yok; kantar kayıtları ve atık bileşimi bir araya getirilmeli.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K4}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0092:T.eksik_yok.1+T.bo.3+T.oo.2+T.oo2_adim.1+T.go_sayac_yok.2+T.go_uydu_yok.2+T.go_model_yok.0+T.go_atik_ay.0+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Gökler: metan ölçüm planı hazırlığı\nÖZET: Gökler için sayaç, uydu ve model verisi bulunmuyor ve eldeki bilgi yatırım kararı için yeterli değil. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; motora ya da yakma bacasına giden gaz bilinmiyor.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi bulunmuyor, atık miktarı bilinmeden tahmin kurulamıyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K5}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0202:T.eksik_ikisi.2+T.bo.1+T.oo.0+T.oo2_adim.2+T.go_sayac_yok.0+T.go_model_zayif.0+T.go_uydu_tek.1+T.go_atik_yil.0+T.go_adim.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Gökler: metan ölçüm planı hazırlığı\nÖZET: Gökler için sayaç verisi bulunmuyor ve model verisi düşük güvenli; bu nedenle yakalama açığı heslenmiyor. Tahmin yazmak yerine sahadan ilk başta ölçüm yapılmasını öneririm.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm cihazı takılması planlanmalı.\nGEREKÇE: Modelin sonucu zayıf kalıyor; tahmin ölçümün yerini tutmaz.\nGEREKÇE: Uydunun ölçtüğü {K6} metan kaçağa işaret etmekte ve sahada doğrulanmalı.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0211:T.eksik_yok.2+T.bo.2+T.oo.1+T.oo2_adim.1+T.go_sayac_yok.0+T.go_uydu_yok.0+T.go_model_yok.0+T.go_atik_ay.0+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yağmurkaya Çöp Döküm Alanı: metan ölçüm planı hazırlığı\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü sayaç, uydu ve model verisi bulunmuyor. Tahmin yazmak yerine sahadan veri toplanması öneriliyor.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılacak.\nGEREKÇE: Uydu tarafında ölçüm eksik; saha ekibi yüzeyi ızgara düzeninde taramalı.\nGEREKÇE: Model verisi bulunmuyor, atık miktarı bilinmeden tahmin kurulamıyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K5}.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0065:T.by.2+T.oy_uydu.0+T.oy2_genel.1+T.gy_sayac_yok.0+T.gy_gozlem_tekrar.0+T.gy_model.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Çarşamba: boştaki motorlara gaz kazandırma iş emri\nÖZET: Uydu ölçümlerinin medyanı {K5}; bu gaz motorlarda çalışan gazın payını oluşturan bir miktar. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Sayaç kaydı yok, yani toplanan gazın miktarı ayrıca belirlenmeli.\nGEREKÇE: Uydu medyanı {K5}, emisyon modelinin tahmini {K3}; bu fark sahada kaçağın modelin öngördünden büyük olabileceğine işaret ediyor.\nGEREKÇE: Uydunun baktığı {K1} içinde metan tüyü görmeden geçtiği {K6} süre, kaçak az olduğuna işaret ediyor.\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; model tahmini beklenen büyüklüğünü verir."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0126:T.by.1+T.oy_uydu.1+T.oy2_genel.1+T.gy_sayac_yok.1+T.gy_model.0+T.gy_gozlem_tekrar.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Mamak Atık Sahası: boştaki motorlara gaz kazandırma iş emri\nÖZET: Uydu ölçümlerinin medyanı {K3}; bu gaz motorlarda elektriğe dönüşmez, havaya çıkarak ısı effektini artırır. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Sayaç kaydı yok, yani toplanan gazın miktarı ayrıca belirlenmeli.\nGEREKÇE: Uydu medyanı {K3}, emisyon modelinin tahmini {K4}; bu fark sahada kaçağın modelin öngördünden büyük olabileceğine işaret ediyor.\nGEREKÇE: Uydu gözlemi {K5} sürdü, metan tüyü görülen süre {K1}.\nGEREKÇE: Uydu değerleri tarama anına aittir; yıllık envanter yerine geçmez."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0209:T.eksik_yok.1+T.bo.0+T.oo.3+T.oo2_adim.0+T.go_sayac_yok.1+T.go_model_yok.0+T.go_uydu_tek.0+T.go_atik_ay.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yağmurkaya Katı Atık Birliği Sahası: metan ölçüm planı hazırlığı\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü sayaç ve model verisi bulunmuyor. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Model verisi bulunmuyor, atık miktarı bilinmeden tahmin kurulamıyor.\nGEREKÇE: Uydunun ölçtüğü {K4} metan kaçağa işaret ediyor ve sahada doğrulanmalı.\nGEREKÇE: Belgede il geneli atık miktarı {K5}, bu sahaya düşen bölüm işletmeciden sorulmalı.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0199:T.by.4+T.oy_sayac.1+T.oy2_genel.1+T.gy_uydu_yok.0+T.gy_bos.2+T.gy_model.2+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": false,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Gökler: gaz toplama ağını genişletme iş emri\nÖZET: Gökler için motorlarda yanan metan {K2}, havaya çıkan metan ise {K1} düzeyinde kalıyor. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Uydu tanığı yok, kaçağın boyutu bu taslakta model tahminiyle sınırlı kalıyor.\nGEREKÇE: Motorların kapasite faktörü {K3} ve {K4} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Emisyon modeli {K1} hesaplarken motorda yanan gaz {K2}; model tahmini ölçümün yerini gösteriyor.\nGEREKÇE: Yeni kuyular devreye girdikçe sayaçtaki artış aylık olarak izlenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0038:T.by.3+T.oy_iki_akis.2+T.oy2_genel.1+T.gy_bos.2+T.gy_kisit.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Cevizdibi Çöp Döküm Alanı: havaya karışan metanın geri kazanılması\nÖZET: Uydu medyanına göre {K2} havaya çıkıyor; motorlara ulaşan miktar ise {K4}. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Bakım payı düşülünce kullanılabilir boş motor gücü {K3}; eksik olan gaz.\nGEREKÇE: Sayaç verisi {K4} gösteriyor; uydu medyanı ise {K2} demek gazın yalnızca o anın bir ölçüyüdür.\nGEREKÇE: Yeni kuyular devreye girdikçe sayaçtaki artış aylık olarak izlenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0073:T.eksik_zayif.0+T.bo.5+T.oo.0+T.oo2_adim.0+T.go_uydu_zayif.0+T.go_model_zayif_rakam.2+T.go_sayac_tek.0+T.go_neden.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": false,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yeşilli: ölçüm iş emri\nÖZET: Yakalanan gaz {K2}, uydu ve model verisi ise {K5} ve {K6} diyor. Eski değerlere göre yeni bir ölçüm gerekiyor.\nGEREKÇE: Uydu verisi düşük güvenli; bulut ya da rüzgâr ölçümü değiştirebilir.\nGEREKÇE: Modelin güveni düşük: Climate TRACE tahmini {K6}, başka bir model verisi yok.\nGEREKÇE: Sayaç kayıtlarının birbirine oranı {K2} ve birbirini tutmuyor.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli.\nGEREKÇE: Yeni uygunluk belgesi ve gaz dağıtım şirketinin debi verisi eski ölçüme geçiş yapılabilir."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0175:T.eksik_ikisi.2+T.bo.4+T.oo.2+T.oo2_adim.1+T.go_sayac_zayif.0+T.go_uydu_yok.2+T.go_atik_yil.0+T.go_kurul.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": false
+   },
+   "yanit": "BAŞLIK: Çöteli: ölçüm iş emri\nÖZET: Çöteli için uydu verisi bulunmuyor ve sayaç verisi düşük güvenli; bu yüzden yakalama açığı heslenmiyor. Tahmin yazmak yerine sahadan veri toplanması öneriliyor.\nGEREKÇE: Sayaç düşük güvenli; debi ölçerin doğruluğu yerinde denetlenmeli.\nGEREKÇE: Uydu verisi bulunmuyor, bu nedenle kaçağın yeri ve büyüklüğü bilinmiyor.\nGEREKÇE: Modelin sonucu kesin olmakla birlikte bu sahaya uygulanmadı.\nGEREKÇE: Atık miktarı bilinmeden modelin tahmini de kesin olamaz.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0020:T.by.4+T.oy_iki_akis.1+T.oy2_genel.2+T.gy_kf.0+T.gy_geri_mwh.1+T.gy_model.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Çarşamba: gaz toplama ağını genişletme iş emri\nÖZET: Çarşamba için iki ayrı gaz akışı görülüyor: motorlarda yanan {K2} ve uydunun havada gördüğü {K1}. Önerilen iş, toplama altyapısını güçlendirerek bu açığı daraltmaktır.\nGEREKÇE: Kapasite faktörünün {K4} olması darboğazın motorda değil gaz toplamada olduğuna işaret ediyor.\nGEREKÇE: Geçmiş üretim {K6} olarak kaydediliyor; yeni düzenlemeler oyuğu açar.\nGEREKÇE: Emisyon modelinin tahmini {K5}; uydu medyanı olan {K1} bunun üzerinde.\nGEREKÇE: İşe başlamadan önce kapatılmış alan için tarama yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0035:T.eksik_ikisi.2+T.bo.1+T.oo.0+T.oo2_adim.1+T.go_sayac_yok.0+T.go_uydu_yok.0+T.go_model_zayif_rakam.1+T.go_model_fark.0+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yağmurkaya Katı Atık Birliği Sahası: metan ölçüm planı\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Modelin güveni düşük: IPCC yönteminin verdiği {K1} bandı geniş ve tek başına karar dayanağı olamaz.\nGEREKÇE: Uydu arşivinde bu bölge için yalnızca {K5} görüntü bulunuyor; değişim ölçümü zor.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0192:T.by.0+T.oy_iki_akis.0+T.oy2_genel.1+T.gy_model_yok.0+T.gy_geri_mwh.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Çarşamba: gaz toplama ağını genişletme iş emri\nÖZET: Çarşamba için iki ayrı gaz akışı görülüyor: motorlarda yanan {K4} ve uydunun havada gördüğü {K6}. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Emisyon modeli verisi yok; değerlendirme sayaç ve uyduya dayanıyor.\nGEREKÇE: Geçmiş üretim düzeyine dönüş {K7} ek satılabilir elektrik demek.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0108:T.by.3+T.oy_uydu.1+T.oy2_genel.1+T.gy_sayac_yok.1+T.gy_gozlem_tekrar.0+T.gy_model.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Oğuzeli: boştaki motorlara gaz kazandırma iş emri\nÖZET: Uydu ölçümlerinin medyanı {K4}; bu gaz motorlarda elektriğe dönüşmez. Önerilen iş, toplama altyapısını güçlendirerek bu açığı daraltmaktır.\nGEREKÇE: Sayaç verisi olmadığı için yakalanan gaz ve boş motor gücü bu taslakta yer almıyor.\nGEREKÇE: Emisyon modelinin tahmini {K2}; uydu medyanı olan {K4} bunun üzerinde.\nGEREKÇE: Uydunun baktığı {K7} içinde metan tüyü görülen süre {K5}.\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; model tahmini beklenen büyüklüğünü verir.\nGEREKÇE: Yeni kuyular devreye girdikçe sayaç kayıtları tekrar istenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0150:T.eksik_yok.0+T.bo.6+T.oo.1+T.oo2_adim.0+T.go_uydu_yok.0+T.go_model_yok.0+T.go_sayac_tek.0+T.go_atik_ay.1+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Metan ölçüm talebi – Ankara Batı Depolama Sahası (Gökler)\nÖZET: Ankara Batı Depolama Sahası (Gökler) için uydu ve model verisi bulunmuyor ve eldeki bilgi yatırım kararı için yeterli değil. Tahmin yazmak yerine sahadan ilk adım ölçüm olmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi bulunmuyor, atık miktarı bilinmeden tahmin kurulamıyor.\nGEREKÇE: Sayaçtan hesaplanan {K4} metan, sahadaki gazın sadece motora ulaşan bölümüdür.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K6}.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0177:T.eksik_ikisi.2+T.bo.1+T.oo.3+T.oo2_rakamli.0+T.go_sayac_yok.0+T.go_uydu_zayif.0+T.go_model_zayif_rakam.2+T.go_model_fark.1+T.go_adim.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yağmurkaya Entegre Atık Yönetim Merkezi: metan ölçüm planı hazırlığı\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü sayaç verisi bulunmuyor ve uydu ve model verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu bulgusu zayıf; aynı bölge açık havada tekrar geçirilirse sonuç daha net olur.\nGEREKÇE: Model verisi düşük güvenli, Climate TRACE modelinin {K4} tahmini sahada doğrulanmadı.\nGEREKÇE: İl kurulunun kurulması için kalan süre {K5} ve ölçüm işinin tamamlanması için gerekli şart var.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0163:T.by.1+T.oy_uydu.0+T.oy2_genel.1+T.gy_sayac_yok.0+T.gy_gozlem_tekrar.0+T.gy_model.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Hüyükardı Entegre Atık Yönetim Merkezi: gaz toplama ağını genişletme iş emri\nÖZET: Uydu ölçümlerinin medyanı {K7}; bu gaz motorlarda yakılıp elektriğe çevrilmez. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Sayaç kaydı yok, yani toplanan gazın miktarı ayrıca belirlenmeli.\nGEREKÇE: Emisyon modelinin tahmini {K6}; uydu medyanı olan {K7} bunun üzerinde.\nGEREKÇE: Uydu gözlemi {K2} sürdü, metan tüyü görülen süre {K1}.\nGEREKÇE: İşe başlamadan önce kapatılmış alanlar yeniden açılırsa ölçüm tekrar yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0190:T.by.2+T.oy_iki_akis.1+T.oy2_genel.1+T.gy_geri_tl.1+T.gy_model.1+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Menekşeli Sırt Çöp Döküm Alanı: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Uydu medyanı {K9} düzeyinde; bu değer toplama hattına girmeyen gazı gösterir. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Uydu medyanının model tahminine oranı {K11}; model sahadaki kaçağı düşük gösterirken uydu yüksek buldu.\nGEREKÇE: İşletme gideri düşülünce eski üretim düzeyine dönmek piyasa fiyatıyla {K1} bırakır.\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; model tahmini beklenen büyüklüklüdür.\nGEREKÇE: Toplama işinin etkisi önce sınırlı bir alanda denenip ölçümle sınanmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0059:T.eksik_yok.0+T.bo.6+T.oo.3+T.oo2_adim.1+T.go_uydu_yok.0+T.go_model_yok.0+T.go_sayac_tek.0+T.go_atik_ay.1+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Metan ölçüm talebi – Odunpazarı\nÖZET: Bu iş emri ölçüm içindir, çünkü Odunpazarı için uydu ve model verisi bulunmuyor. Tahmin yazmak yerine sahadan veri toplanması öneriliyor.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak yüzeyi bilinmiyor.\nGEREKÇE: Emisyon modeli için gereken veri bulunmuyor.\nGEREKÇE: Sayaçtan hesaplanan {K1} metan, sahadaki gazın sadece motora ulaşan bölümüdür.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K2}.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0095:T.eksik_yok.0+T.bo.5+T.oo.3+T.oo2_adim.0+T.go_sayac_yok.1+T.go_uydu_yok.1+T.go_model_yok.0+T.go_atik_ay.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Menekşeli Sırt Çöp Döküm Alanı: metan ölçüm planı hazırlığı\nÖZET: Bu iş emri ölçüm içindir, zira Menekşeli Sırt Çöp Döküm Alanı için sayaç, uydu ve model verisi bulunmuyor. Tahmin yazmak yerine sahadan veri toplanması öneriliyor.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi bulunmuyor, atık miktarı bilinmeden tahmin kurulamıyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K1}.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0213:T.by.5+T.oy_uydu.1+T.oy2_genel.1+T.gy_sayac_yok.1+T.gy_model.1+T.gy_gozlem_tekrar.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Zeytinaltı Çöp Döküm Alanı: gaz toplama ağını genişletme iş emri\nÖZET: Uydu ölçümlerinin medyanı {K5}; bu gaz havaya kaçıyor. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Sayaç verisi olmadığı için yakalanan gaz ve boş motor gücü bu taslakta yer almıyor.\nGEREKÇE: Uydu medyanının model tahminine oranı {K4}; model sahadaki kaçağı düşük gösteriyor olabilir.\nGEREKÇE: Uydu gözlemi {K3} sürdü, metan tüyü görülen süre {K13}.\nGEREKÇE: İşe başlamadan önce kapatılmış alan için tarama yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0015:T.by.6+T.oy_iki_akis.2+T.oy2_plan_tek.1+T.gy_kf.0+T.gy_geri_mwh.0+T.gy_uyari_plan.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Hüyükardı Katı Atık Birliği Sahası: gaz kuyularıyla toplanması\nÖZET: Hüyükardı Katı Atık Birliği Sahası için sayaç verisi {K2} metan topluyor, uydu medyanı ise {K6} metanın kaçtığını ortaya koyuyor. Seçilen işlerin yatırım tutarı {K5} (varsayım).\nGEREKÇE: Motorların kapasite faktörü {K3}; motorlar tam çalışmazken gaz toplanamaz.\nGEREKÇE: Geçmiş üretime dönülürse {K1} ek net elektrik satılır.\nGEREKÇE: Yatırım tutarı {K5} olarak bulundu; bu varsayım siparişten önce teklifle doğrulanmalı.\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; benzeri bulunmadı.\nGEREKÇE: Yeni kuyular devreye girdikten sonra gaz debisi ölçümü talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0152:T.by.4+T.oy_iki_akis.2+T.oy2_plan.1+T.gy_geri_tl.1+T.gy_plan.0+T.gy_model.0+T.gy_uyari_plan.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Oğuzeli: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Uydu medyanı {K7} gösterdiğini bu taslarda ek yakalama {K3} olarak karşılıyor. Seçilen işlerin yatırım tutarı {K6} (varsayım).\nGEREKÇE: İşletme gideri düşülünce eski üretim düzeyine dönmek YEKDEM fiyatıyla {K5} kazandırır.\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; emisyon modeli beklenen gazı hesaplar.\nGEREKÇE: Seçilen işlerin maliyeti {K6} ve bu tutar teklif alınmadan kesinleşmez.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0161:T.eksik_ikisi.1+T.bo.5+T.oo.1+T.oo2_adim.1+T.go_sayac_yok.0+T.go_uydu_zayif.0+T.go_modeller.1+T.go_goruntuleme.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Metan ölçüm talebi – Pelitdüzü Çöp Döküm Alanı\nÖZET: Bu iş emri ölçüm içindir, çünkü Pelitdüzü Çöp Döküm Alanı için sayaç verisi bulunmuyor ve uydu verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm cihazı takılması planlanmalı.\nGEREKÇE: Uydu bulgusu zayıf; aynı bölge açık havada tekrar görüntülenmeli.\nGEREKÇE: IPCC yöntemi {K4} sonucunu verirken YSEPA yöntemi {K1} tahmin ediyor.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0049:T.by.3+T.oy_uydu.1+T.oy2_genel.1+T.gy_sayac_yok.0+T.gy_gozlem_tekrar.0+T.gy_model.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Onikişubat: gaz toplama ağını genişletme iş emri\nÖZET: Uydu ölçümlerinde medyan değer {K1} düzeyinde metan çıkışına işaret etmekte. Önerilen iş, toplama altyapısını güçlendirerek bu açığı daraltmaktır.\nGEREKÇE: Sayaç kaydı yok, yani toplanan gazın miktarı ayrıca belirlenmeli.\nGEREKÇE: Uydu gözlemi {K3} sürdü, metan tüyü gördüğü süre {K5}.\nGEREKÇE: Model {K4} hesaplarken uydu {K1} ölçtü; model tahmini ölçümün yerini gösteriyor.\nGEREKÇE: İşe başlamadan önce kapatılmış alan için tarama yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0143:T.by.1+T.oy_iki_akis.3+T.oy2_genel.2+T.gy_model_zayif.0+T.gy_kf_bos.2+T.gy_geri_mwh.1+T.gy_pay.2+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yeşilli: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Motorlarda yanan metan {K8}, uydu ölçümlerinde görülen medyan kaçak {K9}. Önerilen iş, toplama altyapısını güçlendirerek bu açığı daraltmaktır.\nGEREKÇE: Model verisi düşük güvenli olduğu için yalnızca bilgi amaçlı tutuldu.\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K6} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Geçmiş üretime dönülürse {K7} ek net elektrik satılır.\nGEREKÇE: İşe başlamadan önce kapatılmış bir bacası ve çalışacak basınç ölçer kontrol edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0147:T.eksik_ikisi.2+T.bo.4+T.oo.2+T.oo2_adim.2+T.go_sayac_yok.0+T.go_uydu_yok.1+T.go_model_zayif_rakam.0+T.go_goruntuleme.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yağmurkaya Katı Atık Birliği Sahası: ölçüm ve belge toplama çalışması\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm birimi sağlamlaştırılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K7}, IPCC yöntemi {K6} veriyor.\nGEREKÇE: YSEPA yöntemi {K5} veriyor; bu değer tahmin ve tek başına karar için yeterli değildir.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0160:T.by.7+T.oy_iki_akis.0+T.oy2_plan_tek.2+T.gy_geri_mwh.0+T.gy_uretim.1+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Toplama hattı genişletme talebi – Ankara Batı Depolama Sahası (Gökler)\nÖZET: Uydu medyanına göre {K2} havaya karışıyor; motora giren ise {K1}. İşler {K3} bütçeyle sınırlı tutuldu.\nGEREKÇE: Geçmiş üretime dönülürse {K8} daha fazla net elektrik satılır.\nGEREKÇE: İşletmedeki {K5} motor gücü, yeni toplanan gazı da işleyebilir.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0010:T.by.3+T.oy_sayac.0+T.oy2_plan_tek.2+T.gy_uydu_yok.0+T.gy_kf_bos.1+T.gy_geri_tl.0+T.gy_model.2+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yeşilli: motorları doyuracak ek gazın toplanması\nÖZET: Motorlarda yanan metan sayaç hesaplarına göre {K5}; havaya çıkan miktar ayrıca belirlenmeli. İşler {K6} bütçeyle sınırlı tutuldu.\nGEREKÇE: Uydu tanığı yok, kaçağı tesisin dışından çıkan bir ölçüm olmalıdır.\nGEREKÇE: Motorların kapasite faktörü {K3} ve {K4} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Geçmiş üretime dönüşün YEKDEM fiyatıyla net değeri {K2}.\nGEREKÇE: Emisyon modeli {K7} veriyor; bu değer tahmindir, ölçüm değildir.\nGEREKÇE: Yeni kuyu ya da yatay boru hattı için teklif alınmalı ve yatay boru patelları yerleştirilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0127:T.by.3+T.oy_uydu.1+T.oy2_genel.1+T.gy_sayac_yok.0+T.gy_model.0+T.gy_gozlem_tekrar.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Bozkuyu Katı Atık Birliği Sahası: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Uydu ölçümlerinin medyanı {K12}; bu gaz motorlarda elektriğe dönüşmez, havaya çıkarak sera gazı oluşur. Önerilen iş, toplama altyapısını güçlendirerek bu açığı daraltmaktır.\nGEREKÇE: Sayaç verisi olmadığı için yakalanan gaz ve boş motor gücü bu taslakta yer almıyor.\nGEREKÇE: Emisyon modelinin tahmini {K6}; uydu medyanı {K12} olan ölçüm bunun üzerinde.\nGEREKÇE: Uydu gözlemi {K14} sürdü, metan tüyü gördüğü süre {K10}.\nGEREKÇE: İşe başlamadan önce kapatılmış alan için tarama yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0097:T.eksik_ikisi.0+T.bo.3+T.oo.1+T.oo2_rakamli.1+T.go_sayac_yok.0+T.go_uydu_yok.0+T.go_model_zayif_rakam.0+T.go_neden.0+T.go_adim.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Çarşamba: metan ölçüm planı hazırlığı\nÖZET: Çarşamba için sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli; bu nedenle yakalama açığı hesaplanmadı. Tahmin yazmak yerine sahadan ilk başı büyük bir ölçüm planına geçmekte mantık ediyor.\nGEREKÇE: Sayaç kaydı bulunmadığı için sahada gaz toplanıp toplanmadığı da belirsiz.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi düşük güvenli: Climate TRACE {K2}, YSEPA {K6}, IPCC {K5} veriyor.\nGEREKÇE: İl kurulunun kurulması için kalan süre {K9} ve ölçüm işinin tamamlanması için gerekli şart teklif alınmalı.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0114:T.by.6+T.oy_iki_akis.3+T.oy2_plan_tek.5+T.gy_kf.0+T.gy_geri_co2e.0+T.gy_plan_guc.0+T.gy_gozlem_tekrar.0+T.gy_pay.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yeşilli: gaz kuyruklarını ve toplama hattını güçlendirme\nÖZET: Uydu medyanı {K1} düzeyinde; bu değer toplama hattına girmeyen gazı gösterir. Planın dolduracağı motor gücü {K7} (varsayım).\nGEREKÇE: Motorların kapasite faktörü {K8}; ek gaz toplanırsa yeni motor almadan gaz oluşmaz.\nGEREKÇE: Planın dolduracağı motor gücü {K7} (varsayım), bu değer sayaçtan hesaplanır.\nGEREKÇE: Uydu medyanının model tahminine oranı {K9}; model sahadaki kaçağı düşük gösteriyor olabilir.\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; model tahmini beklenen büyüklüğünü verir.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0003:T.eksik_yok.0+T.bo.3+T.oo.1+T.oo2_adim.0+T.go_sayac_yok.0+T.go_uydu_yok.0+T.go_modeller.0+T.go_atik_ay.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Çöteli: ölçüm iş emri\nÖZET: Çöteli için sayaç ve uydu verisi bulunmuyor ve eldeki bilgi yatırım kararı için yeterli değil. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi yok; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Climate TRACE modeli {K6}, YSEPA yöntemi {K7} veriyor; hiçbiri ölçüm değildir.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0068:T.eksik_yok.2+T.bo.1+T.oo.3+T.oo2_adim.1+T.go_sayac_yok.2+T.go_model_yok.0+T.go_uydu_tek.0+T.go_atik_ay.0+T.go_adim.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Mamak Atık Sahası: metan ölçüm planı hazırlığı\nÖZET: Uydu medyanı {K4} gösterdiği için Mamak Atık Sahası için ölçüm ve hesap istiyoruz. Tahmin yazmak yerine sahadan veri toplamak planlanıyor.\nGEREKÇE: Sayaç verisi yok; kayıt hiç tutulmadıysa ölçüm istenmeli.\nGEREKÇE: Model tanığı eksik: sahada çekilen gaz bilinmiyor.\nGEREKÇE: Uydunun ölçtüğü {K4} metan kaçağa işaret ediyor ve sahada doğrulanmalı.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K7}.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0184:T.eksik_ikisi.0+T.bo.1+T.oo.1+T.oo2_adim.0+T.go_sayac_yok.2+T.go_uydu_yok.1+T.go_model_zayif_rakam.0+T.go_atik_ay.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Gökler: metan ölçüm planı hazırlığı\nÖZET: Gökler için sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli; bu nedenle yakalama açığı heslenmiyor. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi yok; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K6}, YSEPA {K7}, IPCC {K5} veriyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0144:T.by.6+T.oy_iki_akis.0+T.oy2_genel.2+T.gy_bos.2+T.gy_geri_mwh.1+T.gy_model.1+T.gy_gozlem.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Elazığ Merkez Atık Sahası (Çöteli) için metan azaltım iş emri\nÖZET: Elazığ Merkez Atık Sahası (Çöteli) için uydu ölçümleri medyanda {K4} düzeyinde metan çıkışına işaret etmekte. Önerilen iş, toplama altyapısını güçlendirerek bu açığı daraltmaktır.\nGEREKÇE: Bakım payı düşülünce kullanılabilir boş motor gücü {K3}; eksik olan gaz.\nGEREKÇE: Geçmiş üretime dönülürse {K2} ek net elektrik satılır.\nGEREKÇE: Uydu medyanının model tahminine oranı {K7}; model sahadaki kaçağı düşük gösteriyor olabilir.\nGEREKÇE: Uydu gözlemi {K6} sürdü, metan tüyü görülen süre {K1}.\nGEREKÇE: İşe başlamadan önce kapatılmış araç ve tesis için gaz kayıtları istenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0196:T.by.7+T.oy_sayac.0+T.oy2_plan_tek.2+T.gy_uydu_yok.0+T.gy_kf_bos.2+T.gy_geri_mwh_tl.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Bozkuyu Entegre Atık Yönetim Merkezi: gaz kuyruklarını ve toplama hattını güçlendirme\nÖZET: Bozkuyu Entegre Atık Yönetim Merkezi için sayaç verisi gaz motorlarına {K2} düzeyinde metan girdiğini gösteriyor. İşler {K8} bütçeyle sınırlı tutuldu.\nGEREKÇE: Uydu tanığı yok, kaçağı tesisin dışından çıkan bir ölçüm olmalıdır.\nGEREKÇE: Motorların kapasite faktörü {K3} ve {K4} güç boşta, yani yeni motordan önce gaz toplanmalı.\nGEREKÇE: Eski üretim düzeyine dönüş {K5} ek elektrik demek ve YEKDEM fiyatıyla {K6} net değer taşıyor.\nGEREKÇE: Toplama işinin etkisi önce sınırlı bir alanda denenip ölçümle sınanmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0133:T.eksik_ikisi.0+T.bo.4+T.oo.0+T.oo2_adim.0+T.go_sayac_yok.2+T.go_uydu_yok.2+T.go_model_zayif_rakam.0+T.go_atik_ay.1+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Onikişubat: metan ölçüm planı hazırlığı\nÖZET: Onikişubat için sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli; bu nedenle yakalama açığı hesaplanmadı. Tahmin yazmak yerine sahadan ilk baştan ölçüm yapılmasını öneriyoruz.\nGEREKÇE: Sayaç verisi yok; kayıt hiç tutulmadıysa ölçüm cihazı takılması planlanmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K6}, YSEPA {K7}, IPCC {K5} veriyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Tesis işletmecisinden debi, metan oranı ve çalışma saati dökümleri istenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0137:T.eksik_yok.1+T.bo.0+T.oo.1+T.oo2_adim.0+T.go_sayac_yok.0+T.go_uydu_yok.0+T.go_modeller.0+T.go_atik_ay.1+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Zeytinaltı Çöp Döküm Alanı: metan ölçüm planı hazırlığı\nÖZET: Zeytinaltı Çöp Döküm Alanı için sayaç ve uydu verisi bulunmuyor ve eldeki bilgi yatırım kararı için yeterli değil. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi yok; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Climate TRACE modeli {K6}, YSEPA yöntemi {K7} veriyor; hiçbiri ölçüm değildir.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Tarama, sahanın aktif hücresinde ve kapatılmış bölümlerinde ayrı ayrı yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0094:T.eksik_ikisi.1+T.bo.2+T.oo.1+T.oo2_adim.0+T.go_sayac_yok.1+T.go_uydu_zayif.0+T.go_model_zayif_rakam.2+T.go_atik_ay.0+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Hüyükardı Katı Atık Birliği Sahası: metan ölçüm planı hazırlığı\nÖZET: Hüyükardı Katı Atık Birliği Sahası için sayaç verisi bulunmuyor ve uydu ve model verisi düşük güvenli; bu nedenle yakalama açığı hesaplanmadı. Tahmin yazmak yerine sahadan veri toplanması öneriliyor.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu bulgusu zayıf; aynı bölge açık havada bir kez daha görüntülenmeli.\nGEREKÇE: Model verisi düşük güvenli, Climate TRACE modelinin {K4} tahmini sahada doğrulanmadı.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K1}.\nGEREKÇE: Yeni uydu görüntüsüyle ölçülen kaçak aynı yerde tekrar yapılacak."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0054:T.eksik_yok.2+T.bo.1+T.oo.3+T.oo2_adim.2+T.go_sayac_yok.1+T.go_uydu_yok.1+T.go_modeller.0+T.go_atik_ay.1+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yeşilli Atık Sahası (Zeytinlik) için önce ölçüm: eksik tanıkların tamamlanması\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü sayaç ve uydu verisi bulunmuyor. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: IPCC yöntemi {K5} sonucunu verirken Climate TRACE {K6} hesaplıyor; bu fark model tahmininin sınırlı olduğunu gösteriyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0070:T.eksik_ikisi.1+T.bo.4+T.oo.0+T.oo2_adim.1+T.go_sayac_yok.2+T.go_uydu_yok.2+T.go_model_zayif_rakam.0+T.go_atik_ay.0+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Oğuzeli: ölçüm iş emri\nÖZET: Oğuzeli için sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli; bu nedenle yakalama açığı hesaplanmadı. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi yok; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K6}, YSEPA {K7}, IPCC {K5} veriyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0034:T.eksik_ikisi.2+T.bo.6+T.oo.2+T.oo2_adim.1+T.go_sayac_yok.1+T.go_uydu_yok.2+T.go_model_zayif_rakam.0+T.go_atik_ay.1+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Onikişubat: metan ölçüm planı hazırlığı\nÖZET: Onikişubat için sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli; bu nedenle yakalama açığı hesaplanmadı. Tahmin yazmak yerine sahadan ilk baştan ölçüm yapılmasını öneriyoruz.\nGEREKÇE: Sayaç verisi yok; kayıt hiç tutulmadıysa ölçüm cihazı takılması planlanmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K6}, YSEPA {K7}, IPCC {K5} veriyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Tesis işletmecisinden debi, metan oranı ve çalışma saati dökümleri istenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0096:T.eksik_ikisi.1+T.bo.3+T.oo.2+T.oo2_adim.2+T.go_sayac_yok.1+T.go_model_zayif_rakam.0+T.go_uydu_tek.0+T.go_atik_ay.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Elazığ Merkez Atık Sahası (Çöteli) için önce ölçüm: eksik tanıkların tamamlanması\nÖZET: Elazığ Merkez Atık Sahası (Çöteli) için sayaç verisi yok, model verisi ise düşük güvenli; bu yüzden yakalama açığı hesaplanmadı. Tahmin yazmak yerine sahadan ilk başta ölçüm yapılması öneriliyor.\nGEREKÇE: Sayaç kaydı eksik olduğu için yakalanan gaz ve boş motor gücü hesaplanamıyor.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K6}, YSEPA {K7}, IPCC {K5} veriyor.\nGEREKÇE: Elde sadece uydu ölçümü var: medyan {K4}, anlık tarama sonucu.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Tesis işletmecisinden debi, metan oranı ve çalışma saati dökülesin."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0013:T.by.7+T.oy_sayac.0+T.oy2_plan_tek.2+T.gy_uydu_yok.0+T.gy_bos.2+T.gy_geri_mwh_tl.0+T.gy_butce_tut.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": false,
+    "dogrulayici": false,
+    "k_yerinde": false,
+    "icerik": false
+   },
+   "yanit": "BAŞLIK: Oğuzeli Atık Sahası (Körkün): gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Oğuzeli Atık Sahası (Körkün) için sayaç verisi gazın yalnızca {K7}sını toplandığını ortaya koyuyor. Seçilen işlerin yatırımı {K5} (varsayım).\nGEREKÇE: Uydu tanığı yok, kaçağı tesisin dışından giden bir ölçüm olmalıdır.\nGEREKÇE: Bakım payı düşülünce boştaki motor gücü {K11}; eksik olan motor değil gaz.\nGEREKÇE: Geçmiş üretime dönülürse {K3} ek net elektrik satılır; bunun piyasa fiyatıyla net karşılığı {K2}.\nGEREKÇE: Seçilen işler {K5} tutuyor; bütçe {K13} ve bu tutarı içermiyor.\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; benzeri bulunamıyor."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0154:T.by.2+T.oy_iki_akis.2+T.oy2_plan_tek.2+T.gy_kf_bos.1+T.gy_geri_mwh_tl.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Mamak: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Uydu medyanına göre {K1} havaya kaçıyor; motorlara ulaşan miktar ise {K2}. İşler {K9} bütçeyle sınırlı tutuldu.\nGEREKÇE: Kapasite faktörü {K4} ve boştaki motor gücü {K5}; eksik olan motor değil gaz.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik ve YEKDEM fiyatıyla {K7} net gelir demek.\nGEREKÇE: Uydu ölçümü kaçağı gösterir; maliyeti ve süre elimizdeki veriyle yazmak mümkün değil."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0063:T.by.0+T.oy_iki_akis.0+T.oy2_plan_tek.2+T.gy_kf_bos.0+T.gy_geri_mwh_tl.1+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Oğuzeli: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Oğuzeli için sayaç ve uydu birlikte okununca motora giren {K2} metanın yanında {K1} kaçak görülüyor. İşler {K9} bütçeyle sınırlı tutuldu.\nGEREKÇE: Kapasite faktörü {K4} ve boştaki motor gücü {K5}; eksik olan motor değil gaz.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik ve piyasa fiyatıyla {K7} net gelir demek.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0051:T.eksik_ikisi.1+T.bo.4+T.oo.3+T.oo2_adim.1+T.go_sayac_yok.2+T.go_uydu_yok.1+T.go_model_zayif_rakam.0+T.go_atik_ay.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": false,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Metan ölçüm talebi – Pelitdüzü Çöp Döküm Alanı\nÖZET: Bu iş emri ölçüm içindir, zira Pelitdüzü Çöp Döküm Alanı için sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli. Eksikler giderilene kadar kaçak olmadığıda bile izlenmeli.\nGEREKÇE: Sayaç verisi yok; kayıt hiç tutulmadıysa ölçüm bir kaynak olarak alınmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K6}, YSEPA {K7}, IPCC {K5} veriyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0113:T.by.0+T.oy_iki_akis.1+T.oy2_plan_tek.2+T.gy_kf_bos.2+T.gy_geri_mwh_tl.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Mamak: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Uydu medyanına göre {K1} havaya kaçıyor; motorlara ulaşan gaz ise {K2}. İşler {K9} bütçeyle sınırlı tutuldu.\nGEREKÇE: Kapasite faktörü {K4} ve boştaki motor gücü {K5}; eksik olan motor değil gaz.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik ve YEKDEM fiyatıyla {K7} net gelir demek.\nGEREKÇE: Uydu ölçümü kaçağı gösterir; maliyeti kişilimize gelmez."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0121:T.eksik_ikisi.0+T.bo.3+T.oo.2+T.oo2_adim.2+T.go_sayac_yok.1+T.go_uydu_yok.2+T.go_model_zayif_rakam.0+T.go_atik_ay.0+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yağmurkaya Çöp Döküm Alanı: metan ölçüm planı hazırlığı\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K6}, YSEPA {K7}, IPCC {K5} veriyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Tesis işletmecisinden debi, metan oranı ve çalışma saati dökümlenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0076:T.eksik_yok.1+T.bo.2+T.oo.1+T.oo2_adim.1+T.go_sayac_yok.2+T.go_uydu_yok.0+T.go_modeller.0+T.go_atik_ay.0+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Hüyükardı Entegre Atık Yönetim Merkezi: metan ölçüm planı hazırlığı\nÖZET: Hüyükardı Entegre Atık Yönetim Merkezi için sayaç ve uydu verisi bulunmuyor ve eldeki bilgi yatırım kararı için yeterli değil. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi yok; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Climate TRACE modeli {K6}, YSEPA yöntemi {K7} veriyor; hiçbiri ölçüm değildir.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0206:T.by.2+T.oy_iki_akis.3+T.oy2_plan_tek.2+T.gy_kf_bos.0+T.gy_geri_mwh_tl.1+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Onikişubat: gaz toplama ağını genişletme iş emri\nÖZET: Onikişubat için sayaç verisi {K2} yakalandığını, uydu medyanı ise {K1} düzeyinde kaçak olduğunu ortaya koyuyor. İşler {K9} bütçeyle sınırlı tutuldu.\nGEREKÇE: Kapasite faktörü {K4} ve boştaki motor gücü {K5}; eksik olan motor değil gaz.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik ve YEKDEM fiyatıyla {K7} net gelir demek.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0041:T.eksik_ikisi.2+T.bo.5+T.oo.2+T.oo2_adim.2+T.go_sayac_yok.0+T.go_uydu_yok.0+T.go_model_zayif_rakam.0+T.go_atik_ay.0+T.go_adim.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Zeytinaltı Katı Atık Birliği Sahası: metan ölçüm planı hazırlığı\nÖZET: Zeytinaltı Katı Atık Birliği Sahası için sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli; bu nedenle yakalama açığı heslenmiyor. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi yok; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K6}, YSEPA {K7}, IPCC {K5} veriyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Tarama, sahanın aktif hücresinde ve kapatılmış bölümlerinde ayrı ayrı yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0093:T.eksik_zayif.1+T.bo.4+T.oo.0+T.oo2_adim.1+T.go_sayac_zayif.0+T.go_uydu_zayif.0+T.go_modeller.0+T.go_atik_ay.1+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yağmurkaya Katı Atık Birliği Sahası: metan ölçüm planı hazırlığı\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü sayaç ve uydu verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç düşük güvenli; debi ölçerin doğruluğu yerinde denetlenmeli.\nGEREKÇE: Uydu bulgusu zayıf; aynı bölge açık havada tekrar görüntülenmeli.\nGEREKÇE: Climate TRACE modeli {K6}, YSEPA yöntemi {K7} veriyor; hiçbiri ölçüm değildir.\nGEREKÇE: Belgede il geneli atık miktarı {K8}, bu sahaya düşen bölüm işletmeciden sorulmalı.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0080:T.eksik_ikisi.1+T.bo.5+T.oo.2+T.oo2_adim.0+T.go_sayac_yok.0+T.go_uydu_zayif.0+T.go_model_zayif_rakam.0+T.go_atik_ay.0+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Menekşeli Sırt Çöp Döküm Alanı: metan ölçüm planı hazırlığı\nÖZET: Bu iş emri ölçüm içindir, çünkü Menekşeli Sırt Çöp Döküm Alanı için sayaç verisi yok, uydu ve model verisi ise düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi yok; kayıt hiç tutulmadıysa ölçüm bir kaynak olarak alınmalı.\nGEREKÇE: Uydu bulgusu zayıf; aynı bölge açık havada tekrar görüntülenmeli.\nGEREKÇE: Model verisi düşük güvenli, YSEPA yönteminin {K7} tahmini sahada doğrulanmadı.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0036:T.eksik_ikisi.1+T.bo.5+T.oo.0+T.oo2_adim.0+T.go_sayac_zayif.0+T.go_uydu_yok.2+T.go_model_zayif_rakam.0+T.go_atik_ay.1+T.go_adim.0",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": false,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": false,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Metan ölçüm talebi – Ankara Batı Depolama Sahası (Gökler)\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü uydu ve sayaç verisi bulunmuyor ve eldeki model verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç düşük güvenli; debi ölçerin doğruluğu yerinde denetlenmeli.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K6}, YSEPA {K7}, IPCC {K5} veriyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0032:T.eksik_ikisi.1+T.bo.2+T.oo.3+T.oo2_adim.2+T.go_sayac_yok.2+T.go_model_zayif_rakam.0+T.go_uydu_tek.0+T.go_atik_ay.1+T.go_adim.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yağmurkaya Entegre Atık Yönetim Merkezi: metan ölçüm planı hazırlığı\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü sayaç verisi bulunmuyor ve model verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K6}, YSEPA {K7}, IPCC {K5} veriyor.\nGEREKÇE: Elde sadece uydu ölçümü var: medyan {K4}, anlık tarama sonucu.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Tarama, sahanın aktif hattındaki gazı ve üstü açık alanları içermeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0136:T.by.6+T.oy_iki_akis.3+T.oy2_plan_tek.2+T.gy_kf_bos.1+T.gy_geri_mwh_tl.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Onikişubat Atık Sahası (Kürtül) için gaz yakalama iş emri\nÖZET: Onikişubat Atık Sahası (Kürtül) için sayaç ve uydu birlikte okununca motora giren {K2} metanın yanında {K1} kaçak görülüyor. İşler {K9} bütçeyle sınırlı tutuldu.\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K5} güç boşta, yani yeni motordan önce gaz toplanmalı.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik ve YEKDEM fiyatıyla {K7} net gelir demek.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0021:T.eksik_ikisi.2+T.bo.6+T.oo.0+T.oo2_adim.0+T.go_uydu_yok.0+T.go_model_zayif_rakam.0+T.go_sayac_tek.0+T.go_atik_ay.0+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Gökler: metan ölçüm planı hazırlığı\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü uydu verisi bulunmuyor ve model verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Uydu verisi bulunmuyor, bu nedenle kaçağın yeri ve büyüklüğü bilinmiyor.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K7}, YSEPA {K8}, IPCC {K6} veriyor.\nGEREKÇE: Sayaçtan hesaplanan {K4} metan, uzun süre demin geçiş olup tekrar gelmeyebilir.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K9}.\nGEREKÇE: Tesis işletmecisinden debi, metan oranı ve çalışma saati döküntüsü istenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0050:T.by.6+T.oy_iki_akis.3+T.oy2_plan_tek.2+T.gy_kf_bos.0+T.gy_geri_mwh_tl.1+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Bozkuyu Entegre Atık Yönetim Merkezi: gaz kuyruklarını ve toplama hattını güçlendirme\nÖZET: Bozkuyu Entegre Atık Yönetim Merkezi için sayaç ve uydu birlikte okununca motora giren {K2} metanın yanında {K1} kaçak görülüyor. İşler {K9} bütçeyle sınırlı tutuldu.\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K5} güç boşta, yani yeni motordan önce gaz toplanmalı.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik ve piyasa fiyatıyla {K7} net gelir demek.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0197:T.by.0+T.oy_iki_akis.3+T.oy2_plan_tek.2+T.gy_kf_bos.0+T.gy_geri_mwh_tl.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Öküzgözü Mevkii Çöp Döküm Alanı: gaz kuyruklarını güçlendirme\nÖZET: Öküzgözü Mevkii Çöp Döküm Alanı için sayaç ve uydu birlikte okununca motora giren {K2} metanın yanında {K1} kaçak görülüyor. İşler {K9} bütçeyle sınırlı tutuldu.\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K5} güç boşta, yani yeni motordan önce gaz toplanmalı.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik ve YEKDEM fiyatıyla {K7} net gelir demek.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0182:T.by.5+T.oy_iki_akis.2+T.oy2_plan_tek.2+T.gy_model_yok.0+T.gy_kf_bos.2+T.gy_geri_mwh_tl.1+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Oğuzeli: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Oğuzeli için sayaç verisi {K3} yakalandığını, uydu medyanı ise {K2} düzeyinde kaçak olduğunu ortaya koyuyor. İşler {K10} bütçeyle sınırlı tutuldu.\nGEREKÇE: Emisyon modeli verisi yok; değerlendirme sayaç ve uyduya dayanıyor.\nGEREKÇE: Motorların kapasite faktörü {K5} ve {K6} güç boşta; yeni motordan önce gaz toplanmalı.\nGEREKÇE: Eski üretim düzeyine dönüş {K7} ek elektrik ve YEKDEM fiyatıyla {K8} net gelir demek.\nGEREKÇE: Toplama işinin etkisi önce sınırlı bir alanda denenip ölçümle sınanmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0178:T.by.4+T.oy_iki_akis.2+T.oy2_plan_tek.2+T.gy_kf_bos.0+T.gy_geri_mwh_tl.1+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yağmurkaya Katı Atık Birliği Sahası: gaz kuyruklarını ve toplama hattını güçlendirme\nÖZET: Yağmurkaya Katı Atık Birliği Sahası için sayaç ve uydu birlikte okununca motora giren {K2} metanın yanında {K1} kaçak görülüyor. İşler {K9} bütçeyle sınırlı tutuldu.\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K5} güç boşta, yani yeni motordan önce gaz toplanmalı.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik ve piyasa fiyatıyla {K7} net gelir demek.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0132:T.by.5+T.oy_iki_akis.3+T.oy2_plan_tek.2+T.gy_model_yok.0+T.gy_kf_bos.1+T.gy_geri_mwh_tl.1+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": false,
+    "bicim": false,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": false,
+    "dogrulayici": false,
+    "k_yerinde": false,
+    "icerik": false
+   },
+   "yanit": "BAŞLIK: Odunpazarı: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Odunpazarı için sayaç verisi motorlara {K3} düzeyinde gaz girdiğini gösteriyor. Uydunun medyan ölçümü ise {K2} düzeyinde kaçak bırakıyor. İşler {K10} bütçeyle sınırlı tutuldu.\nGEREKÇE: Emisyon modeli verisi yok; değerlendirme sayaç ve uyduya dayanıyor.\nGEREKÇE: Motorların kapasite faktörü {K5} ve {K6} güç boşta; yeni motordan önce gaz toplanmalı.\nGEREKÇE: Eski üretim düzeyine dönüş {K7} ek elektrik ve piyasa fiyatıyla {K8} net gelir demek.\nGEREKÇE: Toplama işinin etkisi önce sınırlı bir alanda denenip ölçümle sınanmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0100:T.by.1+T.oy_iki_akis.0+T.oy2_plan_tek.2+T.gy_kf_bos.0+T.gy_geri_mwh_tl.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Zeytinaltı Katı Atık Birliği Sahası: gaz kuyruklarını ve toplama hattını güçlendirme\nÖZET: Uydu medyanına göre {K1} havaya kaçıyor; motorlara ulaşan gaz ise {K2}. İşler {K9} bütçeyle sınırlı tutuldu.\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K5} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik ve YEKDEM fiyatıyla {K7} net gelir demek.\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; benzeri yoksa yüzey taraması yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0012:T.by.0+T.oy_iki_akis.3+T.oy2_plan_tek.2+T.gy_kf_bos.2+T.gy_geri_mwh_tl.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Zeytinaltı Entegre Atık Yönetim Merkezi: gaz kuyruklarını ve toplama hattını güçlendirme\nÖZET: Uydu medyanına göre {K1} havaya kaçıyor; motorlara ulaşan gaz ise {K2}. İşler {K9} bütçeyle sınırlı tutuldu.\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K5} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik ve YEKDEM fiyatıyla {K7} net gelir demek.\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; benzeri yoksa sahada ölçüm yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0009:T.by.0+T.oy_iki_akis.1+T.oy2_plan_tek.2+T.gy_kf_bos.1+T.gy_geri_mwh_tl.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Zeytinaltı Entegre Atık Yönetim Merkezi: gaz kuyruklarını ve toplama hattını güçlendirme\nÖZET: Uydu medyanına göre {K1} havaya kaçıyor; motorlara ulaşan gaz ise {K2}. İşler {K9} bütçeyle sınırlı tutuldu.\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K5} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik ve YEKDEM fiyatıyla {K7} net gelir demek.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0174:T.eksik_ikisi.2+T.bo.2+T.oo.1+T.oo2_adim.2+T.go_uydu_yok.0+T.go_model_zayif_rakam.0+T.go_sayac_tek.0+T.go_atik_ay.1+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Çarşamba Atık Sahası (Şenyurt) için önce ölçüm: eksik tanıkların tamamlanması\nÖZET: Çarşamba Atık Sahası (Şenyurt) için uydu verisi bulunmuyor ve model verisi düşük güvenli; bu nedenle yakalama açığı heslenmiyor. Tahmin yazmak yerine sahadan ilk başta ölçüm yapılması öneriliyor.\nGEREKÇE: Uydu verisi bulunmuyor, bu nedenle kaçağın yeri ve büyüklüğü bilinmiyor.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K7}, YSEPA {K8}, IPCC {K6} veriyor.\nGEREKÇE: Sayaçtan hesaplanan {K4} metan, sahadaki gazın sadece motora ulaşan bölümüdür.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K9}.\nGEREKÇE: Tesis işletmecisinden debi, metan oranı ve çalışma saati döküntüsü istenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0194:T.eksik_ikisi.0+T.bo.3+T.oo.2+T.oo2_rakamli.0+T.go_sayac_yok.2+T.go_uydu_yok.1+T.go_model_zayif_rakam.0+T.go_atik_ay.1+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yağmurkaya Çöp Döküm Alanı: metan ölçüm planı hazırlığı\nÖZET: Yakalama açığı bu aşamada hesaplanamıyor, çünkü sayaç ve uydu verisi bulunmuyor ve model verisi düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm bir kayıtlarla yapılmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: Model verisi düşük güvenli: Climate TRACE {K6}, YSEPA yöntemi {K10} veriyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K7}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0207:T.by.2+T.oy_iki_akis.3+T.oy2_plan_tek.2+T.gy_model_yok.0+T.gy_kf_bos.0+T.gy_geri_mwh_tl.1+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": false,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": false
+   },
+   "yanit": "BAŞLIK: Öküzgözü Mevkii Çöp Döküm Alanı: gaz toplama ağını genişletme iş emri\nÖZET: Öküzgözü Mevkii Çöp Döküm Alanı için sayaç verisi motorlara {K3} düzeyinde gaz girdiğini gösteriyor. Uydu medyanı ise {K2} düzeyinde kaçmayı gösteriyor.\nGEREKÇE: Emisyon modeli verisi yok; değerlendirme sayaç ve uyduya dayanıyor.\nGEREKÇE: Motorların kapasite faktörü {K5} ve {K6} güç boşta; yeni motordan önce gaz toplanmalı.\nGEREKÇE: Geçmiş üretime dönülürse {K7} ek net elektrik satılır; bunun piyasa fiyatıyla net karşılığı {K8}.\nGEREKÇE: İşe başlamadan önce kuyu basınçları ve gaz bileşimi ölçülüp kayda geçirilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0024:T.by.6+T.oy_iki_akis.3+T.oy2_plan_tek.2+T.gy_bos.2+T.gy_geri_mwh_tl.1+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Elazığ Merkez Atık Sahası (Çöteli) için metan azaltım iş emri\nÖZET: Elazığ Merkez Atık Sahası (Çöteli) için sayaç ve uydu birlikte okununca motora giren {K1} metanın yanında {K7} kaçak görülüyor. İşler {K3} bütçeyle sınırlı tutuldu.\nGEREKÇE: Bakım payı düşülünce kullanılabilir boş motor gücü {K6}; eksik olan gaz.\nGEREKÇE: Geçmiş üretime dönülürse {K4} ek net elektrik satılır; bunun YEKDEM fiyatıyla net karşılığı {K5}.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0006:T.eksik_ikisi.2+T.bo.1+T.oo.0+T.oo2_adim.0+T.go_uydu_yok.1+T.go_model_zayif_rakam.0+T.go_sayac_tek.0+T.go_atik_ay.1+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Onikişubat Atık Sahası (Kürtül) için önce ölçüm: eksik tanıkların tamamlanması\nÖZET: Onikişubat Atık Sahası (Kürtül) için uydu verisi bulunmuyor ve model verisi düşük güvenli; bu yüzden yakalama açığı hesaplanmadı. Tahmin yazmak yerine sahadan veri toplanması öneriliyor.\nGEREKÇE: Uydu verisi bulunmuyor, bu nedenle kaçağın yeri ve büyüklüğü bilinmiyor.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K7}, YSEPA {K8}, IPCC {K6} veriyor.\nGEREKÇE: Sayaçtan hesaplanan {K4} metan, sahadaki gazın sadece motora ulaşan bölümüdür.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K9}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0088:T.by.1+T.oy_iki_akis.0+T.oy2_genel.1+T.gy_bos.0+T.gy_geri_mwh.0+T.gy_model.1+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Oğuzeli: motorları doyuracak ek gazın toplanması\nÖZET: Oğuzeli için uydu ölçümleri medyanda {K9} düzeyinde metan çıkışına işaret etmekte. Önerilen iş, toplama altyapısını güçlendirerek bu açığı daraltmaktır.\nGEREKÇE: Motorların {K3} gücü kullanılmıyor; veriler nedenin gaz azlığı olduğuna işaret ediyor.\nGEREKÇE: Geçmiş üretime dönülürse {K1} ek net elektrik satılır.\nGEREKÇE: Uydu medyanının model tahminine oranı {K8}; model sahadaki kaçağı düşük gösteriyor olabilir.\nGEREKÇE: İşe başlamadan önce kapatılmış alan yeniden açılırsa gaz libresine yansır."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0064:T.eksik_ikisi.1+T.bo.4+T.oo.1+T.oo2_adim.2+T.go_uydu_yok.2+T.go_model_zayif_rakam.0+T.go_sayac_tek.0+T.go_atik_ay.0+T.go_adim.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Metan ölçüm talebi – Pelitdüzü Entegre Atık Yönetim Merkezi\nÖZET: Bu iş emri ölçüm içindir, çünkü Pelitdüzü Entegre Atık Yönetim Merkezi için uydu verisi yok, model verisi ise düşük güvenli. Tahmin yazmak yerine sahadan veri toplanması öneriliyor.\nGEREKÇE: Uydu verisi bulunmuyor, bu nedenle kaçağın yeri ve büyüklüğü bilinmiyor.\nGEREKÇE: Model verisi zayıf; Climate TRACE {K7}, YSEPA {K8}, IPCC {K6} veriyor.\nGEREKÇE: Sayaçtan hesaplanan {K4} metan, sahadaki gazın sadece motora ulaşan bölümüdür.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K9}.\nGEREKÇE: Tesis işletmecisinden debi, metan oranı ve çalışma saati döküntüsü istenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0204:T.by.1+T.oy_iki_akis.0+T.oy2_plan_tek.2+T.gy_model_zayif.0+T.gy_kf_bos.1+T.gy_geri_mwh_tl.1+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Menekşeli Sırt Çöp Döküm Alanı: gaz toplama ağını genişletme iş emri\nÖZET: Uydu medyanına göre {K2} havaya çıkıyor; motora giren gaz ise {K3}. İşler {K10} bütçeyle sınırlı tutuldu.\nGEREKÇE: Model verisi düşük güvenli olduğu için yalnızca bilgi amaçlı tutuldu.\nGEREKÇE: Kapasite faktörü {K5} ve boştaki motor gücü {K6}; eksik olan motor değil gaz.\nGEREKÇE: Eski üretim düzeyine dönüş {K7} ek elektrik ve YEKDEM fiyatıyla {K8} net gelir demek.\nGEREKÇE: Toplama işinin etkisi önce sınırlı bir alanda denenip ölçümle sınanmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0189:T.by.3+T.oy_iki_akis.3+T.oy2_plan_tek.2+T.gy_model_yok.0+T.gy_bos.2+T.gy_geri_tl.1+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Öküzgözü Mevkii Katı Atık Birliği Sahası: yakalama açığını kapatma iş emri\nÖZET: Öküzgözü Mevkii Katı Atık Birliği Sahası için uydu ölçümleri medyanda {K3} düzeyinde metan çıkışına işaret etmekte. İşler {K8} bütçeyle sınırlı tutuldu.\nGEREKÇE: Emisyon modeli verisi bulunmuyor; değerlendirme sayaç ve uyduya dayanıyor.\nGEREKÇE: Bakım payı düşülünce kullanılabilir boş motor gücü {K10}; eksik olan gaz.\nGEREKÇE: Geçmiş üretime dönülürse {K4} emisyon önlenebilir (varsayım).\nGEREKÇE: İşe başlamadan önce kapatılmış bir bacasız gaz toplanmaz."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0085:T.by.4+T.oy_iki_akis.2+T.oy2_plan_tek.2+T.gy_bos.2+T.gy_geri_co2e.0+T.gy_pay.2+T.gy_model.1+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Odunpazarı Atık Sahası (Ihlamurkent) için gaz yakalama iş emri\nÖZET: Odunpazarı Atık Sahası (Ihlamurkent) için sayaç ve uydu birlikte okununca motora giren {K14} metanın yanında {K13} kaçak görülüyor. İşler {K8} bütçeyle sınırlı tutuldu.\nGEREKÇE: Motorların kapasite faktörü {K6} ve {K7} güç boşta, yani yeni motordan önce gaz toplanmalı.\nGEREKÇE: Geçmiş üretime dönülürse {K11} emisyon önlenebilir (varsayım).\nGEREKÇE: Uydu medyanının model tahminine oranı {K9}; model sahadaki kaçağı düşük gösteriyor olabilir.\nGEREKÇE: İşe başlamadan önce kuyu basınçları ve gaz bileşimi ölçülüp kayda geçirilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0067:T.by.7+T.oy_iki_akis.3+T.oy2_genel.3+T.gy_bos.0+T.gy_geri_co2e.1+T.gy_model.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Gökler: gaz toplama ağını genişletme iş emri\nÖZET: Gökler için sayaç ve uydu birlikte okununca motora {K2} girerken uyduya göre {K1} kaçak var. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Bakım payı düşülünce boştaki motor gücü {K9}; eksik olan gaz.\nGEREKÇE: Geçmiş üretime dönülürse {K7} emisyon önlenebilir (varsayım).\nGEREKÇE: İşe başlamadan önce kapatılmış alan için tarama yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0117:T.by.3+T.oy_sayac.0+T.oy2_plan.1+T.gy_uydu_yok.0+T.gy_kf_bos.2+T.gy_geri_mwh_tl.0+T.gy_butce_tut.0+T.gy_uyari_plan.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Cevizdibi Katı Atık Birliği Sahası: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Cevizdibi Katı Atık Birliği Sahası için sayaç verisi gaz motorlarına {K2} düzeyinde metan girdiğini gösteriyor. Seçilen işlerin yatırımı {K9}, beklenen ek yakalama {K10} (varsayım).\nGEREKÇE: Uydu tanığı yok, kaçağı tesisin dışından çıkmadığına işaret etmez.\nGEREKÇE: Motorların kapasite faktörü {K3} ve {K4} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Eski üretim düzeyine dönüş {K5} ek elektrik demek ve piyasa fiyatıyla {K6} net değer taşıyor.\nGEREKÇE: Bütçe {K8}, seçilen işlerin tutarı {K9}; tutarlar teklifle kesinleşecek.\nGEREKÇE: Toplama işinin etkisi önce sınırlı bir alanda denenip ölçümle sınanmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0167:T.by.7+T.oy_sayac.0+T.oy2_plan.1+T.gy_uydu_yok.0+T.gy_kf_bos.2+T.gy_geri_mwh_tl.0+T.gy_butce_tut.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Menekşeli Sırt Çöp Döküm Alanı: gaz kuyularını ve toplama hattını güçlendirme\nÖZET: Menekşeli Sırt Çöp Döküm Alanı için sayaç verisi gaz motorlarına {K2} düzeyinde metan girdiğini gösteriyor. Seçilen işlerin yatırımı {K9}, beklenen ek yakalama {K10} (varsayım).\nGEREKÇE: Uydu tanığı yok, kaçağı tesisin dışından ölçmek için yüzey taraması gerekecek.\nGEREKÇE: Motorların kapasite faktörü {K3} ve {K4} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Eski üretim düzeyine dönüş {K5} ek elektrik demek ve YEKDEM fiyatıyla {K6} net değer taşıyor.\nGEREKÇE: Bütçe {K8}, seçilen işlerin tutarı {K9}; tutarlar teklifle kesinleşecek.\nGEREKÇE: Toplama işinin etkisi önce sınırlı bir alanda denenip ölçümle sınanmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0188:T.eksik_yok.1+T.bo.4+T.oo.1+T.oo2_rakamli.0+T.go_sayac_yok.2+T.go_uydu_yok.2+T.go_modeller.1+T.go_atik_ay.1+T.go_adim.2",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Hüyükardı Katı Atık Birliği Sahası: metan ölçüm planı hazırlığı\nÖZET: Hüyükardı Katı Atık Birliği Sahası için sayaç ve uydu verisi bulunmuyor ve eldeki bilgi yatırım kararı için yeterli değil. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Sayaç verisi bulunmuyor; kayıt hiç tutulmadıysa ölçüm bir kaynak olarak alınmalı.\nGEREKÇE: Uydu verisi bulunmuyor, kaçak noktaları ancak yerinde ölçümle belirlenebilir.\nGEREKÇE: IPCC yöntemi Climate TRACE modelinin verdiği {K10} sonucuyla {K6} arasında farklı sonuç veriyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K11}.\nGEREKÇE: Tarama, sahanın aktif hattaki gazı ve kapatılmış bölümlerini içermeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0103:T.by.1+T.oy_iki_akis.1+T.oy2_plan_tek.5+T.gy_model_zayif.0+T.gy_geri_co2e.1+T.gy_plan_para.0+T.gy_uretim.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Bozkuyu Çöp Döküm Alanı: gaz toplama ağını genişletme iş emri\nÖZET: Bozkuyu Çöp Döküm Alanı için uydu ölçümleri medyanda {K8} düzeyinde metan çıkışına işaret etmekte. Planın dolduracağı motor gücü {K7} (varsayım).\nGEREKÇE: Model verisi düşük güvenli olduğu için yalnızca bilgi amaçlı tutuldu.\nGEREKÇE: Motorlara giren gaz {K6}, uyduya çıkan gaz ise {K8}; aradaki fark toplama sisteminin güçünden gelir.\nGEREKÇE: Plan YEKDEM fiyatıyla {K13} içinde geri dönüyor (varsayım).\nGEREKÇE: Geçmiş üretime dönülürse {K15} emisyon önlenebilir (varsayım).\nGEREKÇE: Yeni kuyular devreye girdikten sonra ilk iş tesisin gaz veri kayıtını istemek."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0141:T.by.4+T.oy_iki_akis.1+T.oy2_plan_tek.2+T.gy_bos.2+T.gy_geri_tl.1+T.gy_model.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Çöteli: havaya karışan metanın geri kazanılması\nÖZET: Çöteli için uydu ölçümleri medyanda {K6} düzeyinde metan çıkışına işaret etmekte. İşler {K11} bütçeyle sınırlı tutuldu.\nGEREKÇE: Motorların kapasite faktörü {K10} ve {K5} güç boşta, yani yeni motordan önce gaz toplanmalı.\nGEREKÇE: İşletmedeki gazın sadece {K3} kadarı yakalanabiliyor; kalanı havaya çıkıyor.\nGEREKÇE: Geçmiş üretime dönüşün piyasa fiyatıyla net değeri {K4}.\nGEREKÇE: İşe başlamadan önce kapatılmış alan için tarama yapılmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0109:T.eksik_ikisi.0+T.bo.3+T.oo.0+T.oo2_adim.2+T.go_uydu_yok.2+T.go_model_zayif_rakam.3+T.go_sayac_tek.0+T.go_atik_ay.0+T.go_adim.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Menekşeli Sırt Entegre Atık Yönetim Merkezi: ölçüm ve belge toplama çalışması\nÖZET: Bu iş emri ölçüm içindir, çünkü Menekşeli Sırt Entegre Atık Yönetim Merkezi için uydu verisi yok, model verisi ise düşük güvenli. Tahmin yazmak yerine sahadan veri toplanması öneriliyor.\nGEREKÇE: Uydu verisi bulunmuyor, bu nedenle kaçağın yeri ve büyüklüğü bilinmiyor.\nGEREKÇE: Model verisi düşük güvenli, YSEPA yönteminin tahmini {K7} sadece yön gösterir.\nGEREKÇE: Sayaçtan hesaplanan {K4} metan, sahadaki gazın sadece motora ulaşan bölümüdür.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K8}.\nGEREKÇE: Yeni uydu görüntüsü için sağlayıcıya çekim talep edilmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0014:T.eksik_ikisi.0+T.bo.1+T.oo.3+T.oo2_adim.1+T.go_uydu_yok.1+T.go_model_zayif_rakam.1+T.go_sayac_tek.0+T.go_atik_ay.1+T.go_adim.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Metan ölçüm talebi – Pelitdüzü Entegre Atık Yönetim Merkezi\nÖZET: Bu iş emri ölçüm içindir, çünkü Pelitdüzü Entegre Atık Yönetim Merkezi için uydu verisi yok, model verisi ise düşük güvenli. Ölçüm tamamlanınca hesap yeniden yapılacak.\nGEREKÇE: Uydu verisi bulunmuyor, bu nedenle kaçağın yeri ve büyüklüğü bilinmiyor.\nGEREKÇE: Model verisi düşük güvenli, Climate TRACE yönteminin tahmini {K4} yalnızca yön gösterir.\nGEREKÇE: Sayaç motorlara {K5} girdiğini ortaya koyuyor; havaya ne kadar çıktığı bilinmiyor.\nGEREKÇE: İl geneli atık miktarı resmî belgede {K2}.\nGEREKÇE: Ölçüm günü rüzgâr ve basınç bilgisi tutanağa eklenmeli."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0007:T.by.5+T.oy_iki_akis.0+T.oy2_plan.2+T.gy_model_yok.0+T.gy_kf_bos.0+T.gy_geri_mwh_tl.0+T.gy_butce_tut.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yeşilli: gaz kuyruklarını ve toplama hattını güçlendirme\nÖZET: Motorlarda yanan metan sayaç hesaplarına göre {K3}, uydu ise medyanda {K2} metanın toplanamadığına işaret ediyor. Seçilen işlerin yatırımı {K11}, beklenen ek yakalama {K12} (varsayım).\nGEREKÇE: Model verisi eksik; ölçüme dayanan sayaç ve uydu tanıkları esas alındı.\nGEREKÇE: Motorların kapasite faktörü {K5} ve {K6} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Eski üretim düzeyine dönüş {K7} ek elektrik demek ve piyasa fiyatıyla {K8} net değer taşıyor.\nGEREKÇE: Bütçe {K10}, seçilen işlerin tutarı {K11}; tutarlar teklifle kesinleşecek.\nGEREKÇE: Toplama işinin etkisi önce sınırlı bir alanda denenip ölçümle sınanmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0155:T.by.0+T.oy_iki_akis.3+T.oy2_plan.0+T.gy_kf_bos.0+T.gy_geri_mwh_tl.1+T.gy_butce_tut.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Onikişubat Atık Sahası (Kürtül) için gaz yakalama iş emri\nÖZET: Onikişubat Atık Sahası (Kürtül) için sayaç ve uydu birlikte okununca motora giren {K2} metanın yanında {K1} kaçak görülüyor. Seçilen işlerin yatırımı {K10}, beklenen ek yakalama {K11} (varsayım).\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K5} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik demek ve piyasa fiyatıyla {K7} net değer taşıyor.\nGEREKÇE: Bütçe {K9}, seçilen işlerin tutarı {K10}; tutarlar teklifle kesinleşecek.\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0033:T.by.3+T.oy_iki_akis.0+T.oy2_plan_tek.0+T.gy_bos.1+T.gy_geri_mwh_tl.0+T.gy_plan_para.0+T.gy_kisit.1+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Onikişubat Atık Sahası (Kürtül) için metan azaltım iş emri\nÖZET: Onikişubat Atık Sahası (Kürtül) için sayaç ve uydu birlikte okununca motora giren {K8} metanın yanında {K6} kaçak görülüyor. Planın ek yakalayacağı gazı da belirtmek gerekir: {K9}.\nGEREKÇE: Motorların {K5} gücü kullanılmıyor; veriler nedenin gaz azlığı olduğuna işaret ediyor.\nGEREKÇE: İşletme gideri düşülünce planın ek yakalayacağı metan {K9}; bu varsayım dar gömülmüyor.\nGEREKÇE: İşletme gideri düşülünce planın ek yakalayacağı metan {K9}; bu varsayım dar gömülmüyor.\nGEREKÇE: İşletme gideri düşülünce planın ek yakalayacağı metan {K9}; bu varsayım dar gömülmüyor.\nGEREKÇE: İşletme gideri düşülünce planın ek yakalayacağı metan {K9}; bu varsayım dar gömülmüyor."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0219:T.by.4+T.oy_iki_akis.3+T.oy2_plan_tek.3+T.gy_geri_tl.1+T.gy_plan_para.0+T.gy_kisit.0+T.gy_model.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Yağmurkaya Çöp Döküm Alanı: gaz toplama ağını genişletme iş emri\nÖZET: Uydu medyanı {K3} düzeyinde; bu değer toplama hattına girmeyen gazı gösterir. Önerilen iş, toplama altyapısını güçlendirerek bu açığı azaltmaktır.\nGEREKÇE: Plan piyasa fiyatıyla {K14} sürmüyor; YEKDEM fiyatıyla {K5} sürer (varsayım).\nGEREKÇE: Yakalanan gazın payı {K11} ve boş motor gücü var; ek gaz toplanırsa yeni motore gerekmez.\nGEREKÇE: Uydu medyanı {K3}, emisyon modelinin tahmini {K7}; aradaki fark sahada kaçağın modelin öngördünden büyük olabileceğine işaret ediyor.\nGEREKÇE: Toplama işinin etkisi önce sınırlı bir alanda denenip ölçümle sınanmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0208:T.by.2+T.oy_iki_akis.0+T.oy2_plan.1+T.gy_kf_bos.0+T.gy_geri_mwh.0+T.gy_butce_tut.0+T.gy_model.1+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Bozkuyu Çöp Döküm Alanı: gaz kuyruklarını ve toplama hattını güçlendirme\nÖZET: Bozkuyu Çöp Döküm Alanı için sayaç ve uydu birlikte okununca havaya çıkan metan görülüyor: uydu medyanı {K12}, yakalanan gaz ise {K9}. Seçilen işlerin yatırımı {K11}, beklenen ek yakalama {K4} (varsayım).\nGEREKÇE: Motorların kapasite faktörü {K3} ve {K5} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Geçmiş üretime dönülürse {K2} ek net elektrik satılır; bunun YEKDEM fiyatıyla net karşılığı {K10}.\nGEREKÇE: Uydu medyanının model tahminine oranı {K7}; model sahadaki kaçağı düşük gösterirken uydu yüksek.\nGEREKÇE: Seçilen işler {K11} tutuyor, ayrıntılı tutarı ve ödeme yöntemi ek soruya cevaplayabilir."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0043:T.by.1+T.oy_iki_akis.1+T.oy2_plan.0+T.gy_kf_bos.0+T.gy_geri_mwh_tl.1+T.gy_butce_plan.0+T.gy_uyari.0",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Çarşamba Atık Sahası (Şenyurt) için gaz yakalama iş emri\nÖZET: Çarşamba Atık Sahası (Şenyurt) için sayaç ve uydu birlikte okununca motora giren {K2} metanın yanında {K1} kaçak görülüyor. Seçilen işlerin yatırımı {K10}, beklenen ek yakalama {K11} (varsayım).\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K5} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik demek ve piyasa fiyatıyla {K7} net değer taşıyor.\nGEREKÇE: Bütçe {K9}, seçilen işlerin tutarı {K10}; geri ödeme süresi piyasa fiyatıyla {K12} (varsayım).\nGEREKÇE: Uydu ölçümü kaçağın nedenini söylemez; neden sahada yapılacak incelemeyle bulunur."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0131:T.by.1+T.oy_iki_akis.3+T.oy2_plan.1+T.gy_kf_bos.1+T.gy_geri_mwh_tl.0+T.gy_butce_plan.0+T.gy_uyari.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Cevizdibi Entegre Atık Yönetim Merkezi: gaz kuyruklarını ve toplama hattını güçlendirme\nÖZET: Cevizdibi Entegre Atık Yönetim Merkezi için sayaç ve uydu birlikte okununca motora giren {K2} metanın yanında {K1} kaçak görülüyor. Seçilen işlerin yatırımı {K10}, beklenen ek yakalama {K11} (varsayım).\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K5} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik demek ve bunun YEKDEM fiyatıyla net karşılığı {K7}.\nGEREKÇE: Bütçe {K9}, seçilen işlerin tutarı {K10}; geri ödeme süresi YEKDEM fiyatıyla {K12} (varsayım).\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; benzer ölçüm kaynakta bulunmuyor.\nGEREKÇE: Toplama işinin etkisi önce sınırlı bir alanda denenip ölçümle sınanmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yaz-0029:T.by.6+T.oy_iki_akis.2+T.oy2_plan.2+T.gy_kf_bos.2+T.gy_geri_mwh_tl.0+T.gy_butce_plan.1+T.gy_uyari_plan.1",
+   "sonuc": {
+    "hepsi": true,
+    "dordu_ve_dogrulayici": true,
+    "bicim": true,
+    "rakam_yok": true,
+    "k_gecerli": true,
+    "tur_kurali": true,
+    "dogrulayici": true,
+    "k_yerinde": true,
+    "icerik": true
+   },
+   "yanit": "BAŞLIK: Hüyükardı Entegre Atık Yönetim Merkezi: gaz kuyruklarını ve toplama hattını güçlendirme\nÖZET: Hüyükardı Entegre Atık Yönetim Merkezi için sayaç ve uydu birlikte okununca motora giren {K2} metanın yanında {K1} kaçak görülüyor. Seçilen işlerin yatırımı {K10}, beklenen ek yakalama {K11} (varsayım).\nGEREKÇE: Motorların kapasite faktörü {K4} ve {K5} güç boşta, yani yeni motordan önce gaz bir araya getirilmeli.\nGEREKÇE: Eski üretim düzeyine dönüş {K6} ek elektrik demek ve bunun YEKDEM fiyatıyla net karşılığı {K7}.\nGEREKÇE: Bütçe {K9}, seçilen işlerin tutarı {K10}; geri ödeme süresi YEKDEM fiyatıyla {K12} (varsayım).\nGEREKÇE: Uydu ölçümü kaçağın nereden çıktığını gösterir; benzer ölçüm kaynakta bulunmuyor.\nGEREKÇE: Toplama işinin etkisi önce sınırlı bir alanda denenip ölçümle sınanmalı."
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0106:T.kapsam.35+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0139:T.kapsam.31+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0093:T.kapsam.17+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0020:T.kapsam.4+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0134:T.kapsam.33+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0089:T.kapsam.10+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0141:T.kapsam.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0144:T.kapsam.24+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0115:T.kapsam.35+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0062:T.butunlesik.2+T.acilis.4+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":3000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0061:T.kapsam.13+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0140:T.tuzak.6+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0072:T.kapsam.17+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0069:T.kapsam.37+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0124:T.butunlesik_yekdem.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":30000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0042:T.cekirdek_envanter.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0009:T.kapsam.8+T.acilis.4+T.kapanis.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0024:T.kapsam.15+T.acilis.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0114:T.cekirdek_enerji.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0119:T.kapsam.14+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0133:T.butunlesik.0+T.acilis.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":41500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0092:T.butunlesik.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":4500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0090:T.kapsam.6+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0131:T.cekirdek_enerji.1+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0148:T.butunlesik.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":250000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0047:T.cekirdek_bilesim.0+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0103:T.kapsam.31+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0117:T.butunlesik_yekdem.1+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":300000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0150:T.tuzak.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0094:T.kapsam.10+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0060:T.kapsam.30+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0146:T.kapsam.0+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0177:T.tuzak.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0116:T.cekirdek_enerji.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0172:T.kapsam_butceli.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":150000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0067:T.cekirdek_genel.7+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0097:T.cekirdek_enerji.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0167:T.cekirdek_envanter.2+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0054:T.kapsam.4+T.acilis.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0079:T.kapsam_butceli.3+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0075:T.cekirdek_bilesim.1+T.butce.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":4500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0175:T.butunlesik.2+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":2600000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0041:T.butunlesik.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":8000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0022:T.cekirdek_bilesim.1+T.acilis.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0173:T.kapsam.15+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0085:T.kapsam.25+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0073:T.kapsam_butceli.3+T.acilis.2+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":100000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0178:T.butunlesik_yekdem.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":100000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0065:T.kapsam_butceli.0+T.kapanis.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":850000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0076:T.cekirdek_eylem_plani.0+T.fiyat_yekdem.1+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0169:T.cekirdek_genel.8+T.kapanis.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0013:T.cekirdek_tesis.1+T.butce.10+yazim-hatali",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":800000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0068:T.butunlesik.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":2900000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0128:T.cekirdek_genel.9+T.butce.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0025:T.cekirdek_enerji.1+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"depo gazı toplama ve enerji üretimi\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0040:T.tuzak.3+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0112:T.butunlesik.4+T.fiyat_yekdem.2+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":11500000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0038:T.tuzak.2+T.cekirdek_genel.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0091:T.butunlesik.2+T.fiyat_ptf.0+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":39500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0017:T.cekirdek_genel.2+T.butce.0+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":27500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0130:T.cekirdek_enerji.1+T.fiyat_ptf.0+T.acilis.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0137:T.tuzak.1+T.fiyat_yekdem.0+T.acilis.3+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0095:T.cekirdek_kurul.0+T.fiyat_ptf.0+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il iklim değişikliği koordinasyon kurulu kuruluş süresi\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0179:T.cekirdek_envanter.2+T.fiyat_yekdem.3+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0070:T.cekirdek_kurul.0+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0077:T.cekirdek_genel.1+T.fiyat_yekdem.2+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0063:T.butunlesik_yekdem.1+T.kapanis.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":80000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0037:T.cekirdek_tesis.0+T.fiyat_yekdem.5+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0143:T.cekirdek_tesis.0+T.fiyat_ptf.3+T.acilis.2+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0154:T.cekirdek_kurul.2+T.butce.1+T.fiyat_yekdem.4+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":45000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0162:T.cekirdek_bilesim.0+T.butce_degil.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0018:T.cekirdek_genel.9+T.butce.7+T.fiyat_ptf.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":2700000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0171:T.cekirdek_eylem_plani.2+T.butce.10+T.acilis.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":750000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0012:T.cekirdek_genel.9+T.butce_degil.0+T.fiyat_yekdem.3+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": false,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":12000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0016:T.cekirdek_bilesim.1+T.butce.5+T.fiyat_ptf.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":18000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"atık karakterizasyonu organik atık oranı\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0105:T.cekirdek_bilesim.1+T.butce.4+T.fiyat_yekdem.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":400000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0005:T.cekirdek_eylem_plani.1+T.butce.0+T.acilis.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":12000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"yerel iklim değişikliği eylem planı\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0147:T.cekirdek_genel.6+T.butce.8+T.kapanis.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":45600000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0111:T.cekirdek_tesis.1+T.butce.10+yazim-hatali",
+   "sonuc": {
+    "dort_alan": false,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":400000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0004:T.butunlesik_yekdem.1+T.kapanis.0+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":850000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0082:T.cekirdek_genel.19+T.fiyat_ptf.2+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0156:T.cekirdek_kurul.0+T.fiyat_yekdem.3+yazim-buyuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0064:T.cekirdek_genel.5+T.butce.1+T.fiyat_yekdem.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":90000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0086:T.butunlesik.2+T.fiyat_yekdem.4+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":4000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0132:T.butunlesik.4+T.fiyat_ptf.2+T.kapanis.0+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":550000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0071:T.cekirdek_genel.1+T.butce.8+T.fiyat_ptf.0+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":40000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0084:T.cekirdek_genel.19+T.aralik.0+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":90000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0043:T.butunlesik.4+T.fiyat_ptf.2+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":150000,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0015:T.cekirdek_envanter.1+T.fiyat_yekdem.5+T.acilis.1+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": false,
+    "is": false,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": false,
+    "belge_sorgusu_yakin": false,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"kapsam_disi\",\"butce_tl\":null,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0161:T.cekirdek_enerji.2+T.butce.6+T.acilis.4+T.kapanis.2+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":25000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0034:T.cekirdek_genel.3+T.butce.5+yazim-aksansiz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":750000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0149:T.cekirdek_enerji.3+T.butce.2+T.fiyat_yekdem.4+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":600000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0058:T.butunlesik.2+T.fiyat_yekdem.5+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":10000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0170:T.cekirdek_eylem_plani.1+T.butce.6+T.kapanis.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":30500000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0098:T.cekirdek_genel.15+T.butce.3+T.fiyat_ptf.0+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":200000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0006:T.tuzak.3+T.cekirdek_genel.1+yazim-kucuk",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":null,\"fiyat\":\"ptf\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0136:T.cekirdek_enerji.3+T.butce.8+T.fiyat_ptf.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":3800000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0048:T.cekirdek_kurul.0+T.butce.4+T.fiyat_yekdem.4+yazim-hatali",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":25000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0074:T.butunlesik.5+T.fiyat_ptf.1+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"yakalama\",\"butce_tl\":60000000,\"fiyat\":\"ptf\",\"belge_sorgusu\":null}"
+  },
+  {
+   "kimlik": "test_uretilen-yonlendir-0158:T.butunlesik.4+T.fiyat_yekdem.2+T.acilis.0+T.kapanis.2+yazim-duz",
+   "sonuc": {
+    "dort_alan": true,
+    "is": true,
+    "butce_tl": true,
+    "fiyat": true,
+    "belge_sorgusu": true,
+    "belge_sorgusu_yakin": true,
+    "bicim": true
+   },
+   "yanit": "{\"is\":\"olcum\",\"butce_tl\":12000000,\"fiyat\":\"yekdem\",\"belge_sorgusu\":\"il geneli atık miktarı ton/ay\"}"
+  }
+ ]
+}

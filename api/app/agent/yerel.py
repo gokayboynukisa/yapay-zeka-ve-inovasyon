@@ -1,8 +1,10 @@
 """Yerel, ince ayarlı dil modeliyle koşu. Biçimler: egitim/dil/SOZLESME.md
 
-Model küçük işler yapar: belirsiz isteği yönlendirir, iş emrinin cümlelerini yazar ve (CEVAP_GOREVI açıksa) soruyu cevaplar. Araçları çağırmak, rakamları
-yerine koymak ve kuralları uygulamak kodun işidir. Model bağlıysa canlı yazar; bağlı değilse ya da meşgulse bu kanıt için
-daha önce yazdığı metin kullanılır (onbellek.py). Yanıt düzelmezse KosuHatasi yükselir, koşu yedek moda geçer; konu dışı istekte KapsamDisi yükselir, geçmez.
+Model küçük işler yapar: belirsiz isteği yönlendirir, iş emrinin cümlelerini yazar ve (CEVAP_GOREVI açıksa) soruyu cevaplar.
+Soruya önce model cevap verir; kod cevabı denetler (cevap_coz, cevap_denetimi.py), geçmezse ya da model yanıt veremezse
+kodun kanıttan kurduğu cevap gösterilir (soru.py). Araçları çağırmak, rakamları yerine koymak ve kuralları uygulamak kodun
+işidir. Model bağlıysa canlı yazar; bağlı değilse ya da meşgulse bu kanıt için daha önce yazdığı iş emri metni kullanılır
+(onbellek.py). Yanıt düzelmezse KosuHatasi yükselir, koşu yedek moda geçer; konu dışı istekte KapsamDisi yükselir, geçmez.
 """
 from __future__ import annotations
 
@@ -14,16 +16,17 @@ import re
 import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from typing import Any, Literal
+from dataclasses import dataclass
+from typing import Any, Literal, NoReturn
 
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from . import cumle_denetimi, istek, onbellek
+from . import cevap_denetimi, cumle_denetimi, istek, onbellek, soru
 from ..config import CEVAP_GOREVI, LLM_MODEL, LLM_SOKET, LLM_URL
 from .araclar import VARSAYILAN_BUTCE_TL
 from .kanit_listesi import TANIK_DURUMU, Kanit, doldur, kanit_listesi, kisa_saha, yer_tutucular
-from .kosu import BosPlan, KapsamDisi, Kosu, KosuHatasi
+from .kosu import BosPlan, KapsamDisi, Kosu, KosuHatasi, ornek_butce_notu
 from .sayilar import tr_para, yaziyla_yazilmis
 
 LLM_GRAMER = os.getenv("LLM_GRAMER", "1") == "1"  # llama.cpp'ye özgü; başka sunucuda 0 yapılır
@@ -38,7 +41,8 @@ DURUM_S = 5  # modelin açık olup olmadığı bu kadar süre yeniden sorulmaz
 SISTEM = ("Sen SIFIR KAÇAK iş emri asistanısın. Yalnızca verilen kanıtları kullanır, rakam yazmaz, "
           "istenen biçimde yanıt verirsin.")
 KAPSAM_DISI = ("Bu istek düzenli depolama sahalarındaki metan kaybıyla ilgili görünmüyor; bu yüzden iş emri yazmadım. "
-               "Seçili sahanın kanıtını değerlendirmemi ya da bütçenize göre iş emri taslağı yazmamı isteyebilirsiniz.")
+               "Seçili saha hakkında soru sorabilir (örneğin “Ne kadar metan kaçıyor?”) ya da bütçenize göre iş emri taslağı "
+               "isteyebilirsiniz.")
 ETIKETLER = (("BAŞLIK", "Başlık"), ("ÖZET", "Özet"), ("GEREKÇE", "Gerekçe"))  # (yanıttaki, ekrandaki)
 EN_AZ_SATIR, EN_COK_SATIR = 4, 7  # başlık + özet + 2–5 gerekçe
 EN_COK_CUMLE = 3  # sorunun cevabı
@@ -298,7 +302,8 @@ def _tip(kanit: dict) -> str:
 
 async def _yonlendir(kosu: Kosu, istemci: httpx.AsyncClient, kanit: dict) -> Karar:
     """Konusu açık isteği kod okur (istek.py), belirsiz isteği model okur."""
-    if istek.konu(kosu.istem, kosu.saha_id) == "acik":
+    # Kodun tanıdığı soru ya da öneri isteği ("Ne yapalım?") konu içidir; modele yönlendirtilmez.
+    if soru.konu_ici(kosu) or istek.konu(kosu.istem, kosu.saha_id) == "acik":
         return Karar.model_validate({"is": _tip(kanit), "butce_tl": None, "fiyat": istek.fiyat(kosu.istem), "belge_sorgusu": None})
     if istemci is None:
         raise KosuHatasi("İsteğin konusu açık değil; bunu yorumlayacak modelimiz şu an bağlı değil.")
@@ -332,6 +337,8 @@ async def _mudahale_sec(kosu: Kosu, karar: Karar) -> dict:
     elif karar.butce_tl not in (None, butce):
         kosu.yay("progress", text=f"Modelin okuduğu bütçe ({tr_para(karar.butce_tl)}) istemle doğrulanamadı; "
                                   f"{tr_para(butce)} kullanılıyor.")
+    elif istenen is None:
+        kosu.yay("progress", text=ornek_butce_notu(butce))
     return await _arac(kosu, "mudahale_sec", budget_tl=butce, idle_case="kullanilabilir")
 
 
@@ -391,26 +398,119 @@ async def _yaz(kosu: Kosu, istemci: httpx.AsyncClient | None, tip: str, saha: st
         raise KosuHatasi(f"Modelimizin daha önce yazdığı metin bugünkü denetimden geçmedi: {neden}.")
 
 
-async def _cevapla(kosu: Kosu, istemci: httpx.AsyncClient | None, kanit: dict, tip: str) -> dict | None:
-    """Görev 3: sorunun kendisine kısa cevap. Model bağlı değilse ya da cevap denetimden geçmezse None; iş emri bundan etkilenmez."""
-    if not (CEVAP_GOREVI and istemci):
-        return None
+@dataclass
+class ModelCevabi:
+    """Görev 3'ün sonucu: denetimden geçen cevap ya da neden gösterilmediği."""
+    cevap: dict | None = None
+    red: str = ""    # cevap geldi ama denetimden geçmedi: nedeni
+    hata: str = ""   # model yanıt veremedi (bağlantı, süre): nedeni
+    yanit: str = ""  # modelin ham yanıtı; koşu satırında saklanır
+
+    def notu(self, kod_cevabi: bool = True) -> str:
+        son = "kanıttan derlenen cevap gösteriliyor" if kod_cevabi else "soruya ayrıca cevap yazılmadı"
+        if self.red:
+            return f"Modelin cevabı denetimden geçmedi ({self.red}); {son}."
+        return f"{self.hata or 'Modelimiz cevap veremedi'}; {son}."
+
+
+def _yerler(kosu: Kosu, kanit: dict) -> list[str]:
+    """Cevapta adı geçebilecek yerler: seçili sahanın adı, ili, işletmecisi ve bilinen konumu."""
+    bilgi = " ".join(v for v in soru.SAHA_BILGISI.get(kosu.saha_id, {}).values() if isinstance(v, str))
+    return [kanit["il"], *re.findall(r"\w[\w-]*", kanit["saha"]), *re.findall(r"[A-ZÇĞİÖŞÜ][\w-]+", bilgi)]
+
+
+async def _model_cevabi(kosu: Kosu, istemci: httpx.AsyncClient, kanit: dict, tip: str) -> ModelCevabi:
+    """Görev 3: modele "soruyu cevapla" sorulur; yanıt cevap_coz'dan ve cevap_denetimi'nden geçerse cevap döner."""
     kanitlar = kanit_listesi(kosu.ciktilar, tip)
+    sonuc = ModelCevabi()
     try:
-        yanit = await _sor(istemci, cevap_mesaji(kanit, kosu.istem, kanitlar), gramer=cevap_grameri(len(kanitlar)),
-                           en_cok=220, sure=CEVAP_S, deneme=0)
-        return cevap_coz(yanit, tip, kanitlar)
-    except (YanitHatasi, KosuHatasi) as e:
-        log.warning("Soruya cevap yazılamadı: %s", e)
-        return None
+        sonuc.yanit = await _sor(istemci, cevap_mesaji(kanit, kosu.istem, kanitlar), gramer=cevap_grameri(len(kanitlar)),
+                                 en_cok=220, sure=CEVAP_S, deneme=0)
+        cevap = cevap_coz(sonuc.yanit, tip, kanitlar)
+    except YanitHatasi as e:
+        sonuc.red = str(e)
+        return sonuc
+    except KosuHatasi as e:
+        sonuc.hata = str(e).rstrip(".")
+        return sonuc
+    ham = sonuc.yanit.strip().removeprefix("CEVAP: ").strip()
+    tablo = {f"K{k.no}": (k.etiket, k.deger) for k in kanitlar}
+    sorunlar = cevap_denetimi.cevap_sorunlari(ham, cevap["text"], tablo, tur=soru.niyet(kosu).tur, tip=tip, istem=kosu.istem,
+                                              yerler=_yerler(kosu, kanit))
+    if sorunlar:
+        log.info("Modelin cevabı gösterilmedi (%s): %s", sorunlar[0], sonuc.yanit)
+        sonuc.red = sorunlar[0]
+        return sonuc
+    sonuc.cevap = {**cevap, "kaynak": "model", "tur": soru.niyet(kosu).tur}
+    if not_ := _ornek_butce_notu(kosu, cevap["refs"]):
+        sonuc.cevap["ornek_butce"] = not_
+    return sonuc
 
 
-async def _geri_cevir(kosu: Kosu, istemci: httpx.AsyncClient | None, kanit: dict | None, metin: str) -> None:
-    """Konu dışı istek. Açıklamayı model yazar; yazamazsa ya da denetimden geçmezse kodun metni gösterilir."""
-    if CEVAP_GOREVI and istemci:
-        kanit = kanit or await _arac(kosu, "saha_kaniti")
-        if cevap := await _cevapla(kosu, istemci, kanit, _tip(kanit)):
-            raise KapsamDisi(cevap["text"], modelden=True)
+def _ornek_butce_notu(kosu: Kosu, refs: list[dict]) -> str:
+    """Cevap, istekte bütçe yokken örnek bütçeyle kurulan planın rakamını kullanıyorsa bunu söyleyen not."""
+    for r in refs:
+        cikti = kosu.ciktilar.get(r["tool_call_id"], {})
+        if "items" in cikti and cikti.get("butce_varsayim"):
+            return (f"Plan rakamları örnek bütçeyle ({tr_para(cikti['butce']['value'])}) hesaplandı; istekte bütçe yoktu, "
+                    "kendi bütçenizi yazarsanız plan ona göre kurulur.")
+    return ""
+
+
+async def soru_cevapla(kosu: Kosu, istemci: httpx.AsyncClient | None = None) -> None:
+    """Soru yolu, iş emri yazılmaz. CEVAP_GOREVI açık ve model bağlıysa cevabı önce model yazar, kod denetler. Model bağlı
+    değilse, meşgulse, süresinde yanıt vermezse ya da cevabı denetimden geçmezse kodun kanıttan kurduğu cevap gösterilir."""
+    if not CEVAP_GOREVI:
+        return await soru.yalniz_cevapla(kosu)
+    if istemci is None and LLM_URL:
+        if not (engel := await _canli_engeli(kosu)):
+            with _canli_yuva():
+                async with istemci_olustur() as yeni:
+                    return await soru_cevapla(kosu, yeni)
+        kosu.hazir_nedeni = engel
+    if istemci is None:
+        neden = kosu.hazir_nedeni or "Modelimiz şu an bağlı değil"
+        return await soru.yalniz_cevapla(kosu, giris=f"İstek bir soru. {neden}; cevap kanıttan derleniyor, iş emri yazılmıyor.",
+                                         model_notu=f"{neden}; cevap kanıttan derlendi.")
+    kosu.yay("progress", text="İstek bir soru: cevabı modelimiz yazıyor, kod denetliyor; iş emri yazılmıyor.")
+    kanit = await _arac(kosu, "saha_kaniti")
+    tip = _tip(kanit)
+    # Modelin kanıt listesi iş emri akışındakiyle aynıdır; araç hatası cevabı durdurmaz, yalnızca o kanıt satırı eksik kalır.
+    if tip == "yakalama":
+        butce = istek.butce_tl(kosu.istem)
+        await kosu.arac("kayip_fiyatla", {"scenario": "geri_donus_2023", "price_basis": istek.fiyat(kosu.istem)})
+        await kosu.arac("mudahale_sec", {"budget_tl": VARSAYILAN_BUTCE_TL if butce is None else butce, "idle_case": "kullanilabilir"})
+    else:
+        await kosu.arac("olcum_planla", {})
+        await kosu.arac("belge_ara", {"sorgu": f"{kanit['il']} il geneli atık miktarı ton/ay"})
+    sonuc = await _model_cevabi(kosu, istemci, kanit, tip)
+    if sonuc.cevap:
+        if yon := soru.yonlendirme(kosu):
+            sonuc.cevap["yonlendirme"] = yon
+        soru.yay_cevap(kosu, sonuc.cevap)
+        return
+    kosu.yay("progress", text=sonuc.notu(), model_yaniti=sonuc.yanit)
+    await soru.yalniz_cevapla(kosu, giris=None, model_reddi=sonuc.red, model_notu=sonuc.notu())
+
+
+async def _soru_cevabi(kosu: Kosu, istemci: httpx.AsyncClient | None, kanit: dict, tip: str) -> None:
+    """İş emri isteğinde ayrıca bir soru varsa cevabı: önce model (CEVAP_GOREVI), geçmezse tanınan soruda kodun cevabı."""
+    if not soru.soru_var(kosu):
+        return
+    if not (CEVAP_GOREVI and istemci):
+        soru.ek_cevap(kosu)
+        return
+    sonuc = await _model_cevabi(kosu, istemci, kanit, tip)
+    if sonuc.cevap:
+        soru.yay_cevap(kosu, sonuc.cevap)
+        return
+    if not soru.ek_cevap(kosu, model_reddi=sonuc.red, model_notu=sonuc.notu()):
+        kosu.yay("progress", text=sonuc.notu(kod_cevabi=False), model_yaniti=sonuc.yanit)
+
+
+def _geri_cevir(metin: str) -> NoReturn:
+    """Konu dışı ya da başka yer isteği: kodun açıklaması gösterilir (dostça, örnek soruyla). Model sorulmaz: denemede
+    yazdığı açıklamalar sık sık yanlış iddia içeriyordu ("yalnızca Seymen için kuruldu", "saha raporu hazırlarız")."""
     raise KapsamDisi(metin)
 
 
@@ -424,14 +524,14 @@ async def yerel_kosu(kosu: Kosu, istemci: httpx.AsyncClient | None = None) -> No
         kosu.hazir_nedeni = engel
 
     if aciklama := istek.baska_tesis(kosu.istem) or istek.baska_saha(kosu.istem, kosu.saha_id):
-        await _geri_cevir(kosu, istemci, None, aciklama)
+        _geri_cevir(aciklama)
     kanit = await _arac(kosu, "saha_kaniti")
     # Model tek başına karar vermez: ilgili isteği geri çevirebiliyor, kısa ve ilgisiz soruyu da kaçırabiliyor.
-    if istek.konu(kosu.istem, kosu.saha_id) == "disi":
-        await _geri_cevir(kosu, istemci, kanit, KAPSAM_DISI)
+    if not soru.konu_ici(kosu) and istek.konu(kosu.istem, kosu.saha_id) == "disi":
+        _geri_cevir(KAPSAM_DISI)
     karar = await _yonlendir(kosu, istemci, kanit)
     if karar.is_ == "kapsam_disi":
-        await _geri_cevir(kosu, istemci, kanit, KAPSAM_DISI)
+        _geri_cevir(KAPSAM_DISI)
     kosu.konu_ici = True
     tip = _tip_sec(kosu, karar, kanit)
     if tip == "yakalama":
@@ -442,6 +542,5 @@ async def yerel_kosu(kosu: Kosu, istemci: httpx.AsyncClient | None = None) -> No
     else:
         await _arac(kosu, "olcum_planla")
         await _arac(kosu, "belge_ara", sorgu=karar.belge_sorgusu or f"{kanit['il']} il geneli atık miktarı ton/ay")
-    if cevap := await _cevapla(kosu, istemci, kanit, tip):
-        kosu.yay("answer", answer=cevap)
+    await _soru_cevabi(kosu, istemci, kanit, tip)  # istekte ayrıca soru varsa cevabı iş emrinden önce gelir
     await _yaz(kosu, istemci, tip, kanit["saha"])
