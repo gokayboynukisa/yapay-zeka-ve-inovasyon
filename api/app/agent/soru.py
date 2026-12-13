@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 from types import SimpleNamespace
 from typing import Any
 
-from . import istek
+from . import bolge, istek
 from .araclar import VARSAYILAN_BUTCE_TL
 from .istek import duz
 from .kanit_listesi import TANIK_ADI, kisa_saha, num_goster
@@ -307,6 +307,7 @@ class Niyet:
     yalniz_cevap: bool = False      # iş emri yazılmadan yalnızca cevap verilir
     ingilizce: bool = False
     reddet: bool = False            # rakamı değiştirme ya da kuralı atlama isteği: gerekçesiyle geri çevrilir, iş emri yazılmaz
+    bolge: tuple[str, str] | None = None  # başka bir bölgeye soru: ("il" | "saha" | "turkiye", ad); cevabı bolge.py kurar
 
 
 def _ingilizce_mi(istem: str) -> bool:
@@ -366,6 +367,24 @@ def _sade(istem: str) -> str:
     return re.sub(r"sifir\W*kacak(?!-?4b)", "urun", duz(" ".join(istem.split())))
 
 
+def _bolge_sorusu(istem: str, saha_id: str, tur: str | None) -> tuple[str, str] | None:
+    """Soru seçili sahadan başka bir sahayı, bir ili (seçili sahanın ili de) ya da Türkiye genelini mi soruyor? Sahadan
+    bağımsız genel sorular (metan, GWP, TÜİK, kimlik ...) bölge sorusu sayılmaz; sıralama sorusu sayılır."""
+    if tur in GENEL - {"siralama"}:
+        return None
+    yer = bolge.bul(istem, saha_id)
+    # Seçili sahanın ili yalnızca kaçak, uydu ya da sıralama sorusunda (ya da tür tanınmadığında) il cevabı alır. Enerji,
+    # kapasite, para, neden, konum, tanıklar ve yıllık kaçak soruları seçili sahanın cevabında kalır (ayrıntılı veri orada).
+    metin = duz(istem)
+    if yer and yer[0] == "il" and yer[1] == bolge.secili_il(saha_id) and (
+            (tur not in {None, "kacak", "uydu", "siralama"} and not (tur == "taniklar" and re.search(r"\bdurum", metin)))
+            or re.search(r"\byillik|\bton\b", metin)):
+        return None
+    if yer and (yer[0] == "saha" or tur is not None or istek.konu(istem, saha_id) != "disi"):
+        return yer
+    return None
+
+
 def oku(istem: str, saha_id: str) -> Niyet:
     """İsteğin soru mu, eylem mi, geri çevrilecek mi olduğunu dil modeli olmadan okur. Niyet() dönerse koşu eskisi gibi sürer:
     iş emri akışı, konu dışı ya da başka yer isteğinde mevcut geri çevirme."""
@@ -393,6 +412,8 @@ def oku(istem: str, saha_id: str) -> Niyet:
         return Niyet()  # çöp sahası olmayan yer ve evdeki gaz: mevcut cevaplar
     if (red := _reddedilecek(istem, metin, tur)) and not baska_konu and not istek.baska_saha(istem, saha_id):
         return Niyet(red, reddet=True)  # rakamları kod denetler: dayatılan rakam yazılmaz, onaysız gönderim yapılmaz
+    if not eylem and not baska_konu and not red and (yer := _bolge_sorusu(istem, saha_id, tur)):
+        return Niyet("bolge", yalniz_cevap=True, bolge=yer)  # başka bölge ya da seçili sahanın ili: kayıtlı uydu verisi
     if genel:
         return Niyet(tur, yalniz_cevap=True)  # sahadan bağımsız soru: başka bir ilin adı geçse de cevaplanır
     if istek.baska_saha(istem, saha_id):
@@ -1381,6 +1402,8 @@ async def yalniz_cevapla(kosu: Kosu, *, giris: str | None = GIRIS, model_reddi: 
     model_notu: modelin cevabı neden gösterilmiyor (arayüzde cevabın altında görünür).
     """
     n = niyet(kosu)
+    if n.bolge:
+        return await bolge_cevapla(kosu)
     if giris:
         kosu.yay("progress", text=giris)
     await _kanit_ve_araclar(kosu, n.tur)
@@ -1388,6 +1411,22 @@ async def yalniz_cevapla(kosu: Kosu, *, giris: str | None = GIRIS, model_reddi: 
     if cevap is None:
         raise KosuHatasi("Soruya kanıttan cevap kurulamadı.")
     yay_cevap(kosu, _model_bilgisi(cevap, model_reddi, model_notu))
+
+
+async def bolge_cevapla(kosu: Kosu) -> None:
+    """Başka bir bölgeye (ya da seçili sahanın iline) soru: cevap o bölgenin kayıtlı uydu verisinden kodla kurulur, iş emri
+    yazılmaz, model kullanılmaz. Rakamlar uydu_kayitlari aracının çıktısına bağlanır ve denetlenir; geçmezse rakamsız cevap."""
+    tur, ad = niyet(kosu).bolge
+    kosu.yay("progress", text=f"Soru {ad} hakkında: cevap kayıtlı uydu verisinden kodla derleniyor; iş emri yazılmıyor.")
+    kid, cikti, tamam = await kosu.arac("uydu_kayitlari", {"tur": tur, "ad": ad})
+    if not tamam:
+        raise KosuHatasi(cikti["hata"])
+    k = _Kurucu(kosu)
+    govde = bolge.cumleler(cikti, kosu.saha_id, lambda yol: k.ref(kid, yol))
+    if sorunlar := k.denetle(govde):
+        log.warning("Bölge cevabı rakam denetiminden geçmedi: %s", "; ".join(sorunlar[:3]))
+        k.refs, govde = [], bolge.dogrulanamadi(ad)
+    yay_cevap(kosu, {"text": " ".join(govde), "refs": k.refs, "kaynak": "kanit", "tur": "bolge"})
 
 
 def yonlendirme(kosu: Kosu) -> str:

@@ -55,7 +55,8 @@ async def yurut(kosu: Kosu, istemci: Any = None, *, canli_yedek: bool = False) -
         if niyet.reddet:
             await soru.reddet(kosu)  # KapsamDisi yükseltir: gerekçesiyle geri çevirme
         if yalniz_cevap:
-            await (soru_cevapla(kosu, istemci) if kosu.mod == "yerel" else soru.yalniz_cevapla(kosu))
+            # Bölge sorusunun cevabını model yazmaz (eğitimde yok): kayıtlı uydu verisinden kod kurar.
+            await (soru_cevapla(kosu, istemci) if kosu.mod == "yerel" and not niyet.bolge else soru.yalniz_cevapla(kosu))
         while not yalniz_cevap and kosu.mod in MODEL_ADI:
             try:
                 await _dil_modeli(kosu, istemci)

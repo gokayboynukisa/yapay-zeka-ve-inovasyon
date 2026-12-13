@@ -14,7 +14,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from ..contracts import AgentEvent, Claim, Num, PlanItem, VerifyIssue, VerifyResult, WorkOrder
-from .araclar import ARACLAR, AracHatasi, IsEmriGonder, calistir
+from .araclar import ARACLAR, KOD_ARACLARI, AracHatasi, IsEmriGonder, calistir
 from .sayilar import tr_para
 from .verifier import TASLAK, verify, yol_coz
 
@@ -88,9 +88,10 @@ class Kosu:
         self.yay("tool_call", tool_call_id=kimlik, name=ad, input=ham_girdi)
         basla = time.monotonic()
         try:
-            if ad not in ARACLAR:
+            sinif = ARACLAR.get(ad) or KOD_ARACLARI.get(ad)
+            if sinif is None:
                 raise AracHatasi(f"Bilinmeyen araç: {ad}")
-            girdi = ARACLAR[ad].model_validate(ham_girdi)
+            girdi = sinif.model_validate(ham_girdi)
             if isinstance(girdi, IsEmriGonder):
                 cikti, tamam = self._is_emri_gonder(girdi)
             else:

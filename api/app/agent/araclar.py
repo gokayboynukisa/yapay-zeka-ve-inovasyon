@@ -75,6 +75,16 @@ ARACLAR: dict[str, type[Girdi]] = {
 }
 
 
+class UyduKayitlari(Girdi):
+    """Bir ilin, bir sahanın ya da Türkiye'nin Carbon Mapper kayıtları (data/sites.json). Yalnızca kod çağırır (bolge.py)."""
+    tur: Literal["il", "saha", "turkiye"]
+    ad: str
+
+
+# Dil modeline sunulmayan, yalnızca kodun çağırdığı araçlar; arac_semalari() bunları içermez.
+KOD_ARACLARI: dict[str, type[Girdi]] = {"uydu_kayitlari": UyduKayitlari}
+
+
 def _sade_sema(dugum: Any, tanimlar: dict) -> Any:
     """Pydantic şemasındaki $ref'leri açar ve başlıkları atar."""
     if isinstance(dugum, list):
@@ -209,4 +219,7 @@ def calistir(ad: str, girdi: Girdi, saha_id: str, istem: str) -> dict:
             return olcum_planla(saha_id)
         case BelgeAra():
             return belge_ara(girdi)
+        case UyduKayitlari():
+            from . import bolge
+            return bolge.kayitlar(girdi.tur, girdi.ad)
     raise AracHatasi(f"Bilinmeyen araç: {ad}")

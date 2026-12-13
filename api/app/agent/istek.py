@@ -281,4 +281,6 @@ def baska_saha(istem: str, saha_id: str) -> str | None:
     sekmeli = {ad for s in sahalar if s.has_detail for ad in (s.name.split()[0], s.province)}
     yol = f"{baska} için üstteki sekmeyi açın." if baska in sekmeli else f"{baska} için ayrıntılı kanıt yok."
     ad = secili.name.split()[0]
-    return f"Bu ekran {ad} içindir; {yol} Burada {ad} için soru sorabilirsiniz, örneğin “Ne kadar metan kaçıyor?”"
+    from . import bolge  # bolge bu modülü kullanır
+    ozet = bolge.ozet_cumlesi(baska)  # bölgenin kayıtlı uydu özeti; rakamları denetimden geçmezse eklenmez
+    return f"Bu ekran {ad} içindir; {yol}{f' {ozet}' if ozet else ''} Burada {ad} için soru sorabilirsiniz, örneğin “Ne kadar metan kaçıyor?”"

@@ -222,7 +222,7 @@ def test_sorusuz_is_emri_isteginde_cevap_istenmez():
 @pytest.mark.parametrize("saha, istem, metin", [
     ("seymen", "Python'da bir liste nasıl sıralanır?", yerel.KAPSAM_DISI),
     ("karabuk", "Kardemir'in metan salımı ne kadar?", istek.baska_tesis("Kardemir'in metan salımı ne kadar?")),
-    ("seymen", "Karabük'te durum ne?", istek.baska_saha("Karabük'te durum ne?", "seymen")),
+    ("seymen", "Karabük için iş emri yaz", istek.baska_saha("Karabük için iş emri yaz", "seymen")),
     ("seymen", "Evde gaz kokusu var, ne yapayım?", istek.EV_GAZI_CEVABI),
 ])
 def test_geri_cevirmeyi_kod_yazar_model_sorulmaz(saha, istem, metin):
@@ -233,8 +233,9 @@ def test_geri_cevirmeyi_kod_yazar_model_sorulmaz(saha, istem, metin):
 
 
 def test_baska_saha_aciklamasi_ornek_soru_verir():
-    assert istek.baska_saha("Karabük'te durum ne?", "seymen") == (
-        "Bu ekran Seymen içindir; Karabük için üstteki sekmeyi açın. Burada Seymen için soru sorabilirsiniz, örneğin “Ne kadar metan kaçıyor?”")
+    assert istek.baska_saha("Karabük için iş emri yaz", "seymen") == (
+        "Bu ekran Seymen içindir; Karabük için üstteki sekmeyi açın. Uydu kayıtlarında Karabük'te metan bulutu yok; bu, kaçak "
+        "olmadığı anlamına gelmez, uydu her sahayı her gün görmez. Burada Seymen için soru sorabilirsiniz, örneğin “Ne kadar metan kaçıyor?”")
 
 
 # --- yönlendirme ------------------------------------------------------------------------------------------------------

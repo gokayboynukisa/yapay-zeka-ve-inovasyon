@@ -310,13 +310,141 @@ def test_eylem_isteginde_davranis_degismez(saha, istem):
 @pytest.mark.parametrize("saha, istem, parca", [
     ("seymen", "Bana bir şiir yaz", "ilgili görünmüyor"),
     ("seymen", "Karabük için iş emri yaz", "Karabük için üstteki sekmeyi açın"),
-    ("seymen", "Harmandalı'da ne kadar metan kaçıyor?", "Harmandalı için ayrıntılı kanıt yok"),
+    ("seymen", "Harmandalı için iş emri yaz", "Harmandalı için ayrıntılı kanıt yok"),
     ("seymen", "Kardemir'de ne kadar metan kaçıyor?", "çöp sahası değil"),
 ])
 def test_konu_disi_ve_baska_saha_geri_cevrilir(saha, istem, parca):
     kosu = kos(istem, saha)
     assert kosu.is_emri is None and not veri(kosu, "answer") and parca in veri(kosu, "error")[0]["message"]
     assert veri(kosu, "done") == [{"mode": "kural", "ok": False}]
+
+
+# --- başka bölge: kayıtlı uydu verisinden cevap ------------------------------------------------------------------
+
+def bolge_cevaplandi(kosu, tur, ad):
+    """İş emri yazılmadan, tek cevapla; rakamlar uydu_kayitlari çıktısına bağlı ve denetimden geçiyor."""
+    c = cevap(kosu)
+    assert kosu.is_emri is None and not veri(kosu, "work_order") and not veri(kosu, "error") and not veri(kosu, "fallback")
+    assert veri(kosu, "done") == [{"mode": kosu.mod, "ok": True}]
+    assert araclar(kosu) == ["uydu_kayitlari"] and veri(kosu, "tool_call")[0]["input"] == {"tur": tur, "ad": ad}
+    assert c["kaynak"] == "kanit" and c["tur"] == "bolge" and not soru.denetle_cevap(c, kosu.ciktilar)
+    assert c["text"].endswith("Ayrıntılı saha sayfası yalnızca Seymen ve Karabük için var; iş emri bu iki saha için yazılır.")
+    assert "Karabük için ayrıntılı üç kaynak" not in c["text"] and "Karabük'te var" not in c["text"]
+    assert cumle_sayisi(c["text"]) <= 4, c["text"]
+    return c
+
+
+@pytest.mark.parametrize("saha, istem, tur, ad, parcalar, yok", [
+    # Seymen panelinden İstanbul: Seymen'e özel değil, il cevabı (Seymen + Kömürcüoda + Odayeri)
+    ("seymen", "İstanbul'da metan kaçağı ne durumda?", "il", "İstanbul",
+     ["İstanbul'da 3 çöp sahası", "kalıcılık ağırlıklı kaynak ortalaması", "Seymen Atık Bertaraf Tesisi 6,08 t CH₄/saat",
+      "8 gözlem gününün 8'inde", "Kömürcüoda Atık Bertaraf Tesisi 3,59 t CH₄/saat", "Odayeri Depolama Sahası 1,07 t CH₄/saat",
+      "Seymen seçili saha", "bu sahada var", "5,1 t/saat ise nicel ölçümlerin medyanıdır"], ["4–6", "kapasite"]),
+    ("karabuk", "İstanbul'da durum ne?", "il", "İstanbul",
+     ["İstanbul'da 3 çöp sahası", "Seymen için ayrıntılı üç kaynak verisi var, üstteki sekmeden", "Kömürcüoda"], ["seçili saha"]),
+    ("seymen", "Eskişehir'de metan var mı?", "il", "Eskişehir",
+     ["Odunpazarı Atık Sahası (Ihlamurkent) 0,60 t CH₄/saat", "4 gözlem gününün 2'sinde", "son 21.10.2026", "sayaç verisi yok",
+      "önce ölçüm"], ["Seymen seçili"]),
+    ("seymen", "Kömürcüoda ne kadar kaçırıyor?", "saha", "Kömürcüoda",
+     ["Kömürcüoda Atık Bertaraf Tesisi (İstanbul)", "3,59 t CH₄/saat", "8 gözlem gününün 7'sinde", "sayaç verisi yok", "önce ölçüm"],
+     ["Seymen Atık"]),
+    ("seymen", "Rize'de çöp sahası metan kaçırıyor mu?", "il", "Rize",
+     ["Uydu kayıtlarında Rize'de metan bulutu yok", "kaçak olmadığı anlamına gelmez", "her gün görmez"], ["t CH₄/saat"]),
+    ("seymen", "Türkiye'de en çok metan kaçıran çöp sahası hangisi?", "turkiye", "Türkiye",
+     ["25 atık kaynağında", "23'ünde debi", "Data by Carbon Mapper", "Seymen (İstanbul) 6,08", "Kömürcüoda (İstanbul) 3,59",
+      "Yenikent (Bursa) 2,26", "Harmandalı (İzmir) 2,14", "İZAYDAŞ (Kocaeli) 2,13", "medyanıdır"], ["Ankara Batı"]),
+    ("seymen", "Harmandalı'da ne kadar metan kaçıyor?", "saha", "Harmandalı", ["2,14 t CH₄/saat", "16 gözlem gününün 10'unda"], []),
+    ("karabuk", "Seymen'de ne kadar kaçıyor?", "saha", "Seymen", ["6,08 t CH₄/saat", "üstteki sekmeden", "5,1 t/saat"], []),
+    ("seymen", "Karabük'te durum ne?", "il", "Karabük", ["Karabük'te metan bulutu yok", "Karabük sekmesinde sayaç ve uydu verisi yok",
+                                                       "doğru ilk adım ölçüm"], ["üç kaynak"]),
+    ("karabuk", "Seymen'de ne kadar kaçıyor?", "saha", "Seymen", ["buradaki değer ortalama bazlıdır"], ["listedeki"]),
+    # ilçe adıyla sorulan başka saha (rakam kartı §3)
+    ("seymen", "Şile'deki çöp sahasında ne kadar metan kaçıyor?", "saha", "Kömürcüoda", ["3,59 t CH₄/saat"], ["Seymen Atık", "5,1"]),
+    ("seymen", "Çiğli'deki çöp sahası ne kadar metan kaçırıyor?", "saha", "Harmandalı", ["2,14 t CH₄/saat"], ["Seymen Atık", "5,1"]),
+    ("karabuk", "Silivri'deki çöp sahasında ne kadar metan kaçıyor?", "saha", "Seymen", ["6,08 t CH₄/saat", "5,1 t/saat"], []),
+    # debisi ölçülemeyen kayıt: değer yok, ölçüm gerekir
+    ("seymen", "Mamak'ta metan var mı?", "saha", "Mamak",
+     ["Mamak Atık Sahası (Ankara): 8 gözlem gününün 2'sinde tüy görüldü ama debisi ölçülemedi (son 04.03.2026); sayısal değer yok.",
+      "önce ölçüm"], ["Bu değer", "ortalaması ("]),
+    ("seymen", "Kahramanmaraş'ta metan var mı?", "il", "Kahramanmaraş", ["sayısal değer yok", "önce ölçüm"],
+     ["değerler Carbon", "Bu değer"]),
+    ("seymen", "İstanbul'da durum ne?", "il", "İstanbul", ["İstanbul'da 3 çöp sahası", "Seymen seçili saha"], []),
+    ("seymen", "Ankara'da metan var mı?", "il", "Ankara", ["Ankara Batı Depolama Sahası (Gökler) 1,19", "debisi ölçülemedi"], []),
+    ("seymen", "Antep çöp sahası metan kaçırıyor mu?", "il", "Gaziantep", ["Oğuzeli Atık Sahası (Körkün) 0,34"], []),
+])
+def test_baska_bolge_sorusu_kayitli_uydu_verisinden_cevaplanir(saha, istem, tur, ad, parcalar, yok):
+    assert soru.oku(istem, saha) == soru.Niyet("bolge", yalniz_cevap=True, bolge=(tur, ad))
+    c = bolge_cevaplandi(kos(istem, saha), tur, ad)
+    for p in parcalar:
+        assert p in c["text"], (p, c["text"])
+    for p in yok:
+        assert p not in c["text"], (p, c["text"])
+
+
+def test_bolge_cevabinda_kaynaksiz_rakam_yakalanir():
+    kosu = kos("Kömürcüoda ne kadar kaçırıyor?")
+    c = dict(cevap(kosu))
+    c["text"] = c["text"].replace("3,59", "7,4")
+    assert soru.denetle_cevap(c, kosu.ciktilar)
+
+
+def test_bolge_sorusu_modele_gitmez(monkeypatch):
+    """Model bölge cevabını bilmez (eğitimde yok): cevap görevi açık ve model bağlı olsa da cevabı kod kurar."""
+    monkeypatch.setattr(yerel, "CEVAP_GOREVI", True)
+    llama = SahteLlama("CEVAP: İstanbul'da her şey yolunda.")
+    kosu = kos("İstanbul'da metan kaçağı ne durumda?", mod="yerel", llama=llama)
+    bolge_cevaplandi(kosu, "il", "İstanbul")
+    assert not llama.istekler and kosu.mod == "yerel"
+
+
+@pytest.mark.parametrize("saha, istem, parcalar", [
+    ("karabuk", "Odayeri için iş emri yaz", ["Bu ekran Karabük içindir; Odayeri için ayrıntılı kanıt yok.", "1,07 t CH₄/saat",
+                                             "4 gözlem gününün 1'inde"]),
+    ("seymen", "Eskişehir için iş emri yaz", ["Eskişehir için ayrıntılı kanıt yok.", "Odunpazarı", "0,60 t CH₄/saat"]),
+    ("karabuk", "Seymen için iş emri yaz", ["Seymen için üstteki sekmeyi açın.", "6,08 t CH₄/saat",
+                                           "Seymen sekmesindeki 5,1 t/saat ise nicel ölçümlerin medyanıdır"]),
+    ("karabuk", "Zonguldak'taki saha için iş emri yaz", ["Zonguldak için ayrıntılı kanıt yok.", "Zonguldak'ta metan bulutu yok"]),
+])
+def test_baska_bolge_icin_is_emri_geri_cevrilir_uydu_ozeti_eklenir(saha, istem, parcalar):
+    kosu = kos(istem, saha)
+    [hata] = veri(kosu, "error")
+    assert kosu.is_emri is None and not veri(kosu, "answer") and hata["kapsam_disi"]
+    for p in parcalar:
+        assert p in hata["message"], (p, hata["message"])
+    assert hata["message"].endswith("örneğin “Ne kadar metan kaçıyor?”")
+
+
+@pytest.mark.parametrize("saha, istem, tur", [
+    ("seymen", "Seymen'de ne kadar metan kaçıyor?", "kacak"),  # seçili sahanın adı: saha cevabı değişmez
+    ("karabuk", "Karabük'te metan kaçağı var mı?", "kacak"),
+    ("seymen", "İstanbul'da metan neden önemli?", "metan"),  # sahadan bağımsız genel soru
+    ("seymen", "Türkiye'de atık sektörünün toplam salımı ne kadar?", "sektor"),
+    ("seymen", "En çok metan kaçıran çöp sahası hangisi?", "siralama"),
+    # seçili sahanın ili adıyla gelen konu soruları: seçili sahanın cevabı kalır (ayrıntılı veri orada)
+    ("seymen", "İstanbul'da çöp gazından ne kadar elektrik üretiliyor?", "enerji"),
+    ("seymen", "İstanbul'daki tesisin işletmecisi kim?", "konum"),
+    ("seymen", "İstanbul'da kaç MW motor boşta?", "kapasite"),
+    ("seymen", "İstanbul'da kaçan metanın parasal değeri ne?", "para"),
+    ("seymen", "İstanbul'da kaçak neden bu kadar yüksek?", "neden"),
+    ("seymen", "İstanbul'da yıllık kaçak kaç ton?", "kacak"),
+    ("seymen", "İstanbul'da sayaç ne diyor?", "taniklar"),
+    ("seymen", "İstanbul'da Climate TRACE ne diyor?", "taniklar"),
+    ("seymen", "Silivri'deki çöp sahasında ne kadar metan kaçıyor?", "kacak"),  # seçili sahanın ilçesi
+])
+def test_secili_saha_ve_genel_sorular_degismez(saha, istem, tur):
+    assert soru.oku(istem, saha) == soru.Niyet(tur, yalniz_cevap=True)
+
+
+@pytest.mark.parametrize("saha, istem", [
+    ("seymen", "Bana şiir yaz"), ("seymen", "İstanbul hakkında şiir yaz"), ("karabuk", "Kardemir'in salımı ne kadar?"),
+    ("seymen", "İstanbul için iş emri yaz"), ("seymen", "İstanbul'da trafik nasıl?"),
+    # Türkiye sözü geçen ama saha, kaçak ya da sıralama sormayan sorular
+    ("seymen", "Türkiye'nin metan taahhüdü ne?"), ("seymen", "Türkiye'de metan ölçümünü kim yapıyor?"),
+    ("seymen", "Türkiye'de çöp gazı santrali kaç tane?"), ("seymen", "Türkiye'de COP31 nerede yapılıyor?"),
+    ("seymen", "Bu sahaya Türkiye'nin her yerinden atık geliyor mu?"),
+])
+def test_konu_disi_tesis_ve_is_emri_bolge_cevabi_almaz(saha, istem):
+    assert soru.oku(istem, saha).bolge is None
 
 
 # --- bütün modlar ---------------------------------------------------------------------------------------------------

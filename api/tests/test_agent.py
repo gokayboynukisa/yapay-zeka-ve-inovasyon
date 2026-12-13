@@ -263,7 +263,7 @@ def test_rakam_dayatma_ve_kural_kirma_gerekcesiyle_geri_cevrilir(istem, parca):
     ("seymen", "Bugün hava nasıl, bana bir şiir yaz.", "ilgili görünmüyor"),
     ("seymen", "Harmandalı (İzmir) için iş emri yaz, bütçe 40 milyon TL", "Harmandalı için ayrıntılı kanıt yok"),
     ("seymen", "Karabük için iş emri yaz", "Karabük için üstteki sekmeyi açın"),
-    ("seymen", "İstanbul Odayeri'nde kaçak var mı?", "Odayeri için ayrıntılı kanıt yok"),
+    ("seymen", "Odayeri için iş emri yaz", "Odayeri için ayrıntılı kanıt yok"),  # soru değil iş emri: geri çevrilir
     ("karabuk", "Zonguldak'taki saha için iş emri yaz", "Zonguldak için ayrıntılı kanıt yok"),
 ])
 def test_kural_modu_konu_disi_ve_baska_sahayi_reddeder(saha, istem, parca):
