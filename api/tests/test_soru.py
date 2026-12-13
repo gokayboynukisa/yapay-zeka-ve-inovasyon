@@ -250,7 +250,7 @@ def test_sayac_bandi_ile_uydu_medyani_ayni_cumlede_yazilmaz():
 @pytest.mark.parametrize("istem, tur, parcalar", [
     ("merhaba", "selam", ["Merhaba!", "üç tanık", "sayaç var, uydu var, model var", "Örnek:"]),
     ("Bu proje ne işe yarıyor?", "proje", ["üç tanığı uzlaştırarak", "ölçüm iş emri", "doğrulayıcıdan geçer"]),
-    ("Sen hangi yapay zeka modelisin?", "kimlik", ["SifirKacak-4B", "Qwen3-4B", "QLoRA", "5.000 örnek", "79 dakika", "%41,8'den %97,3'e",
+    ("Sen hangi yapay zeka modelisin?", "kimlik", ["SifirKacak-4B", "Qwen3-4B", "ince ayarla (fine-tuning)", "5.000 örnek, 79 dk", "3.000 soru-cevap", "%41,8'den %97,3'e",
                                                    "Claude yalnızca yedektir"]),
     ("Ne sorabilirim?", "yardim", ["soru sorabilir", "Örnek:"]),
     ("teşekkürler", "tesekkur", ["Rica ederim"]),

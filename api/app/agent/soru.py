@@ -64,6 +64,9 @@ BILGI = {b.kimlik: b for b in (
     Bilgi("DM01_SONRA", {"value": 0.973, "unit": "oran"}, _DM),
     Bilgi("DM03_ORNEK", {"value": 5000, "unit": ""}, _DM),
     Bilgi("DM03_DAKIKA", {"value": 79, "unit": ""}, _DM),
+    Bilgi("EG2_ORNEK", {"value": 3000, "unit": ""}, "egitim/dil/sonuclar/egitim2_ozet.json: ikinci tur, soru-cevap örneği"),
+    Bilgi("EG2_DAKIKA", {"value": 36, "unit": ""}, "egitim/dil/sonuclar/egitim2_ozet.json: 36,4 dk"),
+    Bilgi("EG3_DAKIKA", {"value": 36, "unit": ""}, "egitim/dil/sonuclar/egitim3_ozet.json: 36,1 dk"),
     Bilgi("PARAMETRE", {"value": 4e9, "unit": ""}, "Qwen3-4B tabanı: yaklaşık 4 milyar parametre (modelin adındaki 4B)"),
     Bilgi("U06", {"value": 7.45, "unit": "t CH4/saat"}, _U06),
     Bilgi("U06_N", {"value": 3, "unit": ""}, _U06),
@@ -1071,7 +1074,8 @@ _BASKA_MODEL = (("ChatGPT", r"\bchat ?gpt"), ("GPT", r"\bgpt"), ("Claude", r"\bc
 
 def _kimlik(k: _Kurucu) -> list[str]:
     q = k.metin
-    k.kullan(BILGI["DM03_ORNEK"], BILGI["DM03_DAKIKA"], BILGI["DM01_ONCE"], BILGI["DM01_SONRA"])
+    k.kullan(BILGI["DM03_ORNEK"], BILGI["DM03_DAKIKA"], BILGI["EG2_ORNEK"], BILGI["EG2_DAKIKA"], BILGI["EG3_DAKIKA"],
+             BILGI["DM01_ONCE"], BILGI["DM01_SONRA"])
     bas = "Ben SIFIR KAÇAK'ın ajanıyım"
     if baska := next((ad for ad, desen in _BASKA_MODEL if re.search(desen, q)), None):
         bas = f"Hayır, {baska} {'kullanmıyoruz' if re.search(r'kullan', q) else 'değilim'}: ben SIFIR KAÇAK'ın ajanıyım"
@@ -1083,8 +1087,9 @@ def _kimlik(k: _Kurucu) -> list[str]:
     if re.search(r"\bparametre|\bkac b\b|\bboyut", q):
         k.kullan(BILGI["PARAMETRE"])
         taban = "yaklaşık 4 milyar parametreli Qwen3-4B tabanından"
-    return [f"{bas}; iş emri metnini kendi modelimiz SifirKacak-4B yazar: {taban} QLoRA ile 5.000 örnekle, bir dizüstü bilgisayarda "
-            "(RTX 5060) 79 dakikada ince ayarlandı.",
+    return [f"{bas}; metni kendi ince ayarladığımız model SifirKacak-4B yazar: {taban} bir dizüstü bilgisayarda (RTX 5060) "
+            "ince ayarla (fine-tuning) eğitildi: önce iş emri yazma (5.000 örnek, 79 dk), sonra soruya cevap (3.000 soru-cevap, 36 dk) "
+            "ve zayıf soru türleri (36 dk).",
             "Rakamları model değil kod yerleştirir ve doğrulayıcı denetler; iş emri yazma sınavında kurallara uygunluk %41,8'den %97,3'e çıktı.",
             "Claude yalnızca yedektir: model bağlı değilse daha önce yazdığı metinler kullanılır; modelin cevabı denetimden geçmezse "
             "cevabı kod kanıttan derler."]
