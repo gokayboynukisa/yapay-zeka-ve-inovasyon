@@ -348,3 +348,14 @@ def test_denetim_sorunu_yakalar(ham, tur, tip, parca):
 ])
 def test_sorunun_odagina_uymayan_cevap_reddedilir(ham, tur, istem, parca):
     assert any(parca in s for s in sorunlar(ham, tur, istem=istem)), sorunlar(ham, tur, istem=istem)
+
+
+def test_egitimde_gorulmeyen_sozcuk_reddedilir():
+    """Model bazen var olmayan ya da eğitimde hiç kurmadığı sözcük yazıyor ("azımlar", "değeril"); bu cevap gösterilmez."""
+    from app.agent.cevap_denetimi import yabanci_sozler
+    kanit = {"K1": ("uydu ölçümlerinin medyanı", "5,1 t CH₄/saat")}
+    assert yabanci_sozler("Uydu ölçümlerinin medyanına göre {K1} metan havaya kaçıyor.", kanit, "Ne kadar metan kaçıyor?") == []
+    assert yabanci_sozler("Tanıklar toplanır; çakmak gibi azımlar sahada.", kanit, "Nasıl çalışıyor?") == ["azımlar"]
+    assert yabanci_sozler("Uydu kaçağın medyanı {K1} değeril.", kanit, "ne kadar kaciyo") == ["değeril"]
+    # sorudaki ve kanıttaki sözcükler bilinen sayılır
+    assert yabanci_sozler("Kömürcüoda için kayıt yok.", kanit, "Kömürcüoda ne kadar kaçırıyor?") == []

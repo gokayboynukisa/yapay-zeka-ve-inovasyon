@@ -8,7 +8,9 @@ yerel.cevap_coz önce biçimi (tek satır "CEVAP: ", en çok üç cümle), rakam
 - dil: İngilizce cümle, kod artığı, yarım cümle, tekrar, "{" artığı ve aynı cevapta çelişen iki ifade yoktur;
 - adlandırma: her yer tutucunun hemen yanındaki söz kanıt etiketine uyar ("toplanması beklenen gaz {K2}" reddedilir);
 - yer: istekte ve seçili sahada geçmeyen bir il ya da saha adı yazılmaz;
-- bilgi: bilinen yanlışlar ("metan sera gazı değil", "metan kokar") ve sahanın kanıtıyla çelişen hüküm reddedilir.
+- bilgi: bilinen yanlışlar ("metan sera gazı değil", "metan kokar") ve sahanın kanıtıyla çelişen hüküm reddedilir;
+- sözcük: her sözcük modelin eğitim cevaplarında (cevap_sozlugu.txt), soruda ya da kanıt listesinde geçer; uydurma ya da bozuk
+  sözcük ("azımlar", "değeril") ve eğitimde hiç kurulmamış cümle böylece yakalanır.
 Sorunlar kısa Türkçe gerekçelerdir; ilki arayüzde "Modelin cevabı denetimden geçmedi (gerekçe)" diye görünür.
 """
 from __future__ import annotations
@@ -16,6 +18,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 from functools import cache
+from pathlib import Path
 
 from .cumle_denetimi import YAKIN, Kanit, cumleler, kucuk
 from .istek import _ILLER, _geciyor, duz
@@ -280,6 +283,33 @@ def _beklenen_soz(tur: str | None, istem: str) -> str | None:
     return TUR_SOZU.get(tur or "")
 
 
+# --- sözcük ---------------------------------------------------------------------------------------------------------
+
+_SOZLUK_DOSYASI = Path(__file__).with_name("cevap_sozlugu.txt")
+
+
+@cache
+def _sozluk() -> frozenset[str]:
+    """Eğitim cevaplarının sözcükleri. Dosya yoksa denetim kapanır (boş küme)."""
+    try:
+        satirlar = _SOZLUK_DOSYASI.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return frozenset()
+    return frozenset(s.strip() for s in satirlar if s.strip() and not s.startswith("#"))
+
+
+def yabanci_sozler(ham: str, kanit: Kanit, istem: str = "") -> list[str]:
+    """Modelin cevabında, eğitim cevaplarında, soruda ve kanıt listesinde hiç geçmeyen sözcükler (en az üç harf)."""
+    sozluk = _sozluk()
+    if not sozluk:
+        return []
+    bilinen = set(re.findall(r"[^\W\d_]+", kucuk(istem)))
+    for etiket, deger in kanit.values():
+        bilinen |= set(re.findall(r"[^\W\d_]+", kucuk(f"{etiket} {deger}")))
+    bilinen |= set(re.findall(r"[^\W\d_]+", kucuk(" ".join(_OZEL_AD.pattern.split("|")))))
+    return sorted({s for s in re.findall(r"[^\W\d_]+", _yalin(ham)) if len(s) >= 3 and s not in sozluk and s not in bilinen})
+
+
 def cevap_sorunlari(ham: str, metin: str, kanit: Kanit, *, tur: str | None, tip: str, istem: str = "",
                     yerler: Iterable[str] = ()) -> list[str]:
     """Soru yolunda modelin cevabı. ham: yer tutuculu metin ("CEVAP: " olmadan), metin: doldurulmuş hali.
@@ -306,4 +336,6 @@ def cevap_sorunlari(ham: str, metin: str, kanit: Kanit, *, tur: str | None, tip:
     sorunlar += _bilgi_sorunlari(ham, tip)
     if yer := _yer_sorunu(metin, istem, yerler):
         sorunlar.append(yer)
+    if yabanci := yabanci_sozler(ham, kanit, istem):
+        sorunlar.append(f"eğitimde görülmeyen sözcük: {', '.join(yabanci[:3])}")
     return sorunlar

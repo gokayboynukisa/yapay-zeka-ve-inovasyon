@@ -509,7 +509,7 @@ def test_cevap_gorevi_kapaliyken_soru_sorulmaz():
 
 def test_soru_is_emrinden_once_cevaplanir(cevapli):
     bos = _numara("seymen", "yakalama", "boştaki")
-    llama = SahteLlama(f"CEVAP: Önce gaz toplama hattı genişletilir. Motorların {bos} gücü gazsızlıktan boş bekliyor.", yakalama_metni())
+    llama = SahteLlama(f"CEVAP: Önce gaz toplama hattını genişletmek gerekir. Motorların {bos} gücü gaz eksik olduğu için boş bekliyor.", yakalama_metni())
     kosu = kos(llama, istem="Metan gazına\nnasıl müdahale edilir?")
     [cevap] = [d["answer"] for d in veri(kosu, "answer")]
     assert "19,0 MW" in cevap["text"] and cevap["refs"][0]["json_path"] == "reconciliation.idle_mw"

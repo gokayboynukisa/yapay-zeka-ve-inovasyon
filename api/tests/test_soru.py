@@ -349,9 +349,9 @@ def test_karisik_istekte_cevap_gorevi_kapaliyken_model_yalnizca_metni_yazar():
 
 def test_modelin_cevabi_kaynagini_soyler(monkeypatch):
     monkeypatch.setattr(yerel, "CEVAP_GOREVI", True)
-    llama = SahteLlama("CEVAP: Önce gaz toplama hattı genişletilir.", yakalama_metni())
+    llama = SahteLlama("CEVAP: Önce gaz toplama hattını genişletmek gerekir.", yakalama_metni())
     c = cevap(kos("Metan gazına nasıl müdahale edilir?", mod="yerel", llama=llama))
-    assert c["kaynak"] == "model" and c["text"] == "Önce gaz toplama hattı genişletilir."
+    assert c["kaynak"] == "model" and c["text"] == "Önce gaz toplama hattını genişletmek gerekir."
 
 
 def test_canli_modda_soru_claudea_gitmez():
