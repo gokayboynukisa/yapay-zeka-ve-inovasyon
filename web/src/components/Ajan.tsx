@@ -17,6 +17,22 @@ const CUMLELER: Record<string, [string, string]> = {
   ],
 };
 
+// Sitede denenmiş örnek sorular (13.12.2026). Kayıt ve ısınma betikleri yalnızca CUMLELER'i okur; bunlar ayrı tutulur.
+const SORULAR: Record<string, string[]> = {
+  seymen: [
+    "Seymen'de ne kadar metan kaçıyor?",
+    "Boşta kalan motor kapasitesi ne kadar, parasal karşılığı ne?",
+    "25 milyon TL harcarsak kendini kaç yılda öder?",
+    "Motorlar neden boş duruyor? Kanıtla açıkla ve 30 milyon TL bütçeyle iş emri yaz.",
+    "İZAYDAŞ'ta ne kadar metan kaçıyor?",
+  ],
+  karabuk: [
+    "Karabük'te ne kadar metan kaçıyor?",
+    "Karabük için neden üç farklı rakam var, hangisi doğru?",
+    "Karabük için iş emri taslağı yaz.",
+  ],
+};
+
 export const MOD: Record<AgentRunCreated["mode"], { ad: string; aciklama: string }> = {
   yerel: { ad: "kendi modelimiz", aciklama: "SifirKacak-4B canlı yazıyor" },
   canli: { ad: "canlı", aciklama: "Claude API" },
@@ -160,6 +176,14 @@ export function Ajan({ saha, api, saglik }: { saha: SiteSummary; api: Kaynak; sa
           <p className="hazir-baslik">Hazır cümleler</p>
           <ul className="hazir">
             {cumleler.map((c) => (
+              <li key={c}>
+                <button type="button" aria-pressed={istem === c} onClick={() => setIstem(c)}>{c}</button>
+              </li>
+            ))}
+          </ul>
+          <p className="hazir-baslik">Örnek sorular</p>
+          <ul className="hazir">
+            {(SORULAR[saha.id] ?? []).map((c) => (
               <li key={c}>
                 <button type="button" aria-pressed={istem === c} onClick={() => setIstem(c)}>{c}</button>
               </li>
